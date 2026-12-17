@@ -14,14 +14,14 @@
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <script>
     if (typeof tailwind !== 'undefined') tailwind.config = {
       darkMode: 'class',
@@ -47,7 +47,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="./assets/css/simlab.css?v=20261217d" />
+  <link rel="stylesheet" href="./assets/css/simlab.css?v=20261217f" />
 </head>
 <body class="bg-unair-50 text-slate-800 antialiased min-h-screen">
   <div id="public-scroll-progress" class="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-gradient-to-r from-purple-400 via-fuchsia-500 to-unair-700 origin-left scale-x-0 pointer-events-none transition-transform duration-75"></div>
@@ -4231,7 +4231,7 @@
               <p class="text-xs sm:text-sm text-purple-100/90 mt-0.5">Kelola tampilan publik, judul menu, tombol, kolom, formulir, hak akses, template dokumen, dan keamanan dalam satu panel terpadu.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
-              <button type="button" onclick="syncSupabaseData(true).then(() => showToast('Data berhasil disinkronkan dari Supabase Cloud!', 'success'))" title="Tarik data terbaru dari Supabase" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-emerald-400/20 hover:bg-emerald-400/35 border border-emerald-300/40 text-xs sm:text-sm font-semibold text-emerald-100 transition flex items-center gap-1.5 active:scale-[0.98]">
+              <button type="button" onclick="syncSupabaseData({ force: true, manual: true }).then(() => showToast('Data berhasil disinkronkan dari Supabase Cloud!', 'success'))" title="Tarik data terbaru dari Supabase" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-emerald-400/20 hover:bg-emerald-400/35 border border-emerald-300/40 text-xs sm:text-sm font-semibold text-emerald-100 transition flex items-center gap-1.5 active:scale-[0.98]">
                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                 <span>Sinkron Cloud</span>
               </button>
@@ -5142,6 +5142,6 @@
     </div>
   </div>
 
-  <script src="./assets/js/simlab-app.js?v=20261217d" defer></script>
+  <script src="./assets/js/simlab-app.js?v=20261217f" defer></script>
 </body>
 </html>

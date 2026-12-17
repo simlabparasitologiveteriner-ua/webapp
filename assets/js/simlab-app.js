@@ -244,8 +244,11 @@
     let _simlabLastRemoteUpdatedAt = null;
     let _simlabLastProfilesPullAt = 0;
 
-    async function syncSupabaseData(force) {
+    async function syncSupabaseData(forceOrOpts) {
       if (!isSupabaseEnabled() || !supabaseClient) return;
+      const opts = (forceOrOpts && typeof forceOrOpts === 'object') ? forceOrOpts : { force: !!forceOrOpts };
+      const force = !!opts.force;
+      const manual = !!opts.manual;
       if (_simlabSyncInFlight) return _simlabSyncInFlight;
       const now = Date.now();
       if (!force && (now - _simlabLastPullAt) < 3500) return;
@@ -261,7 +264,7 @@
             sharedQuery = sharedQuery.gt('updated_at', _simlabLastRemoteUpdatedAt);
           }
 
-          const shouldPullProfiles = !!force || !appState.users.length || (now - _simlabLastProfilesPullAt) > 30000;
+          const shouldPullProfiles = force || !appState.users.length || (now - _simlabLastProfilesPullAt) > 30000;
           const profilesPromise = shouldPullProfiles
             ? supabaseClient
                 .from('profiles')
@@ -275,32 +278,47 @@
             profilesPromise
           ]);
 
-          let hasDataChanges = !!force;
+          let hasDataChanges = manual;
           let sharedSettingsUpdatedAt = '';
           if (!sharedRes.error && Array.isArray(sharedRes.data) && sharedRes.data.length) {
-            hasDataChanges = true;
             sharedRes.data.forEach(row => {
               if (row && row.module_key) {
+                const prevModJson = (() => {
+                  try {
+                    if (row.module_key === 'optilab') return JSON.stringify({ optilabV3: appState.optilabV3, optilabV4: appState.optilabV4 });
+                    return JSON.stringify(appState[row.module_key]);
+                  } catch (_) { return ''; }
+                })();
                 if (row.module_key === 'settings' && row.updated_at) sharedSettingsUpdatedAt = row.updated_at;
                 applyRemoteModulePayload(row.module_key, row.payload);
+                const nextModJson = (() => {
+                  try {
+                    if (row.module_key === 'optilab') return JSON.stringify({ optilabV3: appState.optilabV3, optilabV4: appState.optilabV4 });
+                    return JSON.stringify(appState[row.module_key]);
+                  } catch (_) { return ''; }
+                })();
+                if (nextModJson !== prevModJson) hasDataChanges = true;
                 if (row.updated_at && (!_simlabLastRemoteUpdatedAt || row.updated_at > _simlabLastRemoteUpdatedAt)) {
                   _simlabLastRemoteUpdatedAt = row.updated_at;
                 }
               }
             });
           }
-          // Prefer app_settings when it is newer than or equal to simlab_shared_state.settings
+          // Prefer app_settings when it is newer than or equal to simlab_shared_state.settings.
           if (settingsRes && settingsRes.value && (!sharedSettingsUpdatedAt || !settingsRes.updated_at || settingsRes.updated_at >= sharedSettingsUpdatedAt)) {
             const prevJson = (() => { try { return JSON.stringify(appState.settings); } catch (_) { return ''; } })();
             if (!appState.settings) appState.settings = JSON.parse(JSON.stringify(DEFAULT_STATE.settings));
             deepMergeSettings(appState.settings, settingsRes.value);
-            syncDraftIfUnmodified(prevJson);
-            hasDataChanges = true;
+            const nextJson = (() => { try { return JSON.stringify(appState.settings); } catch (_) { return ''; } })();
+            if (nextJson !== prevJson) {
+              syncDraftIfUnmodified(prevJson);
+              hasDataChanges = true;
+            }
           }
           if (shouldPullProfiles && !profilesRes.error && Array.isArray(profilesRes.data) && profilesRes.data.length) {
             _simlabLastProfilesPullAt = now;
-            hasDataChanges = true;
-            appState.users = profilesRes.data.map(p => ({
+            const prevUsersJson = (() => { try { return JSON.stringify(appState.users || []); } catch (_) { return ''; } })();
+            const nextUsers = profilesRes.data.map(p => ({
               id: p.id,
               role: p.role || 'mahasiswa',
               name: p.name || p.email || 'Pengguna',
@@ -315,6 +333,11 @@
               photoDataUrl: p.photo_url || '',
               active: p.active !== false
             }));
+            const nextUsersJson = (() => { try { return JSON.stringify(nextUsers); } catch (_) { return ''; } })();
+            if (nextUsersJson !== prevUsersJson) {
+              appState.users = nextUsers;
+              hasDataChanges = true;
+            }
           }
           if (hasDataChanges) {
             snapshotSyncedModules();
@@ -324,7 +347,12 @@
             if (typeof renderLandingNews === 'function') renderLandingNews();
             if (typeof renderLandingHub === 'function') renderLandingHub();
             if (typeof renderWelcomeInfo === 'function') renderWelcomeInfo();
-            if (typeof renderPage === 'function' && currentUser && _activeWorkspacePage) {
+            // Avoid rebuilding the active page DOM while the user is editing a form or viewing Settings.
+            const skipRerenderWhileEditing = !manual && (
+              _activeWorkspacePage === 'settings' ||
+              (typeof isUserActivelyEditingWorkspace === 'function' && isUserActivelyEditingWorkspace())
+            );
+            if (!skipRerenderWhileEditing && typeof renderPage === 'function' && currentUser && _activeWorkspacePage) {
               renderPage(_activeWorkspacePage, true);
             }
           }
@@ -2080,8 +2108,7 @@
 
     function renderPage(pageId, skipRemotePull) {
       if (!skipRemotePull && isSupabaseEnabled() && typeof syncSupabaseData === 'function') {
-        const forcePullPages = new Set(['overview', 'textbooks', 'penelitian', 'samples', 'transaksi', 'tempat', 'maintenance', 'aset', 'stok', 'pengaturan_ppdh', 'laporan_ppdh']);
-        syncSupabaseData(forcePullPages.has(pageId));
+        syncSupabaseData({ force: false, manual: false });
       }
       if (pageId === 'textbooks') renderTextbooksPage();
       if (pageId === 'berita') renderBeritaPage();
@@ -2111,7 +2138,7 @@
       if (typeof syncSidebarFormsWithBuilderAndPerms === 'function') syncSidebarFormsWithBuilderAndPerms();
       if (typeof applyPageCustomizations === 'function') applyPageCustomizations(pageId);
       const ux = appState.settings?.ux || DEFAULT_STATE.settings.ux;
-      if (ux.enableModalAnim !== false) {
+      if (!skipRemotePull && ux.enableModalAnim !== false) {
         const activeSec = document.getElementById('page-' + pageId);
         if (activeSec) {
           activeSec.querySelectorAll('tbody').forEach(tb => {
@@ -13326,6 +13353,9 @@ ${innerHtml}
             if (btnParent && btnParent.parentNode === formEl) formEl.insertBefore(slot, btnParent);
             else formEl.appendChild(slot);
           }
+          const fbSig = JSON.stringify(extras.map(f => [f.id, f.label, f.type, !!f.required, f.placeholder || '', f.options || '']));
+          if (slot.dataset.fbSig === fbSig) return;
+          slot.dataset.fbSig = fbSig;
           slot.innerHTML = extras.map((f) => `
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">${f.label} ${f.required ? '*' : ''}</label>
@@ -16630,8 +16660,41 @@ ${innerHtml}
       }
     });
 
+    function isUserActivelyEditingWorkspace() {
+      const appView = document.getElementById('app-view');
+      if (!appView || appView.classList.contains('hidden')) return false;
+      const ae = document.activeElement;
+      if (ae && appView.contains(ae) && (['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName) || ae.isContentEditable)) {
+        return true;
+      }
+      if (document.querySelector('.fixed.inset-0[id$="-modal"]:not(.hidden)')) return true;
+      const activeSec = _activeWorkspacePage ? document.getElementById('page-' + _activeWorkspacePage) : null;
+      if (activeSec && !activeSec.classList.contains('hidden') && activeSec.querySelector('form[data-simlab-dirty="1"]')) {
+        return true;
+      }
+      return false;
+    }
+
+    // Track unsaved user edits in workspace forms so tab switches do not trigger destructive re-renders.
+    document.addEventListener('input', (e) => {
+      const form = e.target && e.target.closest ? e.target.closest('#app-view form') : null;
+      if (form && !/search|filter/i.test(e.target.id || '')) form.dataset.simlabDirty = '1';
+    }, true);
+    document.addEventListener('change', (e) => {
+      const form = e.target && e.target.closest ? e.target.closest('#app-view form') : null;
+      if (form && !/search|filter/i.test(e.target.id || '')) form.dataset.simlabDirty = '1';
+    }, true);
+    document.addEventListener('submit', (e) => {
+      if (e.target && e.target.dataset) delete e.target.dataset.simlabDirty;
+    }, true);
+    document.addEventListener('reset', (e) => {
+      if (e.target && e.target.dataset) delete e.target.dataset.simlabDirty;
+    }, true);
+
     window.addEventListener('focus', () => {
-      if (isSupabaseEnabled() && typeof syncSupabaseData === 'function') syncSupabaseData(false);
+      if (!isSupabaseEnabled() || typeof syncSupabaseData !== 'function') return;
+      if (currentUser && (_activeWorkspacePage === 'settings' || isUserActivelyEditingWorkspace())) return;
+      syncSupabaseData({ force: false, manual: false });
     });
 
     document.addEventListener('DOMContentLoaded', async () => {
