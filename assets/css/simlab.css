@@ -73,9 +73,11 @@ body { font-family: 'Inter', sans-serif; }
       position: relative;
       transition: transform calc(0.20s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow calc(0.20s * var(--simlab-anim-scale, 1)) ease, border-color calc(0.20s * var(--simlab-anim-scale, 1)) ease;
     }
-    .simlab-3d-tilt:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px -14px rgba(76, 29, 149, 0.22);
+    @media (hover: hover) and (pointer: fine) {
+      .simlab-3d-tilt:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 28px -14px rgba(76, 29, 149, 0.22);
+      }
     }
     #simlab-hero-3d-canvas {
       display: none;
@@ -84,19 +86,27 @@ body { font-family: 'Inter', sans-serif; }
     /* Respects Setting Center motion toggles and prefers-reduced-motion. */
     .simlab-reveal {
       opacity: 0;
-      transform: translateY(10px);
-      transition: opacity calc(0.38s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1)), transform calc(0.38s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1));
+      transform: translateY(8px);
+      will-change: opacity, transform;
+      transition: opacity calc(0.26s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1)), transform calc(0.26s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1));
     }
     .simlab-reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
+      will-change: auto;
+    }
+    #public-scroll-progress {
+      transition: none !important;
+      will-change: transform;
     }
     .simlab-hover-lift {
       transition: transform calc(0.20s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow calc(0.20s * var(--simlab-anim-scale, 1)) ease, border-color calc(0.20s * var(--simlab-anim-scale, 1)) ease;
     }
-    .simlab-hover-lift:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px -12px rgba(76, 29, 149, 0.18);
+    @media (hover: hover) and (pointer: fine) {
+      .simlab-hover-lift:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px -12px rgba(76, 29, 149, 0.18);
+      }
     }
     body.simlab-no-anim .simlab-reveal,
     body.simlab-no-scroll-reveal .simlab-reveal,
@@ -121,8 +131,6 @@ body { font-family: 'Inter', sans-serif; }
     body.ux-no-animations #simlab-hero-3d-canvas {
       display: none !important;
     }
-    @media (prefers-reduced-motion: reduce) {
-      .simlab-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
       .simlab-hover-lift:hover { transform: none !important; }
     }
 
@@ -210,8 +218,6 @@ body { font-family: 'Inter', sans-serif; }
       background: linear-gradient(90deg, #2e1065 0%, #4c1d95 55%, #5b21b6 100%) !important;
       color: #f5f3ff !important;
     }
-    @media (prefers-reduced-motion: reduce) {
-      .simlab-3d-tilt { transform: none !important; }
       .simlab-3d-tilt::after { display: none; }
     }
     .shadow-soft-purple {
@@ -238,7 +244,9 @@ body { font-family: 'Inter', sans-serif; }
     .modal-pop  { animation: modalPop calc(0.20s * var(--simlab-anim-scale, 1)) var(--simlab-pop-ease, cubic-bezier(0.22, 1, 0.36, 1)) forwards; }
     .toast-enter { animation: toastSlideIn calc(0.22s * var(--simlab-anim-scale, 1)) var(--simlab-pop-ease, cubic-bezier(0.22, 1, 0.36, 1)) forwards; }
     .card-hover, #welcome-view article, #service-sop-grid article { transition: transform calc(0.20s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow calc(0.20s * var(--simlab-anim-scale, 1)) ease, border-color calc(0.20s * var(--simlab-anim-scale, 1)) ease; }
-    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(109, 40, 217, 0.18); }
+    @media (hover: hover) and (pointer: fine) {
+      .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(109, 40, 217, 0.18); }
+    }
     .ref-sidebar-grad {
       background: linear-gradient(180deg, #9886cb 0%, #6453a8 52%, #3d2c78 100%);
     }
@@ -247,10 +255,11 @@ body { font-family: 'Inter', sans-serif; }
       box-shadow: 0 6px 18px -6px rgba(139, 92, 246, 0.65);
     }
     .smart-navbar {
-      transition: padding calc(0.28s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1)), background-color calc(0.28s * var(--simlab-anim-scale, 1)) ease, box-shadow calc(0.28s * var(--simlab-anim-scale, 1)) ease, backdrop-filter calc(0.28s * var(--simlab-anim-scale, 1)) ease;
+      transition: background-color calc(0.24s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow calc(0.24s * var(--simlab-anim-scale, 1)) ease, backdrop-filter calc(0.24s * var(--simlab-anim-scale, 1)) ease;
     }
     .smart-navbar .brand-logo-img {
-      transition: height calc(0.28s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1));
+      transform-origin: left center;
+      transition: transform calc(0.24s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1));
     }
     .smart-navbar.is-scrolled {
       padding-top: 0.5rem !important;
@@ -260,7 +269,7 @@ body { font-family: 'Inter', sans-serif; }
       box-shadow: 0 10px 30px -10px rgba(46, 16, 101, 0.28) !important;
     }
     .smart-navbar.is-scrolled .brand-logo-img {
-      height: 1.75rem !important;
+      transform: scale(0.88);
     }
     .smart-navbar-dark.is-scrolled {
       background-color: rgba(46, 16, 101, 0.78) !important;
@@ -313,12 +322,14 @@ body { font-family: 'Inter', sans-serif; }
     @keyframes toastShrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
     .toast-progress-bar { transform-origin: left center; animation: toastShrink 3.4s linear forwards; }
     .gauge-ring-circle { transition: stroke-dashoffset calc(0.55s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1)); }
-    .sample-progress-fill { transition: width calc(0.55s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1)); }
-    body:not(.ux-no-hover-glow) .card-hover:hover,
-    body:not(.ux-no-hover-glow) #welcome-view article:hover,
-    body:not(.ux-no-hover-glow) #service-sop-grid article:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px -10px rgba(91, 33, 182, 0.22);
+    .sample-progress-fill { transform-origin: left center; transition: transform calc(0.35s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1)), opacity calc(0.20s * var(--simlab-anim-scale, 1)) ease; }
+    @media (hover: hover) and (pointer: fine) {
+      body:not(.ux-no-hover-glow) .card-hover:hover,
+      body:not(.ux-no-hover-glow) #welcome-view article:hover,
+      body:not(.ux-no-hover-glow) #service-sop-grid article:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px -10px rgba(91, 33, 182, 0.22);
+      }
     }
     .subtab-btn:active, .nav-btn:active, .scat-btn:active { transform: scale(0.97); }
     @keyframes statusPing { 0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.45); } 50% { opacity: 0.72; transform: scale(1.18); box-shadow: 0 0 0 5px rgba(124, 58, 237, 0); } }
@@ -339,8 +350,6 @@ body { font-family: 'Inter', sans-serif; }
     }
     .status-pulse-dot { display: inline-block; width: 7px; height: 7px; border-radius: 9999px; margin-right: 5px; vertical-align: middle; animation: statusPing calc(1.6s * var(--simlab-anim-scale, 1)) ease-in-out infinite; }
     body.ux-no-status-pulse .status-pulse-dot { animation: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .gauge-ring-circle, .sample-progress-fill, .modal-pop-active, .soft-reveal, .toast-progress-bar { animation: none !important; transition: none !important; }
     }
 
     /* Dark Mode Workspace Polish */
@@ -435,4 +444,351 @@ body { font-family: 'Inter', sans-serif; }
     #welcome-view > section:not(#welcome-hero-section) {
       content-visibility: auto;
       contain-intrinsic-size: auto 560px;
+    }
+
+    /* === RYUX v6-20261218n: Mobile-First Compact UI Redesign (<= 640px) === */
+    @media (max-width: 640px) {
+      /* 1. Public Header & Compact Landing Page (#welcome-view) */
+      .public-header-slot {
+        padding: 0.5rem 0.75rem !important;
+      }
+      #welcome-view > section {
+        padding: 1.25rem 0.875rem !important;
+      }
+      #welcome-view > section#welcome-hero-section {
+        padding: 1rem 0.875rem 1.25rem !important;
+      }
+      #welcome-hero {
+        padding: 1rem !important;
+        gap: 1rem !important;
+        border-radius: 1.125rem !important;
+      }
+      #welcome-hero .space-y-5,
+      #welcome-hero .space-y-4 {
+        --tw-space-y-reverse: 0;
+      }
+      #welcome-hero .space-y-5 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0.75rem !important;
+      }
+      #lp-hero-title {
+        font-size: clamp(1.5rem, 6.4vw, 2rem) !important;
+        line-height: 1.18 !important;
+      }
+      #lp-hero-desc {
+        font-size: 0.875rem !important;
+        line-height: 1.45 !important;
+      }
+      #sec-metrik .grid {
+        gap: 0.625rem !important;
+      }
+      #sec-metrik .grid > div {
+        padding: 0.75rem !important;
+        border-radius: 0.875rem !important;
+      }
+      #landing-live-rooms-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.5rem !important;
+      }
+      #landing-live-assets-grid,
+      #landing-pengumuman-list,
+      #landing-staff-highlights,
+      #landing-flow-steps {
+        gap: 0.625rem !important;
+      }
+      #landing-asset-filters,
+      #landing-flow-tabs {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        max-width: 100% !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+      }
+      #landing-asset-filters::-webkit-scrollbar,
+      #landing-flow-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      #landing-asset-filters > button,
+      #landing-flow-tabs > button {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        scroll-snap-align: start;
+      }
+      .public-footer-slot footer,
+      footer.public-footer-slot {
+        padding-top: 1.5rem !important;
+        padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      /* 2. Staff (#staff-view), Pelayanan Sampel (#service-view), Info (#info-view), Fitur (#features-view) */
+      #staff-view main,
+      #service-view main,
+      #info-view main,
+      #features-view main {
+        padding: 1rem 0.875rem 1.75rem !important;
+      }
+      #staff-page-list {
+        margin-top: 1rem !important;
+      }
+      #staff-page-list > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0.75rem !important;
+      }
+      #staff-page-list > div,
+      #service-view .rounded-2xl,
+      #service-view .rounded-3xl,
+      #info-view .rounded-2xl,
+      #features-view .rounded-2xl,
+      #features-view .rounded-3xl {
+        padding: 0.875rem !important;
+        border-radius: 1rem !important;
+      }
+      #staff-page-list img {
+        width: 3.75rem !important;
+        height: 3.75rem !important;
+      }
+
+      /* 3. Auth / Login & Akun Uji Coba (#auth-view) */
+      #auth-view main,
+      #auth-view .max-w-md,
+      #auth-view .max-w-lg {
+        padding-left: 0.875rem !important;
+        padding-right: 0.875rem !important;
+      }
+      #auth-view .rounded-3xl,
+      #auth-view .rounded-2xl {
+        padding: 1rem !important;
+        border-radius: 1.125rem !important;
+      }
+
+      /* 4. Workspace Shell, Dashboard KPIs, Subtabs & Cards (#app-view) */
+      #app-view header {
+        padding: 0.5rem 0.75rem !important;
+      }
+      #main-content {
+        padding: 0.75rem 0.75rem calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .page-section > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0.75rem !important;
+      }
+      /* Compact 2-column KPI grid on Dashboard */
+      #page-overview .grid:has(> button[aria-label][onclick*="navigateTo"]) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.625rem !important;
+      }
+      #page-overview button[aria-label][onclick*="navigateTo"] {
+        padding: 0.75rem !important;
+        border-radius: 0.875rem !important;
+      }
+      /* Single-row horizontal scrollable subtab bars across all workspace pages */
+      #app-view [role="tablist"] {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        max-width: 100% !important;
+        gap: 0.375rem !important;
+        padding-bottom: 0.25rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+      }
+      #app-view [role="tablist"]::-webkit-scrollbar {
+        display: none;
+      }
+      #app-view [role="tablist"] > [role="tab"] {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        min-height: 40px;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        font-size: 0.75rem !important;
+        scroll-snap-align: start;
+      }
+      /* Tighten oversized desktop card paddings inside workspace pages without shrinking readable body text */
+      #main-content .p-6,
+      #main-content .p-7,
+      #main-content .p-8 {
+        padding: 0.875rem !important;
+      }
+      #main-content .px-6,
+      #main-content .px-8 {
+        padding-left: 0.875rem !important;
+        padding-right: 0.875rem !important;
+      }
+      #main-content .py-6,
+      #main-content .py-8 {
+        padding-top: 0.875rem !important;
+        padding-bottom: 0.875rem !important;
+      }
+      #main-content .gap-6,
+      #main-content .gap-8 {
+        gap: 0.75rem !important;
+      }
+      #main-content .rounded-3xl {
+        border-radius: 1.125rem !important;
+      }
+      /* Compact data tables with touch scroll & subtle edge cue */
+      #main-content .overflow-x-auto,
+      #service-view .overflow-x-auto {
+        border-radius: 0.75rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      #main-content table th,
+      #main-content table td,
+      #service-view table th,
+      #service-view table td {
+        padding: 0.5rem 0.625rem !important;
+        font-size: 12.5px !important;
+        line-height: 1.35 !important;
+      }
+
+      /* 5. Bottom-Sheet Mobile Pattern for All 20 Dialogs (RX-RD-04) */
+      [role="dialog"][aria-modal="true"] {
+        align-items: flex-end !important;
+        padding: 0 !important;
+      }
+      [role="dialog"][aria-modal="true"] > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 92dvh !important;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        border-top-left-radius: 1.25rem !important;
+        border-top-right-radius: 1.25rem !important;
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+        overflow-y: auto;
+      }
+      #quick-search-modal[role="dialog"] {
+        align-items: flex-start !important;
+        padding: 0.75rem !important;
+      }
+      #quick-search-modal[role="dialog"] > div {
+        border-radius: 1rem !important;
+      }
+
+
+      /* 7. Workspace Readability, Touch-Target Floor & Table Column Protection (v20261219a) */
+      #main-content table th {
+        white-space: nowrap !important;
+        font-size: 12px !important;
+      }
+      #main-content table td button,
+      #main-content table td a,
+      #main-content .logbook-filter-bar button,
+      #page-overview button,
+      #page-tempat button,
+      #page-samples button,
+      #page-stok button,
+      #page-aset button {
+        min-height: 36px !important;
+        font-size: 12px !important;
+      }
+      #page-overview #kpi-grid h3,
+      #page-overview #kpi-grid p {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+      }
+      #sidebar-nav .nav-btn {
+        min-height: 44px !important;
+        font-size: 13.5px !important;
+      }
+
+      /* 6. Compact Mobile Bottom Bar */
+      #mobile-bottom-bar {
+        left: 0.5rem !important;
+        right: 0.5rem !important;
+        padding: 0.25rem 0.375rem !important;
+        border-radius: 1rem !important;
+      }
+      #mobile-bottom-bar button {
+        min-height: 44px;
+        padding-top: 0.25rem !important;
+        padding-bottom: 0.25rem !important;
+      }
+    }
+
+    /* 8. Reversible 2-Way Dialog, Sidebar Backdrop, Subtab Panel & Skeleton Motion (v20261221a) */
+    .simlab-dialog-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity calc(0.15s * var(--simlab-anim-scale, 1)) ease-in;
+    }
+    .simlab-dialog-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity calc(0.20s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+    .simlab-dialog-card {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+      transition: opacity calc(0.15s * var(--simlab-anim-scale, 1)) ease-in, transform calc(0.15s * var(--simlab-anim-scale, 1)) ease-in;
+    }
+    .simlab-dialog-overlay.is-open .simlab-dialog-card {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      transition: opacity calc(0.20s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1)), transform calc(0.20s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+    #sidebar-backdrop {
+      transition: opacity calc(0.18s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+    @keyframes subtabPanelIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .subtab-panel-enter {
+      animation: subtabPanelIn calc(0.16s * var(--simlab-anim-scale, 1)) var(--simlab-ease, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+    }
+    @keyframes simlabSkeletonPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.95; }
+    }
+    .simlab-skeleton-bar {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.14), rgba(196, 181, 253, 0.24), rgba(139, 92, 246, 0.14));
+      border-radius: 0.5rem;
+      animation: simlabSkeletonPulse 1.4s ease-in-out infinite;
+    }
+    html.dark .simlab-skeleton-bar {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.2), rgba(167, 139, 250, 0.32), rgba(139, 92, 246, 0.2));
+    }
+
+    /* Unified Reduced-Motion Protection (WCAG 2.3.3 / RX-A11Y-08 / RX-UI-11) */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      .mascot-float,
+      .parasite-wheel,
+      .parasite-node-upright,
+      .maint-scan-bar,
+      .maint-lens-pulse,
+      .status-pulse-dot,
+      .loader-bar-anim,
+      .toast-progress-bar,
+      .page-enter,
+      .view-enter,
+      .modal-pop,
+      .modal-pop-active,
+      .toast-enter,
+      .soft-reveal,
+      .subtab-panel-enter,
+      .simlab-skeleton-bar,
+      .animate-spin,
+      .animate-pulse {
+        animation: none !important;
+      }
+      .simlab-reveal,
+      .simlab-dialog-card,
+      .simlab-3d-tilt,
+      .simlab-hover-lift,
+      .card-hover {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .simlab-3d-tilt::after { display: none !important; }
+      .gauge-ring-circle, .sample-progress-fill { transition: none !important; }
     }
