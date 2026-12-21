@@ -196,6 +196,7 @@
     }
 
     async function pushDirtyModulesToSupabase() {
+      if (currentUser && currentUser.isDemo) return { ok: true, localOnly: true, demoOnly: true };
       if (!isSupabaseEnabled() || !supabaseClient) return { ok: true, localOnly: true };
       const { data: sessionData } = await supabaseClient.auth.getSession();
       if (!sessionData || !sessionData.session) return { ok: false, error: 'Belum login sesi Supabase.' };
@@ -399,6 +400,7 @@
     }
 
     async function pushSettingsToSupabase() {
+      if (currentUser && currentUser.isDemo) return { ok: true, localOnly: true, demoOnly: true };
       if (!isSupabaseEnabled() || !supabaseClient) return { ok: true, localOnly: true };
       if (!currentUser || currentUser.role !== 'pengelola') return { ok: false, error: 'Hanya Pengelola Lab yang dapat menyinkronkan pengaturan global.' };
       try {
@@ -421,6 +423,299 @@
     }
 
     const STORAGE_KEY = 'simlab_parasit_unair_v6';
+
+    const QUICK_FLOW_ICON_OPTIONS = [
+      'clipboard-list', 'truck', 'search-check', 'eye', 'calendar-check', 'rotate-ccw',
+      'compass', 'user-check', 'phone-call', 'microscope', 'flask-conical', 'file-check',
+      'book-open', 'shield-check', 'sparkles', 'check-circle-2', 'send', 'download'
+    ];
+
+    const QUICK_FLOW_ACTION_PRESETS = [
+      { key: 'service', label: 'Halaman Layanan, Tarif & SOP' },
+      { key: 'auth', label: 'Halaman Login / Daftar Akun' },
+      { key: 'tracker', label: 'Gulir ke Lacak Status Sampel' },
+      { key: 'live_status', label: 'Gulir ke Status Alat & Ruang Live' },
+      { key: 'features', label: 'Halaman Fitur Sistem SIMLAB' },
+      { key: 'staff', label: 'Halaman Profil & Staf Lab' },
+      { key: 'guest', label: 'Masuk Mode Akses Tamu' },
+      { key: 'contact', label: 'Gulir ke Kontak & Lokasi Kampus' },
+      { key: 'info', label: 'Halaman Informasi & SOP' },
+      { key: 'url', label: 'Buka Tautan URL Eksternal' }
+    ];
+
+    const MENU_SOP_META = [
+      { id: 'penelitian', label: 'Penelitian & Cara Mengisi Form Penelitian' },
+      { id: 'transaksi', label: 'Transaksi Laboratorium (Peminjaman & Pengambilan)' },
+      { id: 'samples', label: 'Pelayanan Uji Sampel Parasitologi' },
+      { id: 'tempat', label: 'Peminjaman Tempat & Ruang Lab' },
+      { id: 'textbooks', label: 'Textbook & Bacaan Parasitologi' },
+      { id: 'berita', label: 'Berita Website & Publikasi SDGs' },
+      { id: 'stok', label: 'Stok Bahan, Reagen & Habis Pakai' },
+      { id: 'aset', label: 'Inventaris Aset & Instrumen BMN' },
+      { id: 'maintenance', label: 'Maintenance, Kalibrasi & Laporan Rusak' },
+      { id: 'laporan_ppdh', label: 'Laporan & Logbook Harian PPDH' },
+      { id: 'pengaturan_ppdh', label: 'Pengaturan Gelombang & Evaluasi PPDH' },
+      { id: 'guide', label: 'Pusat Panduan, K3 & Insiden Kerja' },
+      { id: 'overview', label: 'Dashboard Utama SIMLAB' },
+      { id: 'users', label: 'Manajemen Pengguna & Hak Akses' },
+      { id: 'profile', label: 'Profil & Pengaturan Akun Saya' },
+      { id: 'settings', label: 'Setting Center & Sinkronisasi Cloud' }
+    ];
+
+    const DEFAULT_MENU_SOPS = {
+      penelitian: {
+        enabled: true,
+        badge: 'SOP Penelitian & Pengisian Form',
+        title: 'SOP Pendaftaran Penelitian & Cara Mengisi Formulir Penelitian',
+        summary: 'Alur lengkap pendaftaran penelitian di SIMLAB: pahami ketentuan H-7 & biaya lab, isi Formulir Pendaftaran Penelitian, generate & unduh PDF untuk TTD Pembimbing, lalu unggah scan di Logbook.',
+        steps: [
+          { title: 'Persiapan H-7, Template & Info Biaya Lab', desc: 'Mahasiswa (Diploma/S1/PPDH/S2/S3) atau Dosen wajib mendaftar minimal 7 hari sebelum mulai kerja lab. Pada subtab "Formulir Pendaftaran Penelitian", periksa kartu "Unduh Formulir Pengajuan Peminjaman Lab" serta informasi "Biaya Peminjaman Laboratorium Parasitologi Veteriner" (tersedia tombol Salin Rekening).' },
+          { title: 'Cara Mengisi Formulir Pendaftaran Penelitian', desc: 'Lengkapi seluruh kolom wajib pada form: Nama Mahasiswa, Jenjang (Diploma/S1/S2/S3), NIM, Program Studi, Fakultas, Perguruan Tinggi/Instansi, No. HP (WhatsApp), Waktu Pelaksanaan, Judul Tugas Akhir/Skripsi/Tesis/Disertasi, Peralatan yang Akan Dipinjam, Nama Pembimbing Penelitian, dan NIP Pembimbing.' },
+          { title: 'Kirim & Generate PDF Formulir', desc: 'Setelah semua isian benar, klik tombol "Kirim & Generate PDF Formulir". Sistem akan mencatat pengajuan Anda ke Logbook dan menyiapkan berkas PDF formulir resmi.' },
+          { title: 'Download PDF & Mintakan TTD Pembimbing', desc: 'Klik tombol "Download PDF Formulir (Untuk TTD Pembimbing)", cetak atau proses tanda tangan Dosen Pembimbing sesuai ketentuan, lalu pindai (scan) formulir yang telah ditandatangani.' },
+          { title: 'Buka Logbook & Upload Scan + Bukti Bayar', desc: 'Klik "Buka Logbook & Upload Scan" atau buka subtab "Logbook Data Mahasiswa Penelitian" untuk mengunggah scan formulir bertanda tangan serta bukti pembayaran, lalu pantau status persetujuan (Menunggu -> Aktif).' },
+          { title: 'Orientasi K3, Transaksi Lab & Penyelesaian', desc: 'Selama berstatus Aktif, ikuti aturan K3 Lab dan catat seluruh peminjaman alat/pengambilan bahan melalui menu Transaksi Laboratorium. Setelah riset selesai dan alat kembali bersih, selesaikan administrasi hingga status Selesai.' }
+        ],
+        tips: [
+          'Gunakan tombol "Salin Rekening" di atas formulir agar tidak salah mengetik nomor rekening pembayaran laboratorium.',
+          'Pastikan data profil akun Anda sudah lengkap sebelum mengisi form agar proses verifikasi Pengelola lebih cepat.',
+          'Gunakan filter status (Menunggu, Aktif, Selesai) pada subtab Logbook Data Mahasiswa Penelitian untuk memantau progres pengajuan.'
+        ]
+      },
+      transaksi: {
+        enabled: true,
+        badge: 'SOP Transaksi Laboratorium',
+        title: 'SOP Transaksi Laboratorium (Peminjaman Alat, Luar Lab, BHP, Reagen & Titipan)',
+        summary: 'Panduan lengkap menggunakan 9 subtab Transaksi Lab: peminjaman alat di dalam lab, peminjaman luar lab dengan surat izin, pengambilan BHP & bahan kimia, titip bahan oleh Dosen, serta pemantauan logbook.',
+        steps: [
+          { title: 'Peminjaman Alat di Dalam Lab (Subtab Form Peminjaman Alat)', desc: 'Pilih alat pada kolom "Pilih Alat Laboratorium" (banner SOP Penggunaan Alat akan tampil otomatis di bawahnya; untuk Optilab/Inkubator/Freezer muncul kolom tambahan Sampel/Hewan Coba), isi Jumlah Unit, Tanggal Pakai, dan Keperluan, lalu klik "Kirim Peminjaman Alat".' },
+          { title: 'Peminjaman Alat ke Luar Lab (Subtab Form Pinjam Alat Luar Lab)', desc: 'Khusus alat yang dibawa keluar area laboratorium, isi Pilih Alat, Sampel/Hewan Coba, Jumlah Unit, Tanggal Pakai, Target Tanggal Kembali, Lokasi Penggunaan di Luar Lab, Kondisi Alat Awal Peminjaman, Keperluan, serta wajib "Upload Ijin Peminjaman Alat (PDF/DOC/JPG)", lalu klik "Kirim Peminjaman Luar Lab".' },
+          { title: 'Pengambilan Alat Habis Pakai (Subtab Form Ambil Alat Habis Pakai)', desc: 'Untuk object glass, cover glass, pot feses, sarung tangan, dll., pilih item BHP, masukkan jumlah sesuai kebutuhan dan satuan, isi keperluan, lalu klik "Catat Pengambilan Alat Habis Pakai". Stok opname otomatis berkurang.' },
+          { title: 'Pengambilan Bahan Kimia & Reagen (Subtab Form Ambil Bahan Kimia)', desc: 'Pilih bahan kimia atau reagen (misalnya NaCl jenuh, alkohol, pewarna Giemsa, formalin), masukkan takaran sesuai satuan (ml/gram), tuliskan keperluan, lalu klik "Catat Pengambilan Reagen".' },
+          { title: 'Titip BHP & Reagen Khusus Dosen (Subtab Titip BHP & Reagen)', desc: 'Dosen dapat mencatat bahan habis pakai atau reagen milik pribadi/hibah penelitian yang dititipkan di lab melalui tombol "+ Simpan Titipan BHP" agar penggunaannya oleh mahasiswa bimbingan terpantau rapi.' },
+          { title: 'Pantau Logbook & Pengembalian Alat', desc: 'Cek status di subtab "Logbook Peminjaman Alat", "Logbook Alat Habis Pakai", dan "Logbook Bahan Kimia & Reagen". Pengelola dapat mengaktifkan fitur Auto Approve bila diperlukan. Kembalikan alat dalam kondisi bersih dan utuh untuk verifikasi selesai.' }
+        ],
+        tips: [
+          'Ajukan peminjaman alat minimal H-1 dan cek ketersediaan unit terlebih dahulu di menu Aset atau halaman depan.',
+          'Alat yang sedang berstatus Maintenance otomatis terkunci agar tidak terpinjam sebelum selesai servis.',
+          'Periksa kondisi lensa, kabel, dan kelengkapan mikroskop/Optilab bersama laboran saat serah terima maupun pengembalian.'
+        ]
+      },
+      samples: {
+        enabled: true,
+        badge: 'SOP Pelayanan Sampel',
+        title: 'SOP Pelayanan & Pemeriksaan Sampel Parasitologi',
+        summary: 'Alur lengkap mengajukan uji diagnostik sampel parasitologi veteriner, menyerahkan fisik sampel ke lab, memantau progres secara real-time, hingga mengunduh hasil pemeriksaan.',
+        steps: [
+          { title: 'Siapkan Sampel Sesuai Kaidah Preparasi', desc: 'Pastikan sampel (feses segar, ulas darah/EDTA, kerokan kulit, ektoparasit, atau organ) dikemas pada wadah bersih berlabel kedap air (nama pemilik, jenis hewan, kode sampel, dan tanggal ambil) agar parasit tetap utuh.' },
+          { title: 'Klik Tombol "Ajukan Uji Sampel" & Lengkapi Formulir', desc: 'Tekan tombol "Ajukan Uji Sampel" di bagian atas halaman, lalu lengkapi identitas pengirim/pemilik, jenis hewan, jumlah dan jenis sampel, metode pemeriksaan yang dipilih (Natif, Apung/Flotasi, Sedimentasi, McMaster, Ulas Darah, Identifikasi Ektoparasit), serta nomor WhatsApp aktif.' },
+          { title: 'Serahkan Sampel Fisik ke Lab MERR C', desc: 'Antar sampel fisik ke Laboratorium Parasitologi Veteriner FKH UNAIR Kampus MERR C pada jam layanan agar laboran dapat memverifikasi penerimaan sampel dan mengaktifkan kode registrasi.' },
+          { title: 'Pantau Status pada Logbook & Lacak Sampel', desc: 'Gunakan kolom pencarian dan filter status (Menunggu, Diproses, Selesai) pada Logbook Pelayanan Sampel, atau masukkan kode sampel di fitur Lacak Sampel pada halaman depan website.' },
+          { title: 'Lihat & Unduh Hasil Pemeriksaan Resmi', desc: 'Setelah status berubah menjadi Selesai dan diverifikasi pemeriksa, buka detail sampel pada tabel untuk melihat hasil temuan parasit serta mengunduh dokumen Laporan Hasil Uji (LHU).' }
+        ],
+        tips: [
+          'Sampel feses sebaiknya disimpan dingin (ice pack) bila pengiriman memakan waktu lebih dari 2 jam.',
+          'Rincian tarif resmi tiap jenis pemeriksaan dapat dilihat pada halaman publik Layanan & Tarif.'
+        ]
+      },
+      tempat: {
+        enabled: true,
+        badge: 'SOP Peminjaman Tempat',
+        title: 'SOP Peminjaman Tempat & Ruang Laboratorium (Non-Penelitian)',
+        summary: 'Tata cara mengajukan peminjaman ruangan laboratorium di luar jadwal praktikum reguler S1 dan PPDH melalui Formulir Peminjaman Tempat.',
+        steps: [
+          { title: 'Pastikan Jenis Kegiatan Non-Praktikum Reguler', desc: 'Menu Peminjaman Tempat diperuntukkan bagi kegiatan non-penelitian di luar jadwal praktikum S1 & PPDH (seperti rapat divisi, diskusi, pelatihan, seminar kecil, atau kunjungan akademik).' },
+          { title: 'Cek Jadwal di Daftar Pengajuan Peminjaman Tempat', desc: 'Sebelum mengajukan, periksa tabel "Daftar Pengajuan Peminjaman Tempat" (filter Menunggu, Disetujui, Ditolak) agar tanggal dan jam pilihan tidak bentrok dengan kegiatan lain.' },
+          { title: 'Isi Formulir Peminjaman Tempat Laboratorium', desc: 'Lengkapi 4 kolom utama pada formulir: Nama Penanggung Jawab, Ruangan / Tempat yang dipilih, Nama Kegiatan, serta Tanggal & Jam Pemakaian, lalu klik "Ajukan Peminjaman Tempat".' },
+          { title: 'Tunggu Persetujuan & Gunakan Ruang Secara Tertib', desc: 'Pantau status verifikasi Pengelola pada daftar pengajuan. Saat menggunakan ruang, patuhi aturan K3, jaga kebersihan, serta matikan listrik/AC/perangkat setelah selesai.' }
+        ],
+        tips: [
+          'Ajukan peminjaman tempat minimal H-2 sebelum kegiatan berlangsung.',
+          'Jika kegiatan juga memerlukan peminjaman alat laboratorium, ajukan secara terpisah pada menu Transaksi Laboratorium.'
+        ]
+      },
+      berita: {
+        enabled: true,
+        badge: 'SOP Berita Website (Word .doc)',
+        title: 'SOP Penyusunan Berita Website & Unduh Dokumen Word (.doc)',
+        summary: 'Berita yang dibuat pada menu ini tidak dipublikasikan langsung ke website, melainkan disusun terstruktur (lengkap dengan foto & SDGs) lalu langsung diunduh user sebagai file Microsoft Word (.doc).',
+        steps: [
+          { title: 'Lengkapi Identitas Berita & Data PPDH (Jika Terkait)', desc: 'Pada kartu "Buat Berita Website", isi Judul Berita, Kategori, Penulis, Tanggal Terbit, serta unggah Foto Sampul (Opsional). Jika berita merupakan laporan kegiatan PPDH, pilih juga Gelombang PPDH, Tandem, dan Kelompok.' },
+          { title: 'Susun Isi Berita dengan Paragraf, Subjudul & Gambar', desc: 'Gunakan tombol "+ Paragraf", "+ Subjudul", dan "Upload Gambar ke Isi Berita" untuk menyusun alur naskah berita yang rapi dan informatif sesuai standar penulisan berita FKH UNAIR.' },
+          { title: 'Wajib Isi Keterkaitan SDGs UNAIR', desc: 'Centang dan pilih poin Sustainable Development Goals (SDGs) yang relevan pada bagian "Berkaitan dengan SDGs (Wajib Isi)", lalu tuliskan "Penjelasan Keterkaitan SDGs" secara jelas.' },
+          { title: 'Simpan ke Arsip & Langsung Download sebagai Word (.doc)', desc: 'Klik tombol "Simpan Naskah Berita" untuk menyimpan naskah ke tabel Arsip Berita di bawahnya, lalu klik "Export ke Word (.doc)" (atau "Export Massal Word (.doc)" untuk banyak berita sekaligus) agar file langsung terunduh ke perangkat Anda dalam format Microsoft Word.' },
+          { title: 'Kirim File Word ke Tim Redaksi Website', desc: 'Berita tidak otomatis tayang di halaman depan website publik. Periksa kembali file Word (.doc) hasil unduhan, lalu kirimkan ke admin/humas pengelola website FKH UNAIR atau gunakan juga opsi Export PDF bila diperlukan.' }
+        ],
+        tips: [
+          'Gunakan filter Gelombang, Tandem, Kelompok, dan kolom Cari Judul/Penulis pada daftar arsip untuk menyaring berita sebelum klik "Export Massal Word (.doc)".',
+          'Foto yang diunggah otomatis dikompresi agar ukuran dokumen Word tetap ringan namun tetap jelas.'
+        ]
+      },
+      textbooks: {
+        enabled: true,
+        badge: 'SOP Textbook Bacaan',
+        title: 'SOP Penggunaan & Pengelolaan Koleksi Textbook Bacaan',
+        summary: 'Cara mencari, menyaring, dan membaca koleksi buku referensi parasitologi (PDF / Google Drive), serta panduan Pengelola menambah atau mengimpor katalog via Excel.',
+        steps: [
+          { title: 'Cari & Saring Katalog Textbook Parasitologi', desc: 'Gunakan kolom pencarian (judul/penulis/topik) serta tombol kategori di bagian atas untuk menemukan buku referensi sesuai kebutuhan kuliah, stase PPDH, maupun penelitian.' },
+          { title: 'Buka & Baca Dokumen PDF', desc: 'Klik kartu buku pada Katalog Textbook Parasitologi untuk membuka tautan PDF / Google Drive bacaan secara langsung dan gunakan untuk referensi serta sitasi akademik.' },
+          { title: 'Tambah Textbook Baru (Khusus Pengelola)', desc: 'Klik tombol "Tambah Textbook", isi Judul Textbook, Penulis/Penyusun, Kategori, Target Pembaca, Tahun/Edisi, Ringkasan Singkat, lalu gunakan "Upload PDF ke Drive" atau tempel "Tautan Google Drive / URL PDF", kemudian klik "Simpan Textbook".' },
+          { title: 'Import & Export Katalog Excel (Khusus Pengelola)', desc: 'Untuk input massal, unduh "Template Excel", isi daftar buku sesuai format kolom, unggah lewat "Import Excel", atau cadangkan seluruh katalog lewat tombol "Export Excel".' }
+        ],
+        tips: [
+          'Cantumkan sitasi lengkap (penulis, tahun, judul, edisi) setiap kali mengutip textbook ke dalam Laporan Harian PPDH, skripsi, tesis, atau naskah JoPS.'
+        ]
+      },
+      stok: {
+        enabled: true,
+        badge: 'SOP Stok Opname & Kartu Stok',
+        title: 'SOP Stok Opname BHP, Bahan Kimia & Kartu Mutasi Stok',
+        summary: 'Panduan memantau stok habis pakai dan reagen, memperhatikan peringatan kedaluwarsa, mencatat stok masuk, serta menggunakan Kartu Stok (Mutasi) dan ekspor Excel/CSV.',
+        steps: [
+          { title: 'Cek Banner Peringatan Kedaluwarsa & Stok Tipis', desc: 'Perhatikan banner peringatan otomatis di bagian paling atas halaman yang menandai bahan kimia/reagen mendekati tanggal kedaluwarsa atau stok di bawah batas minimum.' },
+          { title: 'Pantau Stok Opname BHP & Bahan Kimia (Subtab 1 & 2)', desc: 'Buka subtab "Stok Opname Alat Habis Pakai" atau "Stok Opname Bahan Kimia & Reagen" untuk melihat saldo terkini. Pengelola dapat menambah item baru lewat "Tambah Alat Habis Pakai" / "Tambah Bahan Kimia & Reagen" atau menggunakan Template/Import/Export Excel.' },
+          { title: 'Catat Stok Masuk & Pantau Mutasi (Subtab Kartu Stok)', desc: 'Pada subtab "Kartu Stok (Mutasi)", Pengelola dapat mencatat penambahan barang baru lewat tombol "Catat Stok Masuk", menyaring riwayat berdasarkan Kategori Barang, Item Spesifik, dan rentang tanggal.' },
+          { title: 'Cetak & Ekspor Laporan Mutasi', desc: 'Gunakan tombol "Cetak" atau "Export CSV" pada Kartu Stok untuk keperluan pelaporan opname berkala. Pengambilan bahan oleh pengguna tetap wajib lewat menu Transaksi Laboratorium.' }
+        ],
+        tips: [
+          'Jangan mengubah saldo langsung tanpa catatan mutasi agar riwayat keluar-masuk pada Kartu Stok tetap akurat untuk audit lab.'
+        ]
+      },
+      aset: {
+        enabled: true,
+        badge: 'SOP Aset & Label QR',
+        title: 'SOP Inventaris Aset BMN, Scan QR & Cetak Label',
+        summary: 'Cara mengecek ketersediaan dan kondisi aset laboratorium, memindai kode QR alat, mencetak label QR, serta mengelola data aset via form maupun Excel.',
+        steps: [
+          { title: 'Cari & Cek Kondisi Aset Laboratorium', desc: 'Gunakan kolom pencarian dan filter pada "Daftar Aset Laboratorium Parasitologi Veteriner" untuk memeriksa jumlah unit, spesifikasi, dan kondisi alat (Baik/Perawatan) sebelum meminjam.' },
+          { title: 'Gunakan Fitur "Scan QR Aset"', desc: 'Klik tombol "Scan QR Aset" menggunakan kamera perangkat untuk langsung memindai label QR pada fisik mikroskop atau instrumen dan melihat detail identitas aset secara instan.' },
+          { title: 'Cetak Label QR & Tambah Aset (Khusus Pengelola)', desc: 'Pengelola dapat menambah instrumen baru lewat tombol "Tambah Aset", lalu mencetak stiker identitas inventaris melalui tombol "Cetak Label QR".' },
+          { title: 'Import & Export Data BMN Excel (Khusus Pengelola)', desc: 'Gunakan "Template Excel" dan "Import Excel" untuk pemutakhiran data BMN massal, serta "Export Excel" untuk pelaporan inventaris fakultas.' }
+        ],
+        tips: [
+          'Tempelkan label QR pada bagian bodi alat yang rata dan tidak mengganggu lensa, tombol kontrol, atau ventilasi instrumen.'
+        ]
+      },
+      maintenance: {
+        enabled: true,
+        badge: 'SOP Maintenance & Perbaikan',
+        title: 'SOP Pelaporan Kerusakan & Logbook Maintenance Alat',
+        summary: 'Alur melaporkan kendala instrumen melalui Formulir Maintenance, penguncian alat selama perawatan, hingga pemantauan Logbook Maintenance Alat.',
+        steps: [
+          { title: 'Cek Daftar Alat yang Sedang Maintenance', desc: 'Lihat panel atas "Informasi Alat Sedang Maintenance" untuk mengetahui instrumen mana yang saat ini tidak bisa dipinjam karena sedang dalam perbaikan atau kalibrasi.' },
+          { title: 'Isi Formulir Maintenance Alat Laboratorium', desc: 'Jika menemukan kerusakan (lensa berjamur, lampu putus, kalibrasi meleset, dll.), isi "Pilih Alat Laboratorium", "Jenis Maintenance", "Tanggal Mulai", "Teknisi / Penanggung Jawab", dan "Keterangan / Keluhan Alat", lalu klik "Simpan ke Logbook Maintenance".' },
+          { title: 'Penguncian Otomatis Selama Status Sedang Maintenance', desc: 'Alat yang tercatat berstatus "Sedang Maintenance" dapat dikunci otomatis dari menu Transaksi Laboratorium (sesuai pengaturan workflow) agar tidak terpinjam sebelum aman digunakan.' },
+          { title: 'Selesaikan Maintenance & Buka Kembali Akses Alat', desc: 'Pantau riwayat pada "Logbook Maintenance Alat" (filter Sedang Maintenance / Selesai). Setelah perbaikan dan uji fungsi tuntas, ubah status menjadi Selesai agar alat kembali aktif.' }
+        ],
+        tips: [
+          'Tuliskan gejala kerusakan secara spesifik pada kolom Keterangan agar teknisi dapat menyiapkan suku cadang lebih cepat.'
+        ]
+      },
+      laporan_ppdh: {
+        enabled: true,
+        badge: 'SOP Laporan Harian PPDH',
+        title: 'SOP Pengisian Laporan Harian Pemeriksaan Sampel PPDH',
+        summary: 'Panduan mahasiswa PPDH mengisi 13 kolom Formulir Laporan Harian (Draft/Kirim/Ekspor PDF) serta panduan Dosen Pembimbing & Ketua Divisi memeriksa laporan.',
+        steps: [
+          { title: 'Isi Identitas & Periode PPDH (Kolom 1-6)', desc: 'Pada subtab "Formulir Laporan Harian", pastikan Nama Pemeriksa, NIM, PPDH Gelombang, Tandem, dan Kelompok sesuai penugasan Anda, lalu isi "6. Tanggal Pemeriksaan".' },
+          { title: 'Catat Sampel, Lokasi & Diagnosis Sementara (Kolom 7-10)', desc: 'Pilih atau ketik manual "7. Jenis Sampel", isi "8. Lokasi Pengambilan Sampel", dan tuliskan hasil temuan pada "10. Hasil Diagnosis / Identifikasi Sementara".' },
+          { title: 'Unggah Foto Pemeriksaan, Gambar Pembanding & Referensi (Kolom 11-13)', desc: 'Unggah "11. Foto Hasil Pemeriksaan" dari mikroskop/Optilab, unggah "12. Gambar Referensi" sebagai pembanding morfologi parasit, dan isi "13. Referensi" (teks buku, DOI, atau URL jurnal).' },
+          { title: 'Simpan sebagai Draft atau Kirim Laporan', desc: 'Klik "Simpan sebagai Draft" jika masih akan dilengkapi, atau klik "Kirim Laporan" jika sudah final. Pantau status & unduh arsip melalui subtab "Riwayat Laporan Kelompok" dan tombol "Ekspor PDF".' },
+          { title: 'Pemeriksaan oleh Dosen Pembimbing & Ketua Divisi', desc: 'Dosen Pembimbing memeriksa laporan pada tab "Kelompok Bimbingan Saya" (filter Belum Diperiksa / Riwayat Selesai), sedangkan Ketua Divisi memantau seluruh gelombang & mengekspor rekap melalui "Ekspor Excel" atau "Ekspor PDF".' }
+        ],
+        tips: [
+          'Gunakan tombol "Batal Edit" bila ingin membatalkan perubahan saat menyunting draft laporan.',
+          'Pastikan foto mikroskopis tajam dan mencantumkan perbesaran/skala atau keterangan spesies pada deskripsi diagnosis.'
+        ]
+      },
+      pengaturan_ppdh: {
+        enabled: true,
+        badge: 'SOP Pengaturan PPDH',
+        title: 'SOP Pengaturan Gelombang, Tandem, Kelompok & Pembimbing PPDH',
+        summary: 'Panduan Pengelola dan Ketua Divisi mengelola 3 subtab pengaturan PPDH: Dashboard & Rekap Laporan, Gelombang & Tandem, serta pembagian Kelompok 1-3 & Dosen Pembimbing.',
+        steps: [
+          { title: 'Kelola PPDH Gelombang (Subtab Gelombang & Tandem)', desc: 'Isi Nama Gelombang, Tahun, tanggal Mulai-Selesai, centang "Tandai sebagai Gelombang Aktif", lalu klik "Simpan Gelombang".' },
+          { title: 'Buat Tandem 1-6 Secara Cepat atau Manual', desc: 'Gunakan tombol otomatis "+ Buat Paket Tandem 1-6 & Kelompok 1-3" untuk membentuk struktur standar satu gelombang sekaligus, atau atur manual pada bagian "2. Kelola Tandem" lalu klik "Simpan Tandem".' },
+          { title: 'Atur Kelompok 1/2/3, Anggota & Dosen Pembimbing', desc: 'Buka subtab "Kelompok, Mahasiswa & Dosen", pilih PPDH Gelombang, Tandem, Kelompok (1/2/3), dan Dosen Pembimbing Kelompok, tambahkan mahasiswa anggota, lalu klik "Simpan Kelompok".' },
+          { title: 'Monitoring & Ekspor Rekap Laporan', desc: 'Buka subtab "Dashboard & Rekap Laporan" untuk menyaring seluruh laporan harian PPDH per gelombang/tandem/kelompok dan unduh rekapnya lewat "Ekspor Excel" atau "Ekspor PDF".' }
+        ],
+        tips: [
+          'Pastikan hanya gelombang yang sedang berjalan yang ditandai aktif agar mahasiswa PPDH tidak keliru memilih gelombang saat mengisi laporan.'
+        ]
+      },
+      guide: {
+        enabled: true,
+        badge: 'SOP Panduan K3 & Insiden',
+        title: 'SOP Pusat Panduan K3, SOP Penggunaan Alat & Laporan Kecelakaan Kerja',
+        summary: 'Panduan menggunakan 3 subtab K3: membaca 3 SOP K3 dasar bersama Si Aska, mengakses/mengunggah SOP Penggunaan Alat, serta membuat Laporan Kecelakaan Kerja (PDF).',
+        steps: [
+          { title: 'Pelajari 3 SOP K3 Utama (Subtab Panduan & 3 SOP K3)', desc: 'Baca "SOP Bekerja Di Laboratorium", "SOP Pembuangan Bahan Kimia & Limbah", dan "SOP Penyimpanan & Pemindahan Bahan Kimia", serta gunakan tombol pintas Wajib APD, Limbah B3 & Hewan Coba, Penyimpanan Bahan Kimia, dan Prosedur Darurat & P3K.' },
+          { title: 'Akses & Unggah SOP Alat (Subtab SOP Penggunaan Alat)', desc: 'Pengguna dapat membaca/mengunduh SOP khusus tiap alat dari daftar yang tersedia. Pengelola dapat mengunggah berkas PDF/DOC/Gambar SOP baru per kategori/unit alat lalu klik "Simpan & Publikasikan SOP Alat".' },
+          { title: 'Buat Laporan Insiden (Subtab Laporan Kecelakaan Kerja PDF)', desc: 'Jika terjadi kecelakaan kerja atau tumpahan berbahaya, lengkapi Formulir Laporan Investigasi Insiden (Nomor Laporan, Tanggal, Judul, Tempat, Waktu, Potensi Keparahan, Jenis Insiden/Kontak, Korban, dan Akibat Material/Lingkungan).' },
+          { title: 'Simpan & Unduh Laporan PDF', desc: 'Klik "Simpan Laporan & Unduh PDF" agar laporan tersimpan ke "Arsip Laporan Kecelakaan Kerja" sekaligus terunduh sebagai berkas PDF resmi untuk tindak lanjut K3 fakultas.' }
+        ],
+        tips: [
+          'Utamakan keselamatan diri dan pertolongan pertama sebelum mengisi formulir investigasi insiden.'
+        ]
+      },
+      overview: {
+        enabled: true,
+        badge: 'SOP Dashboard Utama',
+        title: 'SOP Penggunaan Dashboard Utama SIMLAB',
+        summary: 'Cara membaca pemberitahuan alat maintenance, kartu metrik KPI, Informasi Lab & Akun, grafik Statistik Aktivitas & Pemeriksaan Parasit, serta Log Aktivitas Terkini.',
+        steps: [
+          { title: 'Perhatikan Banner Pemberitahuan Maintenance', desc: 'Jika ada instrumen yang sedang dalam perawatan, banner pemberitahuan akan muncul di bagian atas lengkap dengan tombol "Lihat Logbook Maintenance".' },
+          { title: 'Pantau Kartu KPI & Informasi Lab & Akun', desc: 'Tinjau ringkasan statistik layanan sesuai peran Anda dan pastikan data identitas singkat pada kartu Informasi Lab & Akun sudah sesuai.' },
+          { title: 'Baca Grafik Statistik & Log Aktivitas Terkini', desc: 'Pantau tren bulanan pada grafik "Statistik Aktivitas & Pemeriksaan Parasit" serta daftar "Log Aktivitas Terkini" (termasuk pintasan "Periksa Laporan Sekarang" bagi pembimbing/pengelola).' },
+          { title: 'Navigasi Cepat ke Semua Menu Layanan', desc: 'Gunakan menu sidebar di sisi kiri (atau bilah menu bawah pada layar HP) untuk membuka menu Penelitian, Transaksi, Pelayanan Sampel, Peminjaman Tempat, Textbook, Berita, dan lainnya.' }
+        ],
+        tips: [
+          'Pengelola dapat menyesuaikan visibilitas widget Dashboard untuk masing-masing peran melalui Setting Center > Widget Dashboard.'
+        ]
+      },
+      users: {
+        enabled: true,
+        badge: 'SOP Manajemen Pengguna',
+        title: 'SOP Manajemen Daftar Pengguna Terdaftar (SIMLAB)',
+        summary: 'Panduan Pengelola memverifikasi akun pendaftar baru, menetapkan peran (role) pengguna, serta menjaga keamanan daftar akun SIMLAB.',
+        steps: [
+          { title: 'Periksa Identitas Pengguna pada Tabel Terdaftar', desc: 'Cari dan tinjau data nama, NIM/NIP, email, instansi, dan peran pengguna pada "Daftar Pengguna Terdaftar (SIMLAB)".' },
+          { title: 'Tetapkan atau Sesuaikan Peran (Role) Akun', desc: 'Pastikan setiap pengguna mendapat role yang tepat (Pengelola, Dosen, PPDH, Mahasiswa, atau Umum) agar menu dan hak akses sesuai kewenangan.' },
+          { title: 'Aktifkan atau Nonaktifkan Akun Sesuai Kebutuhan', desc: 'Nonaktifkan akun yang sudah tidak aktif atau terindikasi ganda agar keamanan data laboratorium tetap terjaga.' }
+        ],
+        tips: [
+          'Berikan hak akses Pengelola hanya kepada staf laboratorium yang berwenang mengubah pengaturan global.'
+        ]
+      },
+      profile: {
+        enabled: true,
+        badge: 'SOP Profil & Keamanan Akun',
+        title: 'SOP Kelengkapan Profil Pengguna & Ubah Password',
+        summary: 'Panduan memperbarui foto profil, data registrasi lengkap (termasuk Gelombang/Tandem/Kelompok PPDH), serta mengganti password akun dengan aman.',
+        steps: [
+          { title: 'Perbarui Foto Profil & Data Lengkap Registrasi', desc: 'Pada bagian "Data Lengkap Profil & Registrasi", lengkapi Status/Jenjang, Nama Lengkap & Gelar, NIM/NIP, Email Aktif, No. WhatsApp, Asal Kampus, Fakultas, Program Studi, Alamat Lengkap, serta Gelombang/Tandem/Kelompok bagi mahasiswa PPDH.' },
+          { title: 'Simpan Perubahan Profil', desc: 'Klik tombol "Simpan Perubahan Profil" agar identitas terbaru langsung digunakan pada formulir penelitian, laporan PPDH, dan dokumen cetak.' },
+          { title: 'Ubah Password Secara Berkala', desc: 'Pada bagian "Keamanan Akun & Ubah Password", masukkan Password Saat Ini, Password Baru, dan Konfirmasi Password Baru, lalu klik "Perbarui Password".' }
+        ],
+        tips: [
+          'Pastikan nomor WhatsApp aktif agar laboran mudah menghubungi Anda terkait status sampel atau peminjaman alat.'
+        ]
+      },
+      settings: {
+        enabled: true,
+        badge: 'SOP Settings Center',
+        title: 'SOP Settings Center & Sinkronisasi Cloud (Khusus Pengelola)',
+        summary: 'Panduan mengelola seluruh kategori pengaturan global SIMLAB (Profil Lab, Beranda & Alur Cepat, SOP Tiap Menu, Tarif, Dokumen, Hak Akses, Keamanan & Akun Uji Coba) dan menyimpannya ke cloud.',
+        steps: [
+          { title: 'Pilih Kategori Pengaturan di Panel Kiri', desc: 'Pilih kategori yang ingin diubah, termasuk "Beranda, Agenda & Pengumuman" (untuk Alur Cepat 3 Langkah), "SOP & Panduan Tiap Menu" (untuk mengedit seluruh 16 SOP menu), "Tarif & SOP Pelayanan Sampel", hingga "Keamanan, Maintenance & Cloud".' },
+          { title: 'Edit Pengaturan dengan Aman Tanpa Takut Ter-reset', desc: 'Selama Anda mengisi atau mengedit kolom di Settings Center, sistem otomatis menandai form aktif sehingga sinkronisasi latar belakang tidak akan menimpa ketikan Anda.' },
+          { title: 'Klik "Simpan Perubahan" untuk Sinkronisasi Cloud', desc: 'Setelah selesai mengubah pengaturan, klik tombol "Simpan Perubahan" di bagian bawah agar seluruh konfigurasi tersimpan ke Supabase cloud dan langsung aktif bagi seluruh pengguna (gunakan "Batal" untuk membatalkan atau "Reset Default" bila perlu).' }
+        ],
+        tips: [
+          'Pada sesi Akun Uji Coba (Demo), perubahan di Settings Center hanya berlaku lokal di sesi demo dan tidak mengubah database cloud produksi.'
+        ]
+      }
+    };
 
     const DEFAULT_STATE = {
       agendas: [],
@@ -1209,6 +1504,7 @@
           customFooterBg: '',
           customBadges: { zi: '', smart: '', kampus: '', qs276: '' }
         },
+        menuSops: JSON.parse(JSON.stringify(DEFAULT_MENU_SOPS)),
         landingPage: {
           heroBadge: 'SELAMAT DATANG DI PORTAL LABORATORIUM',
           heroTitle: 'SIMLAB Parasitologi Veteriner',
@@ -1237,7 +1533,44 @@
           liveStatusDesc: 'Pantau kesiapan instrumen utama dan jadwal ruang laboratorium secara otomatis dari database BMN & peminjaman sebelum datang ke lab.',
           serviceCatalogTitle: 'Katalog Layanan Uji Sampel Parasitologi',
           serviceCatalogLimit: 6,
+          quickFlowBadge: 'Panduan Praktis',
+          quickFlowBadgeEn: 'Quick Guide',
           quickFlowTitle: 'Alur Cepat Layanan Lab dalam 3 Langkah',
+          quickFlowTitleEn: 'Quick Lab Service Flow in 3 Steps',
+          quickFlowDesc: 'Pilih kebutuhan Anda untuk melihat tahapan singkat dari pendaftaran hingga hasil selesai.',
+          quickFlowDescEn: 'Select your role to view a quick step-by-step guide from registration to final results.',
+          quickFlowTabs: [
+            {
+              id: 'sample',
+              labelId: 'Umum & Peneliti (Uji Sampel)',
+              labelEn: 'Public & Researchers (Sample Testing)',
+              steps: [
+                { num: '01', icon: 'clipboard-list', titleId: 'Cek SOP & Registrasi', titleEn: 'Register & Prepare Sample', descId: 'Periksa syarat preparasi sampel dan tarif resmi, lalu masuk atau daftar akun Umum/Peneliti untuk mengisi formulir uji sampel.', descEn: 'Review sample preparation SOPs and tariffs, then log in or register as a Public/Researcher user to submit a sample request.', ctaId: 'Lihat Tarif & SOP', ctaEn: 'View SOP & Tariffs', action: 'service', customUrl: '' },
+                { num: '02', icon: 'truck', titleId: 'Antar Sampel ke Lab', titleEn: 'Drop Off Sample at Lab', descId: 'Serahkan sampel berlabel rapi ke Laboratorium Parasitologi Kampus MERR C pada jam layanan untuk mendapatkan kode registrasi.', descEn: 'Deliver your properly labeled sample to the Parasitology Lab at Kampus MERR C during service hours and receive a registration code.', ctaId: 'Masuk / Ajukan Sampel', ctaEn: 'Login / Submit Sample', action: 'auth', customUrl: '' },
+                { num: '03', icon: 'search-check', titleId: 'Lacak & Unduh Hasil', titleEn: 'Track & Download Report', descId: 'Pantau progres pemeriksaan langsung melalui kolom Lacak Sampel di halaman depan dan unduh hasil resmi setelah terverifikasi.', descEn: 'Monitor real-time testing status using your sample code on the homepage and download the verified diagnostic report once finished.', ctaId: 'Lacak Status Sampel', ctaEn: 'Track Sample Now', action: 'tracker', customUrl: '' }
+              ]
+            },
+            {
+              id: 'loan',
+              labelId: 'Dosen & PPDH (Alat/Ruang)',
+              labelEn: 'Lecturers & PPDH (Equipment/Room)',
+              steps: [
+                { num: '01', icon: 'eye', titleId: 'Cek Ketersediaan Live', titleEn: 'Check Live Availability', descId: 'Pantau jumlah Mikroskop Binokuler, Optilab, Sentrifugasi, dan ketersediaan ruang lab langsung dari indikator live di atas.', descEn: 'Inspect available Binocular Microscopes, Optilab units, Centrifuges, and room schedules directly on the homepage.', ctaId: 'Lihat Status Alat', ctaEn: 'Check Equipment Above', action: 'live_status', customUrl: '' },
+                { num: '02', icon: 'calendar-check', titleId: 'Ajukan Pinjam di Workspace', titleEn: 'Submit Borrowing Form', descId: 'Masuk menggunakan akun Dosen, Peneliti, atau PPDH untuk mengajukan peminjaman alat, ruang lab, atau bahan penelitian.', descEn: 'Sign in with your Lecturer, Researcher, or PPDH account to submit equipment or lab room borrowing requests.', ctaId: 'Masuk ke Workspace', ctaEn: 'Login to Workspace', action: 'auth', customUrl: '' },
+                { num: '03', icon: 'rotate-ccw', titleId: 'Gunakan & Kembalikan Tepat Waktu', titleEn: 'Use & Return on Time', descId: 'Gunakan instrumen sesuai SOP K3 laboratorium dan kembalikan sesuai jadwal dengan pengingat otomatis dari SIMLAB.', descEn: 'Use equipment following K3 guidelines and return items before the due date with automatic reminders in SIMLAB.', ctaId: 'Pelajari Fitur', ctaEn: 'Explore Features', action: 'features', customUrl: '' }
+              ]
+            },
+            {
+              id: 'guest',
+              labelId: 'Tamu (Info & Kunjungan)',
+              labelEn: 'Guests (Info & Visits)',
+              steps: [
+                { num: '01', icon: 'compass', titleId: 'Kenali Profil & Staf Lab', titleEn: 'Browse Lab Profile & Staff', descId: 'Jelajahi profil fasilitas laboratorium, tim dosen pemeriksa, serta informasi layanan tanpa perlu membuat akun.', descEn: 'Explore our diagnostic facilities, lecturer team, and academic services without needing an account.', ctaId: 'Lihat Staf Lab', ctaEn: 'View Lab Staff', action: 'staff', customUrl: '' },
+                { num: '02', icon: 'user-check', titleId: 'Masuk via Akses Tamu', titleEn: 'Enter Guest Mode', descId: 'Gunakan mode Akses Tamu untuk mengisi buku tamu kunjungan digital atau melihat informasi publik laboratorium.', descEn: 'Use Guest Access to fill in the digital visitor logbook or view public laboratory information and schedules.', ctaId: 'Buka Akses Tamu', ctaEn: 'Open Guest Access', action: 'guest', customUrl: '' },
+                { num: '03', icon: 'phone-call', titleId: 'Koordinasi Kunjungan', titleEn: 'Coordinate with Lab Staff', descId: 'Hubungi laboran melalui WhatsApp resmi atau kunjungi Kampus MERR C FKH UNAIR untuk kunjungan instansi dan kerja sama.', descEn: 'Contact our lab technician via WhatsApp or visit Kampus MERR C FKH UNAIR for institutional visits and collaborations.', ctaId: 'Lihat Kontak & Peta', ctaEn: 'Contact Lab Staff', action: 'contact', customUrl: '' }
+              ]
+            }
+          ],
           facilityTitle: 'Riset, Fasilitas & Layanan Terpadu',
           facilityDesc: 'Mendukung pendidikan, penelitian tugas akhir (D3, S1, S2, S3), rotasi profesi dokter hewan (PPDH), serta layanan diagnosa parasitologi berbasis keselamatan kerja (K3).',
           enableAnimations: true,
@@ -1288,6 +1621,7 @@
         },
         security: {
           enableAuthentication: true,
+          showDemoAccounts: true,
           sessionTimeoutMin: 60,
           minPasswordLen: 6,
           maintenanceMode: false,
@@ -1365,6 +1699,7 @@
     }
 
     function saveState(opts) {
+      if (currentUser && currentUser.isDemo) return;
       if (!isSupabaseEnabled()) return;
       clearTimeout(_simlabPushTimer);
       if (opts && opts.immediate) {
@@ -1384,7 +1719,7 @@
       };
       const el = document.createElement('div');
       const showBar = !(appState && appState.settings && appState.settings.ux && appState.settings.ux.enableToastBar === false);
-      el.className = `toast-enter pointer-events-auto relative overflow-hidden px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all ${colors[type] || colors.info}`;
+      el.className = `toast-enter pointer-events-auto relative overflow-hidden px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-colors ${colors[type] || colors.info}`;
       el.innerHTML = `<span>${escHtml(String(message ?? ''))}</span>${showBar ? '<span class="toast-progress-bar absolute left-0 right-0 bottom-0 h-1 bg-white/60"></span>' : ''}`;
       container.appendChild(el);
       setTimeout(() => {
@@ -1393,6 +1728,169 @@
         setTimeout(() => el.remove(), 250);
       }, 3400);
     }
+
+    // === Unified Reversible Confirm & Form Dialog Modal + Layout Skeleton Helpers (v20261221a) ===
+    let _simlabDialogActiveResolve = null;
+    let _simlabDialogLastFocus = null;
+    let _simlabDialogCloseTimer = null;
+
+    function closeSimlabDialog(resultValue) {
+      const overlay = document.getElementById('simlab-dialog-modal');
+      if (!overlay) return;
+      overlay.classList.remove('is-open');
+      clearTimeout(_simlabDialogCloseTimer);
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      _simlabDialogCloseTimer = setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, reduced ? 0 : 160);
+      const resolve = _simlabDialogActiveResolve;
+      _simlabDialogActiveResolve = null;
+      if (_simlabDialogLastFocus && typeof _simlabDialogLastFocus.focus === 'function') {
+        try { _simlabDialogLastFocus.focus(); } catch (_) {}
+      }
+      _simlabDialogLastFocus = null;
+      if (resolve) resolve(resultValue);
+    }
+
+    function openSimlabDialogCore({ title, subtitle = '', message = '', fields = [], submitLabel = 'Simpan', cancelLabel = 'Batal', tone = 'primary', validate = null }) {
+      const overlay = document.getElementById('simlab-dialog-modal');
+      if (!overlay) return Promise.resolve(null);
+      if (_simlabDialogActiveResolve) {
+        _simlabDialogActiveResolve(null);
+        _simlabDialogActiveResolve = null;
+      }
+      _simlabDialogLastFocus = document.activeElement;
+      clearTimeout(_simlabDialogCloseTimer);
+
+      const titleEl = document.getElementById('simlab-dialog-title');
+      const subEl = document.getElementById('simlab-dialog-subtitle');
+      const msgEl = document.getElementById('simlab-dialog-message');
+      const fieldsEl = document.getElementById('simlab-dialog-fields');
+      const errEl = document.getElementById('simlab-dialog-error');
+      const formEl = document.getElementById('simlab-dialog-form');
+      const cancelBtn = document.getElementById('simlab-dialog-cancel-btn');
+      const closeBtn = document.getElementById('simlab-dialog-close-btn');
+      const submitBtn = document.getElementById('simlab-dialog-submit-btn');
+
+      titleEl.textContent = title || 'Konfirmasi';
+      if (subtitle) { subEl.textContent = subtitle; subEl.classList.remove('hidden'); }
+      else { subEl.textContent = ''; subEl.classList.add('hidden'); }
+
+      if (message) { msgEl.textContent = message; msgEl.classList.remove('hidden'); }
+      else { msgEl.textContent = ''; msgEl.classList.add('hidden'); }
+
+      errEl.textContent = '';
+      errEl.classList.add('hidden');
+      cancelBtn.textContent = cancelLabel || 'Batal';
+      submitBtn.textContent = submitLabel || 'Simpan';
+      submitBtn.className = tone === 'danger'
+        ? 'w-full sm:w-auto min-h-[42px] px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-sm transition-colors'
+        : 'w-full sm:w-auto min-h-[42px] px-5 py-2 rounded-xl bg-unair-700 hover:bg-unair-800 text-white font-semibold text-sm shadow-sm transition-colors';
+
+      if (fields && fields.length) {
+        fieldsEl.classList.remove('hidden');
+        fieldsEl.innerHTML = fields.map((f, idx) => {
+          const fid = `simlab-dlg-field-${idx}`;
+          const labelHtml = `<label for="${fid}" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">${escHtml(f.label || f.name)}</label>`;
+          const helpHtml = f.help ? `<p class="text-[11px] text-slate-500 mt-1">${escHtml(f.help)}</p>` : '';
+          if (f.type === 'select') {
+            const optsHtml = (f.options || []).map(o => `<option value="${escHtml(String(o.value))}" ${String(o.value) === String(f.value ?? '') ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('');
+            const searchHtml = f.searchable
+              ? `<input type="search" data-select-filter="${fid}" placeholder="Ketik untuk menyaring item..." class="w-full min-h-[38px] mb-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-unair-500 outline-none" />`
+              : '';
+            return `<div>${labelHtml}${searchHtml}<select id="${fid}" name="${escHtml(f.name)}" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-unair-500 outline-none" ${f.required ? 'required' : ''}>${optsHtml}</select>${helpHtml}</div>`;
+          }
+          const minAttr = f.min !== undefined ? `min="${escHtml(String(f.min))}"` : '';
+          const stepAttr = f.step !== undefined ? `step="${escHtml(String(f.step))}"` : '';
+          const phAttr = f.placeholder ? `placeholder="${escHtml(f.placeholder)}"` : '';
+          return `<div>${labelHtml}<input id="${fid}" name="${escHtml(f.name)}" type="${escHtml(f.type || 'text')}" value="${escHtml(String(f.value ?? ''))}" ${minAttr} ${stepAttr} ${phAttr} ${f.required ? 'required' : ''} class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-unair-500 outline-none" />${helpHtml}</div>`;
+        }).join('');
+        fieldsEl.querySelectorAll('[data-select-filter]').forEach(searchInp => {
+          const sel = document.getElementById(searchInp.dataset.selectFilter);
+          if (!sel) return;
+          const allOpts = Array.from(sel.options).map(o => ({ value: o.value, text: o.textContent }));
+          searchInp.addEventListener('input', () => {
+            const q = searchInp.value.trim().toLowerCase();
+            const filtered = q ? allOpts.filter(o => o.text.toLowerCase().includes(q)) : allOpts;
+            sel.innerHTML = filtered.length
+              ? filtered.map(o => `<option value="${escHtml(o.value)}">${escHtml(o.text)}</option>`).join('')
+              : '<option value="">Tidak ada item cocok</option>';
+          });
+        });
+      } else {
+        fieldsEl.innerHTML = '';
+        fieldsEl.classList.add('hidden');
+      }
+
+      overlay.classList.remove('hidden');
+      void overlay.offsetWidth;
+      overlay.classList.add('is-open');
+      if (typeof safeLucideIcons === 'function') safeLucideIcons();
+
+      return new Promise(resolve => {
+        _simlabDialogActiveResolve = resolve;
+        const onCancel = () => { cleanup(); closeSimlabDialog(null); };
+        const onBackdropClick = (ev) => { if (ev.target === overlay) onCancel(); };
+        const onKeyDown = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); onCancel(); } };
+        const onSubmit = (ev) => {
+          ev.preventDefault();
+          const values = {};
+          (fields || []).forEach((f, idx) => {
+            const el = document.getElementById(`simlab-dlg-field-${idx}`);
+            values[f.name] = el ? el.value : '';
+          });
+          if (typeof validate === 'function') {
+            const errMsg = validate(values);
+            if (errMsg) {
+              errEl.textContent = errMsg;
+              errEl.classList.remove('hidden');
+              return;
+            }
+          }
+          cleanup();
+          closeSimlabDialog(fields && fields.length ? values : true);
+        };
+        function cleanup() {
+          cancelBtn.removeEventListener('click', onCancel);
+          closeBtn.removeEventListener('click', onCancel);
+          overlay.removeEventListener('click', onBackdropClick);
+          document.removeEventListener('keydown', onKeyDown);
+          formEl.removeEventListener('submit', onSubmit);
+        }
+        cancelBtn.addEventListener('click', onCancel);
+        closeBtn.addEventListener('click', onCancel);
+        overlay.addEventListener('click', onBackdropClick);
+        document.addEventListener('keydown', onKeyDown);
+        formEl.addEventListener('submit', onSubmit);
+
+        // Focus first field for forms, or Cancel button for destructive confirmations (RX-IX-04: no default destructive button)
+        setTimeout(() => {
+          const firstField = fieldsEl.querySelector('input, select, textarea');
+          if (firstField) firstField.focus();
+          else if (tone === 'danger') cancelBtn.focus();
+          else submitBtn.focus();
+        }, 30);
+      });
+    }
+
+    async function simlabConfirm({ title = 'Konfirmasi Tindakan', subtitle = '', message = '', confirmLabel = 'Ya, Lanjutkan', cancelLabel = 'Batal', tone = 'danger' } = {}) {
+      const res = await openSimlabDialogCore({ title, subtitle, message, fields: [], submitLabel: confirmLabel, cancelLabel, tone });
+      return res === true;
+    }
+
+    async function simlabFormDialog(opts) {
+      return await openSimlabDialogCore(opts);
+    }
+
+    function buildSimlabSkeletonRows(cols = 5, rows = 4) {
+      return Array.from({ length: rows }).map(() =>
+        `<tr>${Array.from({ length: cols }).map((_, idx) =>
+          `<td class="px-3 py-3"><div class="simlab-skeleton-bar h-4 ${idx === 0 ? 'w-28' : 'w-20'}"></div></td>`
+        ).join('')}</tr>`
+      ).join('');
+    }
+    window.buildSimlabSkeletonRows = buildSimlabSkeletonRows;
+
 
     const ASKA_TIPS = [
       'Hi Parasweet! Jangan lupa pakai sarung tangan nitril sebelum memeriksa sampel feses ya!',
@@ -1621,6 +2119,24 @@
     }
     document.getElementById('guest-enter-btn').addEventListener('click', enterAsGuest);
     document.getElementById('quick-guest-btn').addEventListener('click', enterAsGuest);
+
+    const DEMO_ACCOUNTS = {
+      pengelola: { id: 'demo-pengelola', isDemo: true, role: 'pengelola', name: 'Demo Pengelola Lab', idNum: '198901012015041001', email: 'demo.pengelola@simlab.local', status: 'Pengelola Laboratorium', prodi: 'Divisi Parasitologi Veteriner', campus: 'FKH Universitas Airlangga', phone: '081200000001' },
+      dosen: { id: 'demo-dosen', isDemo: true, role: 'dosen', name: 'Dr. Demo Dosen, drh., M.Si.', idNum: '198205122008121002', email: 'demo.dosen@simlab.local', status: 'Dosen', prodi: 'Kedokteran Hewan', campus: 'FKH Universitas Airlangga', phone: '081200000002' },
+      ppdh: { id: 'demo-ppdh', isDemo: true, role: 'ppdh', name: 'Demo Mahasiswa PPDH', idNum: '161241001', email: 'demo.ppdh@simlab.local', status: 'PPDH', prodi: 'Profesi Dokter Hewan', campus: 'FKH Universitas Airlangga', phone: '081200000003' },
+      mahasiswa: { id: 'demo-mahasiswa', isDemo: true, role: 'mahasiswa', name: 'Demo Mahasiswa Peneliti', idNum: '161211045', email: 'demo.mahasiswa@simlab.local', status: 'S1', prodi: 'Kedokteran Hewan', campus: 'FKH Universitas Airlangga', phone: '081200000004' },
+      umum: { id: 'demo-umum', isDemo: true, role: 'umum', name: 'Demo Pengguna Umum', idNum: 'UMUM-DEMO-01', email: 'demo.umum@simlab.local', status: 'Eksternal / Umum', prodi: 'Klinik Hewan Mitra', campus: 'Surabaya', phone: '081200000005' }
+    };
+
+    function loginDemoAccount(role) {
+      const acc = DEMO_ACCOUNTS[role];
+      if (!acc) return;
+      runWithShortLoader('onLogin', async () => {
+        enterWorkspace(Object.assign({}, acc));
+        showToast(`Masuk sebagai ${acc.name} (Mode Uji Coba). Data cloud tetap aman.`, 'info');
+      }, `Membuka sesi uji coba ${acc.name}...`);
+    }
+    window.loginDemoAccount = loginDemoAccount;
 
     function updateRegIdNumLabel(roleVal) {
       const isUmum = roleVal === 'umum';
@@ -1929,8 +2445,16 @@
 
     const sidebar = document.getElementById('sidebar');
     const backdrop = document.getElementById('sidebar-backdrop');
-    function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
-    document.getElementById('open-sidebar-btn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+    function closeSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+    }
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none', 'hidden');
+      backdrop.classList.add('opacity-100', 'pointer-events-auto');
+    });
     document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
     backdrop.addEventListener('click', closeSidebar);
 
@@ -2012,14 +2536,18 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.page === pageId;
         btn.className = active
-          ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition nav-active-pill text-white'
-          : 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-purple-200 hover:bg-white/10 hover:text-white';
+          ? 'nav-btn w-full min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition nav-active-pill text-white'
+          : 'nav-btn w-full min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition text-purple-200 hover:bg-white/10 hover:text-white';
+        if (active) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
       });
       document.querySelectorAll('[data-mobile-page]').forEach(btn => {
         const active = btn.dataset.mobilePage === pageId;
         btn.className = active
-          ? 'flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[10px] font-bold bg-unair-700 text-white shadow-sm transition'
-          : 'flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[10px] font-bold text-slate-600 hover:bg-unair-50 transition';
+          ? 'min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl text-[11px] font-bold bg-unair-700 text-white shadow-sm transition'
+          : 'min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl text-[11px] font-bold text-slate-600 hover:bg-unair-50 transition';
+        if (active) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
       });
       const meta = PAGE_META[pageId] || ['SIMLAB', ''];
       const pageOv = appState.settings?.uiOverrides?.[pageId];
@@ -2037,9 +2565,11 @@
         const section = btn.closest('.page-section');
         section.querySelectorAll('.subtab-btn').forEach(b => {
           const wasHidden = b.classList.contains('hidden');
-          b.className = 'subtab-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-unair-50 transition' + (wasHidden ? ' hidden' : '');
+          b.className = 'subtab-btn min-h-[40px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-unair-50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1' + (wasHidden ? ' hidden' : '');
+          if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', 'false');
         });
-        btn.className = 'subtab-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold bg-unair-700 text-white transition shadow-sm';
+        btn.className = 'subtab-btn min-h-[40px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-unair-700 text-white transition shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1';
+        if (btn.getAttribute('role') === 'tab') btn.setAttribute('aria-selected', 'true');
         section.querySelectorAll('.subtab-panel').forEach(p => p.classList.add('hidden'));
         const panel = document.getElementById('sub-' + btn.dataset.subtab);
         if (panel) {
@@ -2106,6 +2636,186 @@
       });
     }
 
+
+    // Falls back to DEFAULT_MENU_SOPS so older cloud records without menuSops render complete guides.
+    function getNormalizedMenuSop(pageId, srcMap) {
+      const def = DEFAULT_MENU_SOPS[pageId];
+      if (!def) return null;
+      const map = srcMap || (appState && appState.settings && appState.settings.menuSops) || {};
+      const custom = map && map[pageId] ? map[pageId] : {};
+      const stepsSrc = Array.isArray(custom.steps) && custom.steps.length ? custom.steps : def.steps;
+      const tipsSrc = Array.isArray(custom.tips) ? custom.tips : def.tips;
+      return {
+        enabled: custom.enabled !== false,
+        badge: (typeof custom.badge === 'string' && custom.badge.trim()) ? custom.badge.trim() : def.badge,
+        title: (typeof custom.title === 'string' && custom.title.trim()) ? custom.title.trim() : def.title,
+        summary: (typeof custom.summary === 'string' && custom.summary.trim()) ? custom.summary.trim() : def.summary,
+        steps: stepsSrc.map((st, idx) => ({
+          title: (st && typeof st.title === 'string' && st.title.trim()) ? st.title.trim() : (`Langkah ${idx + 1}`),
+          desc: (st && typeof st.desc === 'string') ? st.desc.trim() : ''
+        })),
+        tips: tipsSrc.map(t => String(t || '').trim()).filter(Boolean)
+      };
+    }
+
+    var pendingMenuSopEditorId = null;
+    function openMenuSopEditor(pageId) {
+      if (!currentUser || currentUser.role !== 'pengelola') {
+        showToast('Hanya Pengelola Lab yang dapat mengedit SOP menu.', 'error');
+        return;
+      }
+      pendingMenuSopEditorId = pageId || 'penelitian';
+      activeSettingsCat = 'menu_sops';
+      navigateTo('settings');
+    }
+    window.openMenuSopEditor = openMenuSopEditor;
+
+    function buildMenuSopStepsHtml(sop) {
+      const stepsHtml = sop.steps.map((st, idx) => `
+        <div class="p-3.5 rounded-xl bg-unair-50/75 dark:bg-slate-800/80 border border-purple-100 dark:border-purple-800/50 space-y-1.5">
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-[#5b21b6] to-[#7c3aed] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${String(idx + 1).padStart(2, '0')}</span>
+            <div class="min-w-0">
+              <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">${escHtml(st.title)}</h4>
+              <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${escHtml(st.desc)}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      const tipsHtml = sop.tips.length ? `
+        <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 space-y-1.5">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
+            <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+            <span>Ketentuan &amp; Tips Penting</span>
+          </p>
+          <ul class="list-disc pl-4 space-y-1 text-[11px] sm:text-xs text-amber-950/90 dark:text-amber-100/90">
+            ${sop.tips.map(t => `<li>${escHtml(t)}</li>`).join('')}
+          </ul>
+        </div>
+      ` : '';
+      return `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">${stepsHtml}</div>${tipsHtml}`;
+    }
+
+    function renderMenuSopForPage(pageId) {
+      if (!pageId || !DEFAULT_MENU_SOPS[pageId]) return;
+      const sop = getNormalizedMenuSop(pageId);
+      const isPengelola = Boolean(currentUser && currentUser.role === 'pengelola');
+      const sig = JSON.stringify({ sop, isPengelola });
+
+      if (pageId === 'transaksi') {
+        const subTrxSop = document.getElementById('sub-trx-sop');
+        if (subTrxSop && subTrxSop.dataset.sopSig !== sig) {
+          subTrxSop.dataset.sopSig = sig;
+          if (!sop.enabled) {
+            subTrxSop.innerHTML = `<p class="text-xs text-slate-500">SOP menu ini sedang disembunyikan oleh Pengelola Lab.${isPengelola ? ` <button type="button" onclick="openMenuSopEditor('transaksi')" class="underline font-bold text-unair-700">Aktifkan / Edit SOP</button>` : ''}</p>`;
+          } else {
+            subTrxSop.innerHTML = `
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="space-y-1 max-w-3xl">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-unair-100 text-unair-800 text-[10px] font-bold uppercase tracking-wider">${escHtml(sop.badge)}</span>
+                  <h3 class="text-base sm:text-lg font-extrabold text-unair-900 dark:text-white">${escHtml(sop.title)}</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escHtml(sop.summary)}</p>
+                </div>
+                ${isPengelola ? `<button type="button" onclick="openMenuSopEditor('transaksi')" class="px-3 py-1.5 rounded-xl bg-unair-50 hover:bg-unair-100 border border-unair-200 text-unair-800 text-xs font-bold inline-flex items-center gap-1.5 transition shrink-0"><i data-lucide="pencil" class="w-3.5 h-3.5"></i><span>Edit SOP</span></button>` : ''}
+              </div>
+              ${buildMenuSopStepsHtml(sop)}
+            `;
+          }
+        }
+        const trxFormAlat = document.getElementById('sub-trx-form-alat');
+        if (trxFormAlat) {
+          let fHost = trxFormAlat.querySelector(':scope > .simlab-menu-sop-host');
+          if (!sop.enabled) {
+            if (fHost) fHost.remove();
+          } else {
+            if (!fHost) {
+              fHost = document.createElement('div');
+              fHost.className = 'simlab-menu-sop-host mb-4';
+              trxFormAlat.insertBefore(fHost, trxFormAlat.firstChild);
+            }
+            if (fHost.dataset.sopSig !== sig) {
+              const wasOpen = fHost.dataset.sopOpen === '1';
+              fHost.dataset.sopSig = sig;
+              fHost.innerHTML = buildCollapsibleSopCardHtml('transaksi', sop, isPengelola, wasOpen, 'Panduan Singkat Transaksi & Peminjaman Alat');
+              wireCollapsibleSopToggle(fHost);
+            }
+          }
+        }
+        return;
+      }
+
+      const sec = document.getElementById('page-' + pageId);
+      if (!sec) return;
+      let host = sec.querySelector(':scope > .simlab-menu-sop-host');
+      if (!sop.enabled) {
+        if (host) host.remove();
+        return;
+      }
+      if (!host) {
+        host = document.createElement('div');
+        host.className = 'simlab-menu-sop-host';
+        sec.insertBefore(host, sec.firstChild);
+      }
+      if (host.dataset.sopSig === sig) return;
+      const wasOpen = host.dataset.sopOpen === '1';
+      host.dataset.sopSig = sig;
+      host.innerHTML = buildCollapsibleSopCardHtml(pageId, sop, isPengelola, wasOpen);
+      wireCollapsibleSopToggle(host);
+    }
+
+    function buildCollapsibleSopCardHtml(pageId, sop, isPengelola, isOpen, titleOverride) {
+      return `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-purple-200/80 dark:border-purple-800/60 shadow-xs overflow-hidden">
+          <div class="px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-gradient-to-r from-unair-50/90 via-purple-50/60 to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900">
+            <div class="flex items-start gap-2.5 w-full sm:w-auto min-w-0 sm:flex-1">
+              <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#5b21b6] to-[#7c3aed] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                <i data-lucide="book-open-check" class="w-4 h-4"></i>
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-unair-100 text-unair-800 text-[10px] font-bold uppercase tracking-wider">${escHtml(sop.badge)}</span>
+                  <span class="text-[11px] font-semibold text-slate-500">${sop.steps.length} Langkah</span>
+                </div>
+                <h3 class="text-[13px] sm:text-sm font-extrabold text-unair-950 dark:text-white leading-snug mt-0.5">${escHtml(titleOverride || sop.title)}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mt-0.5">${escHtml(sop.summary)}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-1.5 w-full sm:w-auto shrink-0">
+              ${isPengelola ? `<button type="button" onclick="openMenuSopEditor('${escHtml(pageId)}')" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-unair-50 border border-purple-200 text-unair-800 text-xs font-bold inline-flex items-center gap-1 transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i><span>Edit SOP</span></button>` : ''}
+              <button type="button" data-sop-toggle aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="sop-body-${escHtml(pageId)}" class="min-h-[38px] flex-1 sm:flex-none px-3 py-1.5 rounded-xl bg-unair-700 hover:bg-unair-800 text-white text-xs font-bold inline-flex items-center justify-center gap-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1">
+                <span data-sop-toggle-lbl>${isOpen ? 'Tutup Panduan' : 'Lihat SOP Lengkap'}</span>
+                <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+          <div id="sop-body-${escHtml(pageId)}" data-sop-body class="${isOpen ? '' : 'hidden'} p-4 border-t border-purple-100 dark:border-slate-800 space-y-3.5">
+            ${buildMenuSopStepsHtml(sop)}
+          </div>
+        </div>
+      `;
+    }
+
+    function wireCollapsibleSopToggle(host) {
+      const btn = host.querySelector('[data-sop-toggle]');
+      const body = host.querySelector('[data-sop-body]');
+      const lbl = host.querySelector('[data-sop-toggle-lbl]');
+      if (!btn || !body) return;
+      btn.addEventListener('click', () => {
+        const nowOpen = body.classList.toggle('hidden') === false;
+        host.dataset.sopOpen = nowOpen ? '1' : '0';
+        btn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+        if (lbl) lbl.textContent = nowOpen ? 'Tutup Panduan' : 'Lihat SOP Lengkap';
+        const ic = btn.querySelector('i, svg');
+        if (ic) {
+          const nextI = document.createElement('i');
+          nextI.setAttribute('data-lucide', nowOpen ? 'chevron-up' : 'chevron-down');
+          nextI.className = 'w-3.5 h-3.5';
+          ic.replaceWith(nextI);
+          safeLucideIcons();
+        }
+      });
+    }
+
     function renderPage(pageId, skipRemotePull) {
       if (!skipRemotePull && isSupabaseEnabled() && typeof syncSupabaseData === 'function') {
         syncSupabaseData({ force: false, manual: false });
@@ -2114,7 +2824,7 @@
       if (pageId === 'berita') renderBeritaPage();
       if (pageId === 'profile') renderMyProfilePage();
       if (pageId === 'overview') renderOverview();
-      if (pageId === 'penelitian') renderResearch();
+      if (pageId === 'penelitian') { renderResearch(); if (typeof prefillResearchFormFromProfile === 'function') prefillResearchFormFromProfile(); }
       if (pageId === 'tempat') renderPlaces();
       if (pageId === 'transaksi') renderTransaksi();
       if (pageId === 'stok') renderStok();
@@ -2137,6 +2847,7 @@
       if (pageId === 'maintenance') ensureLogbookToolbar('maint-tbody', 'Logbook Maintenance Alat', ['Sedang Maintenance', 'Selesai'], 'maintenance');
       if (typeof syncSidebarFormsWithBuilderAndPerms === 'function') syncSidebarFormsWithBuilderAndPerms();
       if (typeof applyPageCustomizations === 'function') applyPageCustomizations(pageId);
+      if (typeof renderMenuSopForPage === 'function') renderMenuSopForPage(pageId);
       const ux = appState.settings?.ux || DEFAULT_STATE.settings.ux;
       if (!skipRemotePull && ux.enableModalAnim !== false) {
         const activeSec = document.getElementById('page-' + pageId);
@@ -2372,20 +3083,24 @@
       document.getElementById('dash-widget-charts-row').classList.toggle('hidden', !showKpiBox && !showChartBox);
       kpiGridEl.innerHTML = kpis.map(k => {
         const canOpen = isPageAllowedForCurrentRole(k.target);
+        const tagOpen = canOpen
+          ? `<button type="button" onclick="navigateTo('${k.target}')" aria-label="Buka ${k.label}: ${k.value}" class="w-full rounded-2xl bg-white border border-purple-100/90 p-3.5 sm:p-4 shadow-sm hover:shadow-md hover:border-purple-300/80 transition-colors duration-200 flex flex-col justify-between text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1">`
+          : `<div class="rounded-2xl bg-white border border-purple-100/90 p-3.5 sm:p-4 shadow-sm flex flex-col justify-between text-left">`;
+        const tagClose = canOpen ? '</button>' : '</div>';
         return `
-          <div ${canOpen ? `onclick="navigateTo('${k.target}')"` : ''} class="rounded-2xl bg-white border border-purple-100/90 p-3.5 sm:p-4 shadow-sm hover:shadow-md hover:border-purple-300/80 transition-all duration-200 flex flex-col justify-between text-left ${canOpen ? 'cursor-pointer group' : ''}">
-            <div class="flex items-center justify-between gap-2 mb-2">
+          ${tagOpen}
+            <div class="flex items-center justify-between gap-2 mb-2 w-full">
               <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-unair-700 to-unair-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
                 <i data-lucide="${k.icon}" class="w-4 h-4"></i>
               </div>
               ${canOpen ? `<i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-300 group-hover:text-unair-700 transition-colors"></i>` : ''}
             </div>
-            <div>
+            <div class="w-full">
               <p class="text-[11px] font-semibold text-slate-500 leading-tight">${k.label}</p>
               <p class="kpi-count-val text-xl font-extrabold text-slate-900 mt-0.5 tracking-tight" data-target="${k.value}">${k.value}</p>
               <p class="text-[10px] text-slate-500 mt-0.5 truncate">${k.sub}</p>
             </div>
-          </div>
+          ${tagClose}
         `;
       }).join('');
 
@@ -2459,7 +3174,7 @@
                 ${anns.length ? anns.map(an => {
                   const pCls = (an.priority || '').toLowerCase().includes('penting') ? 'bg-rose-100 text-rose-700' : 'bg-purple-100 text-unair-800';
                   return `
-                    <button type="button" onclick="openAgendaModal('announcement', '${escHtml(an.id)}')" class="group w-full text-left p-2.5 rounded-xl bg-slate-50/90 hover:bg-unair-50 border border-purple-100/90 hover:border-purple-300 transition-all block">
+                    <button type="button" onclick="openAgendaModal('announcement', '${escHtml(an.id)}')" class="group w-full text-left p-2.5 rounded-xl bg-slate-50/90 hover:bg-unair-50 border border-purple-100/90 hover:border-purple-300 transition-colors block">
                       <div class="flex items-center justify-between gap-2 mb-1">
                         <span class="px-1.5 py-0.5 rounded-md text-[9px] font-bold ${pCls}">${an.priority || 'Info'}</span>
                         <span class="text-[10px] text-slate-400 flex items-center gap-1">${an.date || '-'} <i data-lucide="chevron-right" class="w-3 h-3 text-slate-300 group-hover:text-unair-700 transition-colors"></i></span>
@@ -2765,8 +3480,16 @@
         btt.classList.toggle('pointer-events-none', !showBtt);
       }
     }
-    window.addEventListener('scroll', syncScrollUiIndicators, { passive: true });
-    document.getElementById('main-content')?.addEventListener('scroll', syncScrollUiIndicators, { passive: true });
+    let _scrollUiRaf = 0;
+    function scheduleSyncScrollUiIndicators() {
+      if (_scrollUiRaf) return;
+      _scrollUiRaf = requestAnimationFrame(() => {
+        _scrollUiRaf = 0;
+        syncScrollUiIndicators();
+      });
+    }
+    window.addEventListener('scroll', scheduleSyncScrollUiIndicators, { passive: true });
+    document.getElementById('main-content')?.addEventListener('scroll', scheduleSyncScrollUiIndicators, { passive: true });
 
     function animateKpiCounters() {
       const ux = appState.settings?.ux || DEFAULT_STATE.settings.ux;
@@ -3366,13 +4089,24 @@
       showToast('Berkas scan TTD Pembimbing berhasil diunggah! Menunggu persetujuan Ketua Divisi / Pengelola Lab.', 'success');
     });
 
+    function openPenelitianFormTab() {
+      const btn = document.querySelector('#page-penelitian [data-subtab="penelitian-form"]');
+      if (btn) btn.click();
+    }
+    window.openPenelitianFormTab = openPenelitianFormTab;
+
     function renderResearch() {
       const isPengelola = currentUser && currentUser.role === 'pengelola';
       const isDivHead = typeof isCurrentUserDivisionHead === 'function' && isCurrentUserDivisionHead();
       const canApproveRes = isPengelola || isDivHead;
       const actionTh = document.getElementById('res-action-th');
       if (actionTh) actionTh.classList.remove('hidden');
-      document.getElementById('research-tbody').innerHTML = appState.research.map(r => {
+      const resTbody = document.getElementById('research-tbody');
+      if (!appState.research || appState.research.length === 0) {
+        resTbody.innerHTML = `<tr><td colspan="5" class="py-10 px-4 text-center"><p class="text-sm font-semibold text-slate-700">Belum ada pengajuan penelitian tercatat.</p><p class="text-xs text-slate-500 mt-1">Ajukan peminjaman laboratorium minimal H-7 melalui Formulir Pendaftaran Penelitian.</p><button type="button" onclick="openPenelitianFormTab()" class="mt-3 min-h-[40px] px-4 py-2 rounded-xl bg-unair-700 hover:bg-unair-800 text-white text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1">Isi Formulir Pendaftaran</button></td></tr>`;
+        return;
+      }
+      resTbody.innerHTML = appState.research.map(r => {
         const isApproved = r.status === 'Aktif' || r.status === 'Disetujui';
         const isNeedFile = r.status === 'Menunggu Berkas TTD' || (!r.docName && !isApproved);
         const badge = isApproved
@@ -3437,7 +4171,7 @@
         showToast('Hanya Pengelola Laboratorium atau pemilik pengajuan (sebelum disetujui) yang dapat menghapus data ini.', 'error');
         return;
       }
-      if (!confirm(`Hapus data logbook penelitian "${r.title || r.name}"? Tindakan ini tidak dapat dibatalkan.`)) return;
+      if (!(await simlabConfirm({ title: "Hapus Logbook Penelitian", message: `Hapus data logbook penelitian "${r.title || r.name}"? Tindakan ini tidak dapat dibatalkan.`, confirmLabel: "Hapus Penelitian", tone: "danger" }))) return;
       appState.research.splice(idx, 1);
       if (isSupabaseEnabled() && supabaseClient) {
         try { await supabaseClient.from('research_registrations').delete().eq('id', id); } catch (_) {}
@@ -3457,7 +4191,7 @@
       }
       const r = appState.research.find(x => x.id === id);
       if (!r) return;
-      if (!r.docName && !confirm('Mahasiswa belum mengunggah berkas scan TTD Dosen Pembimbing. Tetap setujui dan aktifkan TTD Digital Ketua Divisi?')) {
+      if (!r.docName && !(await simlabConfirm({ title: 'Setujui Tanpa Scan TTD?', message: 'Mahasiswa belum mengunggah berkas scan TTD Dosen Pembimbing. Tetap setujui dan aktifkan TTD Digital Ketua Divisi?', confirmLabel: 'Tetap Setujui', tone: 'primary' }))) {
         return;
       }
       r.status = 'Aktif';
@@ -3475,69 +4209,119 @@
       showToast('Penelitian disetujui! PDF Final kini otomatis memuat TTD Digital Ketua Divisi.', 'success');
     };
 
+    function prefillResearchFormFromProfile() {
+      if (!currentUser || currentUser.role === 'tamu') return;
+      const setIfEmpty = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && !el.value.trim() && val) el.value = String(val).trim();
+      };
+      setIfEmpty('res-name', currentUser.name);
+      setIfEmpty('res-nim', currentUser.idNum);
+      setIfEmpty('res-hp', currentUser.phone);
+      if (currentUser.prodi) {
+        const prodiEl = document.getElementById('res-prodi');
+        if (prodiEl && (!prodiEl.value.trim() || prodiEl.value.trim() === 'S1 Kedokteran Hewan')) {
+          prodiEl.value = currentUser.prodi;
+        }
+      }
+    }
+
+    const resTitleEl = document.getElementById('res-title');
+    if (resTitleEl) {
+      const syncTitleHeight = () => {
+        resTitleEl.style.height = 'auto';
+        resTitleEl.style.height = Math.max(68, resTitleEl.scrollHeight) + 'px';
+      };
+      resTitleEl.addEventListener('input', syncTitleHeight);
+    }
+
     document.getElementById('research-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const formEl = e.currentTarget;
+      if (formEl.dataset.submitting === '1') return;
       if (currentUser && currentUser.role === 'tamu') { showToast('Tamu tidak dapat mengirim formulir. Silakan masuk/daftar.', 'warning'); return; }
+      const errBox = document.getElementById('res-form-error');
+      const showFormErr = (msg) => {
+        if (errBox) { errBox.textContent = msg; errBox.classList.remove('hidden'); errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        showToast(msg, 'warning');
+      };
+      if (errBox) { errBox.textContent = ''; errBox.classList.add('hidden'); }
+
       const fileInp = document.getElementById('res-doc');
       const hasFile = !!(fileInp.files && fileInp.files[0]);
       if (hasFile && !validatePdfMax5Mb(fileInp, document.getElementById('res-doc-preview'), RES_DOC_EMPTY_LABEL)) {
         return;
       }
-      let docName = '';
-      let docUrl = '';
-      if (hasFile) {
-        const fileObj = fileInp.files[0];
-        docName = fileObj.name;
-        try {
-          const dataUrl = await simlabReadFileAsDataUrl(fileObj);
-          const uploaded = await simlabUploadToDriveIfEnabled(dataUrl, docName, fileObj.type || 'application/pdf', 'Penelitian');
-          if (uploaded && uploaded.viewUrl) docUrl = uploaded.viewUrl;
-        } catch (_) {}
-      }
 
-      const initStatus = hasFile ? 'Menunggu Verifikasi' : 'Menunggu Berkas TTD';
-      const entry = {
-        id: 'rs-' + Date.now(),
-        userId: currentUser ? currentUser.id : '',
-        name: document.getElementById('res-name').value.trim(),
-        nim: document.getElementById('res-nim').value.trim(), level: document.getElementById('res-level').value,
-        prodi: document.getElementById('res-prodi').value.trim(), faculty: document.getElementById('res-faculty').value.trim(),
-        instansi: document.getElementById('res-instansi').value.trim(), hp: document.getElementById('res-hp').value.trim(),
-        title: document.getElementById('res-title').value.trim(), equipment: document.getElementById('res-equipment').value.trim(),
-        advisor: document.getElementById('res-advisor').value.trim(), advisorNip: document.getElementById('res-advisor-nip').value.trim(),
-        period: document.getElementById('res-period').value.trim(), docName, docUrl, status: initStatus
-      };
+      const submitBtn = document.getElementById('res-submit-btn');
+      const submitIcon = document.getElementById('res-submit-icon');
+      const submitSpinner = document.getElementById('res-submit-spinner');
+      formEl.dataset.submitting = '1';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true'); }
+      if (submitIcon) submitIcon.classList.add('hidden');
+      if (submitSpinner) submitSpinner.classList.remove('hidden');
 
-      if (isSupabaseEnabled() && supabaseClient && currentUser) {
-        const todayIso = new Date().toISOString().slice(0, 10);
-        const { data: inserted, error } = await supabaseClient
-          .from('research_registrations')
-          .insert({
-            user_id: currentUser.id,
-            student_name: entry.name,
-            nim: entry.nim,
-            supervisor: entry.period ? `${entry.advisor} (${entry.period})` : entry.advisor,
-            title: entry.title,
-            start_date: todayIso,
-            end_date: todayIso,
-            doc_url: docUrl || docName || '',
-            status: initStatus
-          })
-          .select()
-          .single();
-        if (error) {
-          showToast('Gagal sinkron ke tabel research_registrations: ' + error.message, 'warning');
-        } else if (inserted && inserted.id) {
-          entry.id = inserted.id;
+      try {
+        let docName = '';
+        let docUrl = '';
+        if (hasFile) {
+          const fileObj = fileInp.files[0];
+          docName = fileObj.name;
+          try {
+            const dataUrl = await simlabReadFileAsDataUrl(fileObj);
+            const uploaded = await simlabUploadToDriveIfEnabled(dataUrl, docName, fileObj.type || 'application/pdf', 'Penelitian');
+            if (uploaded && uploaded.viewUrl) docUrl = uploaded.viewUrl;
+          } catch (uploadErr) {
+            showFormErr('Gagal mengunggah berkas PDF ke Google Drive. Isian formulir tetap tersimpan, silakan periksa koneksi lalu coba kirim ulang.');
+            return;
+          }
         }
-      }
 
-      appState.research.unshift(entry);
-      appState.activities.unshift({ text: `Pendaftaran penelitian baru oleh ${entry.name} (${entry.level})${docName ? ' • ' + docName : ' • Menunggu berkas TTD Pembimbing'}.`, time: 'Baru saja' });
-      saveState({ immediate: true });
-      e.target.reset();
-      document.getElementById('res-doc-preview').textContent = RES_DOC_EMPTY_LABEL;
-      renderResearch();
+        const initStatus = hasFile ? 'Menunggu Verifikasi' : 'Menunggu Berkas TTD';
+        const entry = {
+          id: 'rs-' + Date.now(),
+          userId: currentUser ? currentUser.id : '',
+          name: document.getElementById('res-name').value.trim(),
+          nim: document.getElementById('res-nim').value.trim(), level: document.getElementById('res-level').value,
+          prodi: document.getElementById('res-prodi').value.trim(), faculty: document.getElementById('res-faculty').value.trim(),
+          instansi: document.getElementById('res-instansi').value.trim(), hp: document.getElementById('res-hp').value.trim(),
+          title: document.getElementById('res-title').value.trim(), equipment: document.getElementById('res-equipment').value.trim(),
+          advisor: document.getElementById('res-advisor').value.trim(), advisorNip: document.getElementById('res-advisor-nip').value.trim(),
+          period: document.getElementById('res-period').value.trim(), docName, docUrl, status: initStatus
+        };
+
+        if (isSupabaseEnabled() && supabaseClient && currentUser && !currentUser.isDemo) {
+          const todayIso = new Date().toISOString().slice(0, 10);
+          const { data: inserted, error } = await supabaseClient
+            .from('research_registrations')
+            .insert({
+              user_id: currentUser.id,
+              student_name: entry.name,
+              nim: entry.nim,
+              supervisor: entry.period ? `${entry.advisor} (${entry.period})` : entry.advisor,
+              title: entry.title,
+              start_date: todayIso,
+              end_date: todayIso,
+              doc_url: docUrl || docName || '',
+              status: initStatus
+            })
+            .select()
+            .single();
+          if (error) {
+            showFormErr('Gagal menyimpan pendaftaran ke server: ' + error.message + '. Isian formulir tetap aman, silakan coba lagi.');
+            return;
+          } else if (inserted && inserted.id) {
+            entry.id = inserted.id;
+          }
+        }
+
+        appState.research.unshift(entry);
+        appState.activities.unshift({ text: `Pendaftaran penelitian baru oleh ${entry.name} (${entry.level})${docName ? ' • ' + docName : ' • Menunggu berkas TTD Pembimbing'}.`, time: 'Baru saja' });
+        saveState({ immediate: true });
+        formEl.reset();
+        if (resTitleEl) resTitleEl.style.height = 'auto';
+        document.getElementById('res-doc-preview').textContent = RES_DOC_EMPTY_LABEL;
+        renderResearch();
 
       const afterBar = document.getElementById('res-after-submit-bar');
       const afterInfo = document.getElementById('res-after-submit-info');
@@ -3561,6 +4345,12 @@
         await generateResearchPdf(entry.id);
       } else {
         showToast('Pendaftaran & berkas TTD berhasil masuk ke Logbook! Menunggu persetujuan Ketua Divisi.', 'success');
+      }
+      } finally {
+        formEl.dataset.submitting = '0';
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); }
+        if (submitIcon) submitIcon.classList.remove('hidden');
+        if (submitSpinner) submitSpinner.classList.add('hidden');
       }
     });
 
@@ -3588,7 +4378,7 @@
         `;
       }).join('');
     }
-    window.deletePlaceLog = function(id) {
+    window.deletePlaceLog = async function(id) {
       if (!currentUser || currentUser.role !== 'pengelola') {
         showToast('Hanya Pengelola Laboratorium yang dapat menghapus data peminjaman tempat.', 'error');
         return;
@@ -3596,7 +4386,7 @@
       const idx = (appState.places || []).findIndex(x => String(x.id) === String(id));
       if (idx === -1) return;
       const p = appState.places[idx];
-      if (!confirm(`Hapus data peminjaman tempat "${p.activity || p.room}"?`)) return;
+      if (!(await simlabConfirm({ title: "Hapus Peminjaman Tempat", message: `Hapus data peminjaman tempat "${p.activity || p.room}"? Tindakan ini tidak dapat dibatalkan.`, confirmLabel: "Hapus Data", tone: "danger" }))) return;
       appState.places.splice(idx, 1);
       addAuditLog(currentUser.name, 'Peminjaman Tempat', `Menghapus logbook tempat: ${p.activity || p.room}`);
       saveState({ immediate: true });
@@ -3826,7 +4616,7 @@
       }).join('') : `<tr><td colspan="${isPengelola ? 6 : 5}" class="py-6 text-center text-xs text-slate-500">Belum ada logbook pengambilan bahan kimia/reagen.</td></tr>`;
     }
 
-    window.deleteLoanLog = function(loanId) {
+    window.deleteLoanLog = async function(loanId) {
       if (!currentUser || currentUser.role !== 'pengelola') {
         showToast('Hanya Pengelola Laboratorium yang dapat menghapus data logbook.', 'error');
         return;
@@ -3838,7 +4628,7 @@
       const msg = willRestore
         ? `Hapus logbook peminjaman "${loan.equipName}" oleh ${loan.borrower}? Karena status masih Disetujui, ketersediaan ${loan.qty} unit alat akan dikembalikan otomatis ke Aset Lab.`
         : `Hapus permanen logbook peminjaman "${loan.equipName}" oleh ${loan.borrower}?`;
-      if (!confirm(msg)) return;
+      if (!(await simlabConfirm({ title: "Hapus Logbook Peminjaman", message: msg, confirmLabel: "Hapus Logbook", tone: "danger" }))) return;
       if (willRestore) {
         const aset = appState.assets.find(a => a.id === loan.equipId);
         if (aset) {
@@ -3855,7 +4645,7 @@
       showToast('Data logbook peminjaman alat berhasil dihapus.', 'success');
     };
 
-    window.deleteBhpLog = function(logId) {
+    window.deleteBhpLog = async function(logId) {
       if (!currentUser || currentUser.role !== 'pengelola') {
         showToast('Hanya Pengelola Laboratorium yang dapat menghapus data logbook.', 'error');
         return;
@@ -3863,7 +4653,7 @@
       const idx = appState.bhpLogs.findIndex((b, i) => (b.id || ('idx-' + i)) === logId);
       if (idx === -1) return;
       const entry = appState.bhpLogs[idx];
-      if (!confirm(`Hapus logbook pengambilan BHP "${entry.itemName}" (${entry.qty} ${entry.unit || ''}) oleh ${entry.user}? Stok item terkait akan dikembalikan otomatis ke Stok Opname.`)) return;
+      if (!(await simlabConfirm({ title: "Hapus Logbook BHP", message: `Hapus logbook pengambilan BHP "${entry.itemName}" (${entry.qty} ${entry.unit || ""}) oleh ${entry.user}? Stok item terkait akan dikembalikan otomatis ke Stok Opname.`, confirmLabel: "Hapus & Kembalikan Stok", tone: "danger" }))) return;
       const refItem = appState.consumables.find(c => (entry.itemId && c.id === entry.itemId) || c.name === entry.itemName);
       if (refItem) {
         refItem.stock = (Number(refItem.stock) || 0) + (Number(entry.qty) || 0);
@@ -3878,7 +4668,7 @@
       showToast('Data logbook BHP dihapus & stok dikembalikan.', 'success');
     };
 
-    window.deleteKimiaLog = function(logId) {
+    window.deleteKimiaLog = async function(logId) {
       if (!currentUser || currentUser.role !== 'pengelola') {
         showToast('Hanya Pengelola Laboratorium yang dapat menghapus data logbook.', 'error');
         return;
@@ -3886,7 +4676,7 @@
       const idx = appState.kimiaLogs.findIndex((k, i) => (k.id || ('idx-' + i)) === logId);
       if (idx === -1) return;
       const entry = appState.kimiaLogs[idx];
-      if (!confirm(`Hapus logbook pengambilan Bahan Kimia "${entry.itemName}" (${entry.qty} ${entry.unit || ''}) oleh ${entry.user}? Stok reagen terkait akan dikembalikan otomatis ke Stok Opname.`)) return;
+      if (!(await simlabConfirm({ title: "Hapus Logbook Bahan Kimia", message: `Hapus logbook pengambilan Bahan Kimia "${entry.itemName}" (${entry.qty} ${entry.unit || ""}) oleh ${entry.user}? Stok reagen terkait akan dikembalikan otomatis ke Stok Opname.`, confirmLabel: "Hapus & Kembalikan Stok", tone: "danger" }))) return;
       const refItem = appState.reagents.find(r => (entry.itemId && r.id === entry.itemId) || r.name === entry.itemName);
       if (refItem) {
         refItem.stock = (Number(refItem.stock) || 0) + (Number(entry.qty) || 0);
@@ -4296,7 +5086,7 @@
         const allowManage = canManageStockItem(c);
         const expInfo = getExpiryStatus(c.expiredDate);
         const edBtn = (canEditGlobal || allowManage) ? `<button type="button" onclick="setStockExpiredDate('bhp','${c.id}')" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold" title="Atur Tanggal Kedaluwarsa">ED</button>` : '';
-        const editBtns = (canEditGlobal || allowManage) ? `<div class="inline-flex items-center gap-1"><input type="number" min="0" step="any" value="${c.stock}" aria-label="Input angka stok ${escHtml(c.name)}" onkeydown="if(event.key==='Enter'){event.preventDefault();setExactStock('bhp','${c.id}',this.value);}" class="w-16 h-7 px-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-bold text-center" /><button type="button" onclick="setExactStock('bhp','${c.id}',this.previousElementSibling.value)" class="h-7 px-2 rounded-lg bg-unair-700 hover:bg-unair-800 text-white text-[11px] font-semibold">Set</button><button type="button" onclick="adjustBhp('${c.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold">-</button><button type="button" onclick="adjustBhp('${c.id}', 1)" class="w-7 h-7 rounded-lg bg-unair-100 hover:bg-unair-200 font-bold text-unair-800">+</button>${edBtn}</div>` : '';
+        const editBtns = (canEditGlobal || allowManage) ? `<div class="inline-flex items-center gap-1"><input type="number" min="0" step="any" value="${c.stock}" aria-label="Input angka stok ${escHtml(c.name)}" onkeydown="if(event.key==='Enter'){event.preventDefault();setExactStock('bhp','${c.id}',this.value);}" class="w-20 min-h-[36px] px-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-bold text-center" /><button type="button" onclick="setExactStock('bhp','${c.id}',this.previousElementSibling.value)" class="min-h-[36px] px-2.5 rounded-lg bg-unair-700 hover:bg-unair-800 text-white text-xs font-semibold">Set</button><button type="button" onclick="adjustBhp('${c.id}', -1)" class="min-w-[36px] min-h-[36px] rounded-lg bg-slate-100 hover:bg-slate-200 font-bold">-</button><button type="button" onclick="adjustBhp('${c.id}', 1)" class="min-w-[36px] min-h-[36px] rounded-lg bg-unair-100 hover:bg-unair-200 font-bold text-unair-800">+</button>${edBtn}</div>` : '';
         const delBtn = (canDeleteGlobal || allowManage) ? `<button type="button" onclick="deleteBhp('${c.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold">Hapus</button>` : '';
         const act = hasAction ? `<td class="py-3 px-4 text-right whitespace-nowrap space-x-1">${(editBtns || delBtn) ? editBtns + delBtn : '<span class="text-[11px] text-slate-400">Milik Lab</span>'}</td>` : '';
         return `<tr class="hover:bg-unair-50/40"><td class="py-3 px-4 font-semibold text-slate-900"><div>${escHtml(c.name)}</div>${expInfo.badgeHtml}</td><td class="py-3 px-4 text-xs font-semibold text-slate-800">${escHtml(c.brand || '-')}</td><td class="py-3 px-4 text-xs text-slate-600 max-w-xs">${escHtml(c.spec || '-')}</td><td class="py-3 px-4">${getOwnershipBadgeHtml(c)}</td><td class="py-3 px-4 text-xs text-slate-600">${escHtml(c.location)}</td><td class="py-3 px-4 text-xs font-semibold text-unair-700">${taken} ${escHtml(c.unit)}</td><td class="py-3 px-4"><span class="font-bold ${low ? 'text-rose-600' : 'text-emerald-700'}">${c.stock} ${escHtml(c.unit)}</span>${statusBadge}</td>${act}</tr>`;
@@ -4314,7 +5104,7 @@
         const allowManage = canManageStockItem(r);
         const expInfo = getExpiryStatus(r.expiredDate);
         const edBtn = (canEditGlobal || allowManage) ? `<button type="button" onclick="setStockExpiredDate('kimia','${r.id}')" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold" title="Atur Tanggal Kedaluwarsa">ED</button>` : '';
-        const editBtns = (canEditGlobal || allowManage) ? `<div class="inline-flex items-center gap-1"><input type="number" min="0" step="any" value="${r.stock}" aria-label="Input angka stok ${escHtml(r.name)}" onkeydown="if(event.key==='Enter'){event.preventDefault();setExactStock('kimia','${r.id}',this.value);}" class="w-16 h-7 px-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-bold text-center" /><button type="button" onclick="setExactStock('kimia','${r.id}',this.previousElementSibling.value)" class="h-7 px-2 rounded-lg bg-unair-700 hover:bg-unair-800 text-white text-[11px] font-semibold">Set</button><button type="button" onclick="adjustReagent('${r.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold">-</button><button type="button" onclick="adjustReagent('${r.id}', 1)" class="w-7 h-7 rounded-lg bg-unair-100 hover:bg-unair-200 font-bold text-unair-800">+</button>${edBtn}</div>` : '';
+        const editBtns = (canEditGlobal || allowManage) ? `<div class="inline-flex items-center gap-1"><input type="number" min="0" step="any" value="${r.stock}" aria-label="Input angka stok ${escHtml(r.name)}" onkeydown="if(event.key==='Enter'){event.preventDefault();setExactStock('kimia','${r.id}',this.value);}" class="w-20 min-h-[36px] px-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-bold text-center" /><button type="button" onclick="setExactStock('kimia','${r.id}',this.previousElementSibling.value)" class="min-h-[36px] px-2.5 rounded-lg bg-unair-700 hover:bg-unair-800 text-white text-xs font-semibold">Set</button><button type="button" onclick="adjustReagent('${r.id}', -1)" class="min-w-[36px] min-h-[36px] rounded-lg bg-slate-100 hover:bg-slate-200 font-bold">-</button><button type="button" onclick="adjustReagent('${r.id}', 1)" class="min-w-[36px] min-h-[36px] rounded-lg bg-unair-100 hover:bg-unair-200 font-bold text-unair-800">+</button>${edBtn}</div>` : '';
         const delBtn = (canDeleteGlobal || allowManage) ? `<button type="button" onclick="deleteReagent('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold">Hapus</button>` : '';
         const act = hasAction ? `<td class="py-3 px-4 text-right whitespace-nowrap space-x-1">${(editBtns || delBtn) ? editBtns + delBtn : '<span class="text-[11px] text-slate-400">Milik Lab</span>'}</td>` : '';
         return `<tr class="hover:bg-unair-50/40"><td class="py-3 px-4 font-semibold text-slate-900"><div>${escHtml(r.name)}</div>${expInfo.badgeHtml}</td><td class="py-3 px-4 text-xs font-semibold text-slate-800">${escHtml(r.brand || '-')}</td><td class="py-3 px-4 text-xs text-slate-600 max-w-xs">${escHtml(r.spec || '-')}</td><td class="py-3 px-4">${getOwnershipBadgeHtml(r)}</td><td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-lg bg-unair-50 text-unair-700 text-xs font-semibold">${escHtml(r.category)}</span></td><td class="py-3 px-4 text-xs text-slate-600">${escHtml(r.location)}</td><td class="py-3 px-4 text-xs font-semibold text-unair-700">${taken} ${escHtml(r.unit)}</td><td class="py-3 px-4"><span class="font-bold ${low ? 'text-rose-600' : 'text-emerald-700'}">${r.stock} ${escHtml(r.unit)}</span>${statusBadge}</td>${act}</tr>`;
@@ -5207,7 +5997,7 @@
       const idx = (appState.samples || []).findIndex(x => String(x.id) === String(id));
       if (idx === -1) return;
       const s = appState.samples[idx];
-      if (!confirm(`Hapus data sampel ${s.code || ''} (${s.animal || '-'}) dari logbook pelayanan sampel? Tindakan ini tidak dapat dibatalkan.`)) return;
+      if (!(await simlabConfirm({ title: 'Hapus Data Sampel', message: `Hapus data sampel ${s.code || ''} (${s.animal || '-'}) dari logbook pelayanan sampel? Tindakan ini tidak dapat dibatalkan.`, confirmLabel: 'Hapus Sampel', tone: 'danger' }))) return;
       appState.samples.splice(idx, 1);
       if (isSupabaseEnabled() && supabaseClient) {
         try { await supabaseClient.from('sample_services').delete().eq('id', id); } catch (_) {}
@@ -6327,12 +7117,15 @@
         showToast(`Tautan reset password dikirim ke ${user.email}.`, 'success');
         return;
       }
-      const newPw = prompt(`Masukkan password sementara baru untuk ${user.name} (min. 8 karakter, huruf & angka):`);
-      if (newPw === null) return;
-      if (!isStrongPassword(newPw)) {
-        showToast('Password baru minimal 8 karakter serta wajib mengandung huruf dan angka.', 'error');
-        return;
-      }
+      const pwRes = await simlabFormDialog({
+        title: 'Reset Password Pengguna',
+        subtitle: user.name,
+        fields: [{ name: 'newPw', label: 'Password Sementara Baru', type: 'password', required: true, placeholder: 'Min. 8 karakter, huruf & angka', help: 'Wajib mengandung kombinasi huruf dan angka.' }],
+        submitLabel: 'Simpan Password',
+        validate: (v) => !isStrongPassword(v.newPw || '') ? 'Password baru minimal 8 karakter serta wajib mengandung huruf dan angka.' : ''
+      });
+      if (!pwRes) return;
+      const newPw = pwRes.newPw;
       user.passwordHash = await hashLocalPassword(newPw);
       delete user.password;
       if (reqId && Array.isArray(appState.passwordResetRequests)) {
@@ -6811,6 +7604,8 @@
       }
       const maintMode = appState.settings.security && appState.settings.security.maintenanceMode;
       document.getElementById('sys-maint-banner').classList.toggle('hidden', !maintMode);
+      const demoBoxEl = document.getElementById('demo-accounts-box');
+      if (demoBoxEl) demoBoxEl.classList.toggle('hidden', appState.settings?.security?.showDemoAccounts === false);
       if (typeof applyMaintenanceOverlay === 'function') applyMaintenanceOverlay(false);
       applyThemeModeVisibility();
       applyTheme(currentTheme);
@@ -6820,6 +7615,11 @@
       if (typeof renderPublicHeaders === 'function') renderPublicHeaders();
       if (typeof syncResearchTemplateDownloadUI === 'function') syncResearchTemplateDownloadUI();
       if (typeof applyPageCustomizations === 'function') applyPageCustomizations();
+      if (typeof renderMenuSopForPage === 'function') {
+        if (typeof currentPage === 'string' && currentPage) renderMenuSopForPage(currentPage);
+        renderMenuSopForPage('penelitian');
+        renderMenuSopForPage('transaksi');
+      }
       const cloudBadge = document.getElementById('sc-cloud-status-badge');
       if (cloudBadge) {
         cloudBadge.innerHTML = isSupabaseEnabled()
@@ -6933,19 +7733,41 @@
       if (mBar) {
         const allowMobile = appState.settings?.ux?.enableMobileBar !== false;
         const allAllowed = sorted.filter(m => m.visible && ((m.roles || []).includes(role) || (m.id === 'pengaturan_ppdh' && isDivisionHeadUser(currentUser) && getDivisionHeadPerms().viewPengaturanPpdh)));
-        const hasMoreMenus = allAllowed.length > 4;
-        const primaryItems = allAllowed.slice(0, hasMoreMenus ? 3 : 4);
+        const MOBILE_SHORT_LABELS = {
+          overview: 'Beranda',
+          penelitian: 'Riset',
+          tempat: 'Ruang',
+          transaksi: 'Pinjam',
+          stok: 'Stok',
+          samples: 'Sampel',
+          aset: 'Aset',
+          maintenance: 'Alat',
+          guide: 'K3',
+          berita: 'Berita',
+          textbooks: 'Buku',
+          laporan_ppdh: 'PPDH',
+          pengaturan_ppdh: 'Kelola',
+          users: 'Akun',
+          settings: 'Setelan'
+        };
+        const hasMoreMenus = allAllowed.length > 5;
+        const primaryItems = allAllowed.slice(0, hasMoreMenus ? 4 : 5);
+        const slotCount = primaryItems.length + (hasMoreMenus ? 1 : 0);
         mBar.classList.toggle('hidden', !allowMobile || allAllowed.length === 0);
-        const itemBtns = primaryItems.map(m => `
-          <button type="button" data-mobile-page="${m.id}" onclick="navigateTo('${m.id}')" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[11px] font-bold text-slate-600 hover:bg-unair-50 transition">
+        mBar.style.gridTemplateColumns = `repeat(${Math.max(slotCount, 1)}, minmax(0, 1fr))`;
+        const itemBtns = primaryItems.map(m => {
+          const shortLbl = MOBILE_SHORT_LABELS[m.id] || m.label.split(' ')[0];
+          return `
+          <button type="button" data-mobile-page="${m.id}" onclick="navigateTo('${m.id}')" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl text-[11px] font-bold text-slate-600 hover:bg-unair-50 transition">
             <i data-lucide="${m.icon || 'circle'}" class="w-4 h-4 shrink-0"></i>
-            <span class="truncate max-w-full">${m.label.split(' ')[0]}</span>
+            <span class="truncate max-w-full leading-tight">${shortLbl}</span>
           </button>
-        `).join('');
+        `;
+        }).join('');
         const moreBtn = hasMoreMenus ? `
-          <button type="button" onclick="document.getElementById('open-sidebar-btn')?.click()" aria-label="Semua Menu" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[11px] font-bold text-unair-700 bg-unair-50/70 hover:bg-unair-100 transition">
+          <button type="button" onclick="document.getElementById('open-sidebar-btn')?.click()" aria-label="Semua Menu" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl text-[11px] font-bold text-unair-700 bg-unair-50/70 hover:bg-unair-100 transition">
             <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
-            <span class="truncate max-w-full">Menu</span>
+            <span class="truncate max-w-full leading-tight">Menu</span>
           </button>
         ` : '';
         mBar.innerHTML = itemBtns + moreBtn;
@@ -6961,6 +7783,7 @@
       { id: 'service_tariffs', group: 'Profil & Halaman Publik', label: 'Tarif & SOP Pelayanan Sampel', icon: 'banknote' },
       { id: 'ppdh_cfg', group: 'Akademik & Riset', label: 'PPDH, Gelombang & Ketua Divisi', icon: 'graduation-cap' },
       { id: 'news_cfg', group: 'Akademik & Riset', label: 'Berita Website, SDGs & Akses', icon: 'newspaper' },
+      { id: 'menu_sops', group: 'Operasional Lab', label: 'SOP & Panduan Tiap Menu', icon: 'book-open-check' },
       { id: 'documents', group: 'Operasional Lab', label: 'Dokumen, Kop & TTD Digital', icon: 'file-text' },
       { id: 'workflow', group: 'Operasional Lab', label: 'Alur Kerja & Kunci Maintenance', icon: 'git-branch' },
       { id: 'master_data', group: 'Operasional Lab', label: 'Master Data & Hapus Cepat', icon: 'database' },
@@ -7874,6 +8697,7 @@
         if (!d.landingPage) d.landingPage = JSON.parse(JSON.stringify(DEFAULT_STATE.settings.landingPage));
         const lp = d.landingPage;
         if (!Array.isArray(lp.metrics) || lp.metrics.length < 4) lp.metrics = JSON.parse(JSON.stringify(DEFAULT_STATE.settings.landingPage.metrics));
+        lp.quickFlowTabs = getNormalizedQuickFlowTabs(lp);
         if (!Array.isArray(appState.agendas)) appState.agendas = [];
         if (!Array.isArray(appState.announcements)) appState.announcements = [];
 
@@ -7910,6 +8734,25 @@
                 <div class="sm:col-span-2"><label class="block text-[11px] font-semibold text-slate-700 mb-1">Deskripsi Seksi Riset &amp; Fasilitas</label><textarea id="lp-cfg-fac-d" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">${lp.facilityDesc || ''}</textarea></div>
                 <div class="sm:col-span-2"><label class="block text-[11px] font-semibold text-slate-700 mb-1">Tautan Google Maps Lokasi Lab (Kampus MERR C)</label><input type="url" id="lp-cfg-maps" value="${lp.mapsUrl || ''}" placeholder="https://www.google.com/maps/..." class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" /></div>
               </div>
+            </div>
+
+            <div class="pt-3 border-t border-purple-200/70 space-y-3" id="lp-quick-flow-editor">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="text-[11px] font-bold text-unair-900 uppercase tracking-wide">Editor Alur Cepat Layanan Lab (3 Langkah)</p>
+                  <p class="text-[11px] text-slate-500">Atur badge, deskripsi, label 3 tab peran, dan isi 3 langkah layanan (ID &amp; EN). Klik Simpan Pengaturan untuk menyinkronkan ke cloud.</p>
+                </div>
+                <button type="button" id="lp-qf-reset-btn" class="px-3 py-1.5 rounded-xl border border-purple-200 bg-white hover:bg-purple-50 text-unair-800 text-[11px] font-bold transition">Reset Alur ke Default</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label class="block text-[11px] font-semibold text-slate-700 mb-1">Badge Atas Alur (ID)</label><input type="text" id="lp-cfg-flow-badge" value="${escHtml(lp.quickFlowBadge || 'Panduan Praktis')}" class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" /></div>
+                <div><label class="block text-[11px] font-semibold text-slate-700 mb-1">Badge Atas Alur (EN)</label><input type="text" id="lp-cfg-flow-badge-en" value="${escHtml(lp.quickFlowBadgeEn || 'Quick Guide')}" class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" /></div>
+                <div><label class="block text-[11px] font-semibold text-slate-700 mb-1">Judul Seksi Alur Cepat (EN)</label><input type="text" id="lp-cfg-flow-t-en" value="${escHtml(lp.quickFlowTitleEn || 'Quick Lab Service Flow in 3 Steps')}" class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" /></div>
+                <div><label class="block text-[11px] font-semibold text-slate-700 mb-1">Deskripsi Singkat Alur (ID)</label><input type="text" id="lp-cfg-flow-d" value="${escHtml(lp.quickFlowDesc || 'Pilih kebutuhan Anda untuk melihat tahapan singkat dari pendaftaran hingga hasil selesai.')}" class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" /></div>
+                <div class="sm:col-span-2"><label class="block text-[11px] font-semibold text-slate-700 mb-1">Deskripsi Singkat Alur (EN)</label><input type="text" id="lp-cfg-flow-d-en" value="${escHtml(lp.quickFlowDescEn || 'Select your role to view a quick step-by-step guide from registration to final results.')}" class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" /></div>
+              </div>
+              <div id="lp-qf-tab-switcher" class="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white border border-purple-100"></div>
+              <div id="lp-qf-editor-body" class="space-y-3"></div>
             </div>
 
             <div class="pt-2 border-t border-purple-200/70 space-y-2">
@@ -8100,6 +8943,128 @@
         bindLp('lp-cfg-live-t', 'liveStatusTitle');
         bindLp('lp-cfg-live-d', 'liveStatusDesc');
         bindLp('lp-cfg-flow-t', 'quickFlowTitle');
+        bindLp('lp-cfg-flow-t-en', 'quickFlowTitleEn');
+        bindLp('lp-cfg-flow-badge', 'quickFlowBadge');
+        bindLp('lp-cfg-flow-badge-en', 'quickFlowBadgeEn');
+        bindLp('lp-cfg-flow-d', 'quickFlowDesc');
+        bindLp('lp-cfg-flow-d-en', 'quickFlowDescEn');
+
+        let activeQfEditTab = 'sample';
+        const markQfDirty = () => {
+          const panel = document.getElementById('settings-panel-content');
+          if (panel) panel.setAttribute('data-simlab-dirty', '1');
+        };
+        const renderQuickFlowEditor = () => {
+          lp.quickFlowTabs = getNormalizedQuickFlowTabs(lp);
+          const tabs = lp.quickFlowTabs;
+          if (!tabs.some(t => t.id === activeQfEditTab)) activeQfEditTab = tabs[0].id;
+          const swEl = document.getElementById('lp-qf-tab-switcher');
+          const bodyEl = document.getElementById('lp-qf-editor-body');
+          if (!swEl || !bodyEl) return;
+
+          swEl.innerHTML = tabs.map((t, i) => {
+            const act = t.id === activeQfEditTab;
+            return `<button type="button" data-qf-edit-tab="${escHtml(t.id)}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${act ? 'bg-unair-700 text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}">Tab ${i + 1}: ${escHtml(t.labelId)}</button>`;
+          }).join('');
+          swEl.querySelectorAll('[data-qf-edit-tab]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              activeQfEditTab = btn.dataset.qfEditTab;
+              renderQuickFlowEditor();
+            });
+          });
+
+          const curTab = tabs.find(t => t.id === activeQfEditTab) || tabs[0];
+          const iconOpts = QUICK_FLOW_ICON_OPTIONS.map(ic => `<option value="${ic}">${ic}</option>`).join('');
+          const actOpts = QUICK_FLOW_ACTION_PRESETS.map(a => `<option value="${a.key}">${escHtml(a.label)}</option>`).join('');
+
+          bodyEl.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-white border border-purple-100">
+              <div><label class="block text-[11px] font-semibold text-slate-700 mb-1">Label Tab (ID)</label><input type="text" id="lp-qf-tab-lbl-id" value="${escHtml(curTab.labelId)}" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-white" /></div>
+              <div><label class="block text-[11px] font-semibold text-slate-700 mb-1">Label Tab (EN)</label><input type="text" id="lp-qf-tab-lbl-en" value="${escHtml(curTab.labelEn)}" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-white" /></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+              ${curTab.steps.map((st, idx) => `
+                <div class="p-3 rounded-xl bg-white border border-purple-100 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold text-unair-800 uppercase tracking-wide">Langkah ${escHtml(st.num || ('0' + (idx + 1)))}</span>
+                    <select data-qf-step="${idx}" data-qf-field="icon" class="px-2 py-1 rounded-lg border border-slate-200 text-[11px] bg-slate-50">${iconOpts}</select>
+                  </div>
+                  <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Judul (ID)</label><input type="text" data-qf-step="${idx}" data-qf-field="titleId" value="${escHtml(st.titleId)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white" /></div>
+                  <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Judul (EN)</label><input type="text" data-qf-step="${idx}" data-qf-field="titleEn" value="${escHtml(st.titleEn)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white" /></div>
+                  <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Deskripsi (ID)</label><textarea rows="2" data-qf-step="${idx}" data-qf-field="descId" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] bg-white">${escHtml(st.descId)}</textarea></div>
+                  <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Deskripsi (EN)</label><textarea rows="2" data-qf-step="${idx}" data-qf-field="descEn" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] bg-white">${escHtml(st.descEn)}</textarea></div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Tombol CTA (ID)</label><input type="text" data-qf-step="${idx}" data-qf-field="ctaId" value="${escHtml(st.ctaId)}" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-[11px] bg-white" /></div>
+                    <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Tombol CTA (EN)</label><input type="text" data-qf-step="${idx}" data-qf-field="ctaEn" value="${escHtml(st.ctaEn)}" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-[11px] bg-white" /></div>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Aksi Tombol</label>
+                    <select data-qf-step="${idx}" data-qf-field="action" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-[11px] bg-white">${actOpts}</select>
+                  </div>
+                  <div data-qf-url-wrap="${idx}" class="${st.action === 'url' ? '' : 'hidden'}">
+                    <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">URL Tautan (https://...)</label>
+                    <input type="url" data-qf-step="${idx}" data-qf-field="customUrl" value="${escHtml(st.customUrl || '')}" placeholder="https://..." class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-[11px] bg-white" />
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+
+          curTab.steps.forEach((st, idx) => {
+            const icSel = bodyEl.querySelector(`select[data-qf-step="${idx}"][data-qf-field="icon"]`);
+            if (icSel) icSel.value = st.icon || 'clipboard-list';
+            const actSel = bodyEl.querySelector(`select[data-qf-step="${idx}"][data-qf-field="action"]`);
+            if (actSel) actSel.value = st.action || 'service';
+          });
+
+          document.getElementById('lp-qf-tab-lbl-id')?.addEventListener('input', e => {
+            curTab.labelId = e.target.value;
+            markQfDirty();
+            const btn = swEl.querySelector(`[data-qf-edit-tab="${curTab.id}"]`);
+            const tabIdx = tabs.findIndex(t => t.id === curTab.id);
+            if (btn && tabIdx >= 0) btn.textContent = `Tab ${tabIdx + 1}: ${curTab.labelId}`;
+          });
+          document.getElementById('lp-qf-tab-lbl-en')?.addEventListener('input', e => {
+            curTab.labelEn = e.target.value;
+            markQfDirty();
+          });
+          bodyEl.querySelectorAll('[data-qf-step][data-qf-field]').forEach(el => {
+            const evName = el.tagName === 'SELECT' ? 'change' : 'input';
+            el.addEventListener(evName, e => {
+              const sIdx = Number(el.dataset.qfStep);
+              const field = el.dataset.qfField;
+              if (!curTab.steps[sIdx]) return;
+              curTab.steps[sIdx][field] = e.target.value;
+              markQfDirty();
+              if (field === 'action') {
+                const urlWrap = bodyEl.querySelector(`[data-qf-url-wrap="${sIdx}"]`);
+                if (urlWrap) urlWrap.classList.toggle('hidden', e.target.value !== 'url');
+              }
+            });
+          });
+        };
+        renderQuickFlowEditor();
+
+        document.getElementById('lp-qf-reset-btn')?.addEventListener('click', () => {
+          const defLp = DEFAULT_STATE.settings.landingPage;
+          lp.quickFlowBadge = defLp.quickFlowBadge;
+          lp.quickFlowBadgeEn = defLp.quickFlowBadgeEn;
+          lp.quickFlowTitle = defLp.quickFlowTitle;
+          lp.quickFlowTitleEn = defLp.quickFlowTitleEn;
+          lp.quickFlowDesc = defLp.quickFlowDesc;
+          lp.quickFlowDescEn = defLp.quickFlowDescEn;
+          lp.quickFlowTabs = JSON.parse(JSON.stringify(defLp.quickFlowTabs));
+          const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+          setV('lp-cfg-flow-badge', lp.quickFlowBadge);
+          setV('lp-cfg-flow-badge-en', lp.quickFlowBadgeEn);
+          setV('lp-cfg-flow-t', lp.quickFlowTitle);
+          setV('lp-cfg-flow-t-en', lp.quickFlowTitleEn);
+          setV('lp-cfg-flow-d', lp.quickFlowDesc);
+          setV('lp-cfg-flow-d-en', lp.quickFlowDescEn);
+          markQfDirty();
+          renderQuickFlowEditor();
+          showToast('Alur cepat dikembalikan ke default. Klik Simpan Pengaturan untuk menyimpan ke cloud.', 'info');
+        });
         bindLp('lp-cfg-fac-t', 'facilityTitle');
         bindLp('lp-cfg-cnt-t', 'contactTitle');
         bindLp('lp-cfg-maps', 'mapsUrl');
@@ -9159,6 +10124,173 @@
           </div>` : ''}
         `;
       }
+      else if (activeSettingsCat === 'menu_sops') {
+        if (!d.menuSops || typeof d.menuSops !== 'object') d.menuSops = JSON.parse(JSON.stringify(DEFAULT_MENU_SOPS));
+        MENU_SOP_META.forEach(m => { d.menuSops[m.id] = getNormalizedMenuSop(m.id, d.menuSops); });
+        let activeSopEditId = (pendingMenuSopEditorId && DEFAULT_MENU_SOPS[pendingMenuSopEditorId]) ? pendingMenuSopEditorId : 'penelitian';
+        pendingMenuSopEditorId = null;
+
+        container.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h4 class="text-base sm:text-lg font-extrabold text-unair-900">SOP &amp; Panduan Fitur Tiap Menu</h4>
+              <p class="text-xs text-slate-500">Sesuaikan panduan detail di seluruh 16 menu aplikasi agar pengguna mudah memahami alur fitur. Klik <strong>Simpan Pengaturan</strong> untuk menyinkronkan ke cloud.</p>
+            </div>
+            <button type="button" id="sc-sop-reset-all-btn" class="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Reset Semua SOP ke Default</button>
+          </div>
+          <div class="p-4 rounded-2xl bg-unair-50/80 border border-unair-200 space-y-4" id="sc-menu-sop-editor">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div class="flex-1 min-w-0">
+                <label class="block text-[11px] font-bold text-unair-900 uppercase tracking-wide mb-1">Pilih Menu yang Akan Diedit SOP-nya</label>
+                <select id="sc-sop-menu-select" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-purple-200 bg-white text-xs font-bold text-slate-800">
+                  ${MENU_SOP_META.map(m => `<option value="${m.id}">${escHtml(m.label)}</option>`).join('')}
+                </select>
+              </div>
+              <button type="button" id="sc-sop-reset-one-btn" class="px-3.5 py-2 rounded-xl border border-purple-200 bg-white hover:bg-purple-50 text-unair-800 text-xs font-bold transition shrink-0">Reset SOP Menu Ini</button>
+            </div>
+            <div id="sc-sop-editor-fields" class="space-y-3.5"></div>
+          </div>
+        `;
+
+        const markSopDirty = () => {
+          const panel = document.getElementById('settings-panel-content');
+          if (panel) panel.setAttribute('data-simlab-dirty', '1');
+        };
+        const menuSel = document.getElementById('sc-sop-menu-select');
+        const fieldsBox = document.getElementById('sc-sop-editor-fields');
+
+        const renderMenuSopEditorFields = () => {
+          if (!fieldsBox) return;
+          if (menuSel) menuSel.value = activeSopEditId;
+          const sop = d.menuSops[activeSopEditId] || getNormalizedMenuSop(activeSopEditId, d.menuSops);
+          d.menuSops[activeSopEditId] = sop;
+
+          fieldsBox.innerHTML = `
+            <label class="p-3 rounded-xl bg-white border border-purple-100 flex items-center justify-between gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+              <span>Tampilkan Banner SOP &amp; Panduan pada Menu Ini</span>
+              <input type="checkbox" id="sc-sop-enabled" ${sop.enabled !== false ? 'checked' : ''} class="w-4 h-4 accent-unair-700" />
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Badge Kategori SOP</label>
+                <input type="text" id="sc-sop-badge" value="${escHtml(sop.badge)}" class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Judul Utama SOP Menu</label>
+                <input type="text" id="sc-sop-title" value="${escHtml(sop.title)}" class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Ringkasan Singkat SOP</label>
+                <textarea id="sc-sop-summary" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">${escHtml(sop.summary)}</textarea>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[11px] font-bold text-unair-900 uppercase tracking-wide">Daftar Langkah Detail (${sop.steps.length} Langkah)</p>
+                <button type="button" id="sc-sop-add-step" class="px-3 py-1.5 rounded-xl bg-unair-700 hover:bg-unair-800 text-white text-[11px] font-bold transition">+ Tambah Langkah</button>
+              </div>
+              <div class="space-y-2.5" id="sc-sop-steps-list">
+                ${sop.steps.map((st, idx) => `
+                  <div class="p-3 rounded-xl bg-white border border-purple-100 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-extrabold text-unair-800 uppercase">Langkah ${String(idx + 1).padStart(2, '0')}</span>
+                      <div class="flex items-center gap-1">
+                        <button type="button" data-sop-move-up="${idx}" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-slate-200 text-[10px] font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Naik</button>
+                        <button type="button" data-sop-move-down="${idx}" ${idx === sop.steps.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-slate-200 text-[10px] font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Turun</button>
+                        <button type="button" data-sop-del-step="${idx}" ${sop.steps.length <= 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-rose-200 bg-rose-50 text-[10px] font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-40">Hapus</button>
+                      </div>
+                    </div>
+                    <input type="text" data-sop-step-title="${idx}" value="${escHtml(st.title)}" placeholder="Judul langkah..." class="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold bg-white" />
+                    <textarea rows="2" data-sop-step-desc="${idx}" placeholder="Penjelasan detail langkah..." class="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-white">${escHtml(st.desc)}</textarea>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-unair-900 uppercase tracking-wide mb-1">Ketentuan &amp; Tips Penting (1 poin per baris)</label>
+              <textarea id="sc-sop-tips" rows="3" placeholder="Tulis satu poin ketentuan atau tips per baris..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">${escHtml((sop.tips || []).join('\n'))}</textarea>
+            </div>
+          `;
+
+          document.getElementById('sc-sop-enabled')?.addEventListener('change', e => { sop.enabled = e.target.checked; markSopDirty(); });
+          document.getElementById('sc-sop-badge')?.addEventListener('input', e => { sop.badge = e.target.value; markSopDirty(); });
+          document.getElementById('sc-sop-title')?.addEventListener('input', e => { sop.title = e.target.value; markSopDirty(); });
+          document.getElementById('sc-sop-summary')?.addEventListener('input', e => { sop.summary = e.target.value; markSopDirty(); });
+          document.getElementById('sc-sop-tips')?.addEventListener('input', e => {
+            sop.tips = e.target.value.split('\n').map(x => x.trim()).filter(Boolean);
+            markSopDirty();
+          });
+
+          fieldsBox.querySelectorAll('[data-sop-step-title]').forEach(el => {
+            el.addEventListener('input', e => {
+              const i = Number(el.dataset.sopStepTitle);
+              if (sop.steps[i]) { sop.steps[i].title = e.target.value; markSopDirty(); }
+            });
+          });
+          fieldsBox.querySelectorAll('[data-sop-step-desc]').forEach(el => {
+            el.addEventListener('input', e => {
+              const i = Number(el.dataset.sopStepDesc);
+              if (sop.steps[i]) { sop.steps[i].desc = e.target.value; markSopDirty(); }
+            });
+          });
+          document.getElementById('sc-sop-add-step')?.addEventListener('click', () => {
+            sop.steps.push({ title: `Langkah ${sop.steps.length + 1}`, desc: '' });
+            markSopDirty();
+            renderMenuSopEditorFields();
+          });
+          fieldsBox.querySelectorAll('[data-sop-move-up]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const i = Number(btn.dataset.sopMoveUp);
+              if (i > 0) {
+                [sop.steps[i - 1], sop.steps[i]] = [sop.steps[i], sop.steps[i - 1]];
+                markSopDirty();
+                renderMenuSopEditorFields();
+              }
+            });
+          });
+          fieldsBox.querySelectorAll('[data-sop-move-down]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const i = Number(btn.dataset.sopMoveDown);
+              if (i < sop.steps.length - 1) {
+                [sop.steps[i + 1], sop.steps[i]] = [sop.steps[i], sop.steps[i + 1]];
+                markSopDirty();
+                renderMenuSopEditorFields();
+              }
+            });
+          });
+          fieldsBox.querySelectorAll('[data-sop-del-step]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const i = Number(btn.dataset.sopDelStep);
+              if (sop.steps.length > 1) {
+                sop.steps.splice(i, 1);
+                markSopDirty();
+                renderMenuSopEditorFields();
+              }
+            });
+          });
+        };
+
+        menuSel?.addEventListener('change', e => {
+          activeSopEditId = e.target.value;
+          renderMenuSopEditorFields();
+        });
+        document.getElementById('sc-sop-reset-one-btn')?.addEventListener('click', () => {
+          d.menuSops[activeSopEditId] = JSON.parse(JSON.stringify(DEFAULT_MENU_SOPS[activeSopEditId]));
+          markSopDirty();
+          renderMenuSopEditorFields();
+          showToast('SOP menu ini dikembalikan ke default. Klik Simpan Pengaturan untuk menyimpan ke cloud.', 'info');
+        });
+        document.getElementById('sc-sop-reset-all-btn')?.addEventListener('click', () => {
+          d.menuSops = JSON.parse(JSON.stringify(DEFAULT_MENU_SOPS));
+          markSopDirty();
+          renderMenuSopEditorFields();
+          showToast('Seluruh SOP 16 menu dikembalikan ke default. Klik Simpan Pengaturan untuk menyimpan ke cloud.', 'info');
+        });
+        renderMenuSopEditorFields();
+      }
+
       else if (activeSettingsCat === 'documents') {
         if (d.documents.autoCompressImages === undefined) d.documents.autoCompressImages = true;
         if (!d.documents.maxImageDimension) d.documents.maxImageDimension = 1280;
@@ -10208,8 +11340,8 @@
       ['Panduan & 3 SOP K3', 'Guide & 3 K3 SOPs'],
       ['SOP Penggunaan Alat', 'Equipment Usage SOP'],
       ['Laporan Kecelakaan Kerja (PDF)', 'Work Incident Report (PDF)'],
-      ['Buat Berita Website (Terintegrasi ke Halaman Pertama)', 'Create Website News (Synced to Homepage)'],
-      ['Daftar Berita Terbit di Halaman Pertama', 'Published News on Homepage'],
+      ['Buat Berita Website (Siap Unduh Word .doc)', 'Create Website News (Ready to Download as Word .doc)'],
+      ['Arsip Berita Website (Siap Unduh Word .doc / PDF)', 'Website News Archive (Ready to Download as Word .doc / PDF)'],
       ['Judul Berita *', 'News Title *'],
       ['Kategori *', 'Category *'],
       ['Penulis *', 'Author *'],
@@ -10217,7 +11349,7 @@
       ['Foto Sampul (Opsional)', 'Cover Photo (Optional)'],
       ['Isi Berita Lengkap *', 'Full Article Content *'],
       ['Jadikan Berita Utama (Headline) di Halaman Pertama', 'Set as Headline News on Homepage'],
-      ['Terbitkan Berita', 'Publish News'],
+      ['Simpan Naskah Berita', 'Save News Draft'],
       ['Simpan Perubahan', 'Save Changes'],
       ['Batal Edit', 'Cancel Edit'],
       ['Daftar Pengguna Terdaftar (SIMLAB)', 'Registered Users (SIMLAB)'],
@@ -11459,8 +12591,8 @@ ${innerHtml}
               <div class="flex items-center gap-1">${moveBtns}</div>
             </div>
             ${isHeading
-              ? `<input type="text" value="${escNewsHtml(b.text || '')}" oninput="updateNewsBlockField(${idx}, 'text', this.value)" placeholder="Contoh: Apresiasi dan Pesan dari Rekan Sejawat" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm font-serif font-bold text-slate-900" />`
-              : `<textarea rows="3" oninput="updateNewsBlockField(${idx}, 'text', this.value)" placeholder="Tuliskan paragraf isi berita..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm leading-relaxed">${escNewsHtml(b.text || '')}</textarea>`}
+              ? `<input type="text" aria-label="Subjudul blok ${idx + 1}" value="${escNewsHtml(b.text || '')}" oninput="updateNewsBlockField(${idx}, 'text', this.value)" placeholder="Contoh: Apresiasi dan Pesan dari Rekan Sejawat" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm font-serif font-bold text-slate-900 focus:border-unair-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1" />`
+              : `<textarea rows="3" aria-label="Paragraf berita blok ${idx + 1}" style="field-sizing: content" oninput="updateNewsBlockField(${idx}, 'text', this.value); this.style.height='auto'; this.style.height=Math.max(84,this.scrollHeight)+'px';" placeholder="Tuliskan paragraf isi berita..." class="w-full min-h-[84px] px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm leading-relaxed focus:border-unair-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1">${escNewsHtml(b.text || '')}</textarea>`}
           </div>
         `;
       }).join('');
@@ -11738,8 +12870,8 @@ ${innerHtml}
       newsBlocksDraft = [{ id: 'nb-' + Date.now(), type: 'paragraph', text: '' }];
       renderNewsBlocksEditor();
       document.getElementById('news-cover-preview-wrap').classList.add('hidden');
-      document.getElementById('news-form-heading').textContent = 'Buat Berita Website (Terintegrasi ke Halaman Pertama)';
-      document.getElementById('news-submit-label').textContent = 'Terbitkan Berita';
+      document.getElementById('news-form-heading').textContent = 'Buat Berita Website (Siap Unduh Word .doc)';
+      document.getElementById('news-submit-label').textContent = 'Simpan Naskah Berita';
       const relCb = document.getElementById('news-sdg-related');
       if (relCb) relCb.checked = true;
       renderNewsSdgCheckboxes([]);
@@ -11760,8 +12892,14 @@ ${innerHtml}
         .filter(b => (b.type === 'image' && b.dataUrl) || (b.type !== 'image' && (b.text || '').trim()))
         .map(b => JSON.parse(JSON.stringify(b)));
       const contentStr = document.getElementById('news-content').value.trim();
+      const newsErrBox = document.getElementById('news-form-error');
+      const showNewsErr = (msg) => {
+        if (newsErrBox) { newsErrBox.textContent = msg; newsErrBox.classList.remove('hidden'); newsErrBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        showToast(msg, 'warning');
+      };
+      if (newsErrBox) { newsErrBox.textContent = ''; newsErrBox.classList.add('hidden'); }
       if (!contentStr && !cleanedBlocks.some(b => b.type === 'image')) {
-        showToast('Isi berita lengkap tidak boleh kosong!', 'warning');
+        showNewsErr('Isi berita lengkap tidak boleh kosong. Tambahkan minimal 1 paragraf atau gambar.');
         return;
       }
       const cfg = getNewsSettingsCfg();
@@ -11772,11 +12910,11 @@ ${innerHtml}
       const mustHaveSdg = sdgRelated || (cfg.requireSdgForCategories !== false && Array.isArray(cfg.sdgRequiredCategories) && cfg.sdgRequiredCategories.includes(catVal));
       if (mustHaveSdg) {
         if (selectedSdgs.length === 0) {
-          showToast('Berita terkait wajib memilih minimal 1 poin SDGs!', 'warning');
+          showNewsErr('Berita terkait wajib memilih minimal 1 poin SDGs.');
           return;
         }
         if (!sdgExplanation) {
-          showToast('Penjelasan keterkaitan SDGs wajib diisi!', 'warning');
+          showNewsErr('Penjelasan keterkaitan SDGs wajib diisi.');
           document.getElementById('news-sdg-explanation')?.focus();
           return;
         }
@@ -11843,6 +12981,7 @@ ${innerHtml}
           afterPdfBtn.onclick = () => exportSingleNewsPdf(payload.id);
         }
         afterBar.classList.remove('hidden');
+        afterBar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         safeLucideIcons();
       }
     });
@@ -12557,51 +13696,88 @@ ${innerHtml}
       document.getElementById('tb-edit-id').value = '';
     });
 
+    function clearTextbookSearch() {
+      const inp = document.getElementById('tb-search');
+      if (inp) { inp.value = ''; inp.focus(); }
+      const clr = document.getElementById('tb-search-clear-btn');
+      if (clr) clr.classList.add('hidden');
+      renderTextbooksPage();
+    }
+    window.clearTextbookSearch = clearTextbookSearch;
+    document.getElementById('tb-search')?.addEventListener('input', (ev) => {
+      const clr = document.getElementById('tb-search-clear-btn');
+      if (clr) clr.classList.toggle('hidden', !ev.target.value.trim());
+    });
+
     document.getElementById('tb-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const formEl = e.currentTarget;
+      if (formEl.dataset.submitting === '1') return;
       if (!currentUser || currentUser.role !== 'pengelola') {
         showToast('Hanya Pengelola Lab yang dapat menambah atau mengubah text book.', 'error');
         return;
       }
-      const editId = document.getElementById('tb-edit-id').value;
-      const payload = {
-        id: editId || ('tb-' + Date.now()),
-        title: document.getElementById('tb-title').value.trim(),
-        author: document.getElementById('tb-author').value.trim(),
-        category: document.getElementById('tb-category').value,
-        target: document.getElementById('tb-target').value || 'Semua',
-        year: document.getElementById('tb-year').value.trim(),
-        desc: (document.getElementById('tb-desc')?.value || '').trim(),
-        driveUrl: document.getElementById('tb-drive-url').value.trim(),
-        updatedAt: new Date().toISOString()
-      };
-      if (!Array.isArray(appState.textbooks)) appState.textbooks = [];
-      if (editId) {
-        const idx = appState.textbooks.findIndex(b => b.id === editId);
-        if (idx >= 0) {
-          payload.views = appState.textbooks[idx].views || 0;
-          payload.downloads = appState.textbooks[idx].downloads || 0;
-          appState.textbooks[idx] = payload;
+      const errBox = document.getElementById('tb-form-error');
+      if (errBox) { errBox.textContent = ''; errBox.classList.add('hidden'); }
+      const btn = document.getElementById('tb-submit-btn');
+      const ic = document.getElementById('tb-submit-icon');
+      const sp = document.getElementById('tb-submit-spinner');
+      formEl.dataset.submitting = '1';
+      if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+      if (ic) ic.classList.add('hidden');
+      if (sp) sp.classList.remove('hidden');
+
+      try {
+        const editId = document.getElementById('tb-edit-id').value;
+        const payload = {
+          id: editId || ('tb-' + Date.now()),
+          title: document.getElementById('tb-title').value.trim(),
+          author: document.getElementById('tb-author').value.trim(),
+          category: document.getElementById('tb-category').value,
+          target: document.getElementById('tb-target').value || 'Semua',
+          year: document.getElementById('tb-year').value.trim(),
+          desc: (document.getElementById('tb-desc')?.value || '').trim(),
+          driveUrl: document.getElementById('tb-drive-url').value.trim(),
+          updatedAt: new Date().toISOString()
+        };
+        if (!Array.isArray(appState.textbooks)) appState.textbooks = [];
+        const prevList = appState.textbooks.slice();
+        if (editId) {
+          const idx = appState.textbooks.findIndex(b => b.id === editId);
+          if (idx >= 0) {
+            payload.views = appState.textbooks[idx].views || 0;
+            payload.downloads = appState.textbooks[idx].downloads || 0;
+            appState.textbooks[idx] = payload;
+          }
+        } else {
+          payload.views = 0;
+          payload.downloads = 0;
+          appState.textbooks.unshift(payload);
         }
-      } else {
-        payload.views = 0;
-        payload.downloads = 0;
-        appState.textbooks.unshift(payload);
-      }
-      document.getElementById('tb-form').reset();
-      document.getElementById('tb-edit-id').value = '';
-      document.getElementById('tb-editor-card').classList.add('hidden');
-      renderTextbooksPage();
-      if (isSupabaseEnabled() && typeof pushDirtyModulesToSupabase === 'function') {
-        const pushRes = await pushDirtyModulesToSupabase();
-        if (pushRes && !pushRes.ok && !pushRes.localOnly) {
-          showToast('Textbook tersimpan lokal, tetapi gagal sinkron ke Supabase: ' + (pushRes.error || 'Periksa RLS simlab_shared_state'), 'warning');
-          return;
+        if (typeof markModuleDirty === 'function') markModuleDirty('textbooks');
+        if (isSupabaseEnabled() && !(currentUser && currentUser.isDemo) && typeof pushDirtyModulesToSupabase === 'function') {
+          const pushRes = await pushDirtyModulesToSupabase();
+          if (pushRes && !pushRes.ok && !pushRes.localOnly) {
+            appState.textbooks = prevList;
+            const msg = 'Gagal sinkron Textbook ke Supabase: ' + (pushRes.error || 'Periksa koneksi atau RLS') + '. Isian formulir tetap aman, silakan coba lagi.';
+            if (errBox) { errBox.textContent = msg; errBox.classList.remove('hidden'); }
+            showToast(msg, 'warning');
+            return;
+          }
+        } else {
+          saveState({ immediate: true });
         }
-      } else {
-        saveState({ immediate: true });
+        formEl.reset();
+        document.getElementById('tb-edit-id').value = '';
+        document.getElementById('tb-editor-card').classList.add('hidden');
+        renderTextbooksPage();
+        showToast(editId ? 'Perubahan text book berhasil disimpan & disinkronkan!' : 'Text book baru berhasil ditambahkan & tersedia untuk Peneliti, PPDH, dan Dosen!', 'success');
+      } finally {
+        formEl.dataset.submitting = '0';
+        if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
+        if (ic) ic.classList.remove('hidden');
+        if (sp) sp.classList.add('hidden');
       }
-      showToast(editId ? 'Perubahan text book berhasil disimpan & disinkronkan!' : 'Text book baru berhasil ditambahkan & tersedia untuk Peneliti, PPDH, dan Dosen!', 'success');
     });
 
     document.getElementById('tb-search')?.addEventListener('input', renderTextbooksPage);
@@ -12746,14 +13922,22 @@ ${innerHtml}
         setM('lp-m4-val', `${totalBmn} Unit`);
         setM('lp-m4-lbl', isId ? 'Total Aset BMN Terdata' : 'Tracked Lab Assets');
       }
+      const setHubTxt = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
       if (isId) {
-        const setHubTxt = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
         setHubTxt('hub-live-title', lp.liveStatusTitle);
         setHubTxt('hub-live-desc', lp.liveStatusDesc);
-        setHubTxt('hub-flow-title', lp.quickFlowTitle);
+        setHubTxt('hub-flow-badge', lp.quickFlowBadge || 'Panduan Praktis');
+        setHubTxt('hub-flow-title', lp.quickFlowTitle || 'Alur Cepat Layanan Lab dalam 3 Langkah');
+        setHubTxt('hub-flow-desc', lp.quickFlowDesc || 'Pilih kebutuhan Anda untuk melihat tahapan singkat dari pendaftaran hingga hasil selesai.');
         setHubTxt('hub-fac-title', lp.facilityTitle);
         setHubTxt('hub-contact-title', lp.contactTitle);
+      } else {
+        setHubTxt('hub-flow-badge', lp.quickFlowBadgeEn || lp.quickFlowBadge || 'Quick Guide');
+        setHubTxt('hub-flow-title', lp.quickFlowTitleEn || lp.quickFlowTitle || 'Quick Lab Service Flow in 3 Steps');
+        setHubTxt('hub-flow-desc', lp.quickFlowDescEn || lp.quickFlowDesc || 'Select your role to view a quick step-by-step guide from registration to final results.');
       }
+      if (typeof renderLandingFlowTabs === 'function') renderLandingFlowTabs();
+      if (typeof renderLandingFlowSteps === 'function') renderLandingFlowSteps();
       const mapsBtn = document.getElementById('landing-contact-maps-btn');
       if (mapsBtn && lp.mapsUrl) mapsBtn.href = lp.mapsUrl;
 
@@ -12847,14 +14031,78 @@ ${innerHtml}
     window.setLandingServiceCat = setLandingServiceCat;
 
 
-    function switchLandingFlowRole(role) {
-      activeLandingFlowRole = role || 'sample';
-      document.querySelectorAll('.landing-flow-tab').forEach(btn => {
-        const isAct = btn.dataset.flowRole === activeLandingFlowRole;
-        btn.className = isAct
+    // Falls back to defaults so older cloud records without quickFlowTabs never render empty cards.
+    function getNormalizedQuickFlowTabs(lp) {
+      const defTabs = DEFAULT_STATE.settings.landingPage.quickFlowTabs;
+      const srcTabs = lp && Array.isArray(lp.quickFlowTabs) && lp.quickFlowTabs.length ? lp.quickFlowTabs : defTabs;
+      return defTabs.map((defTab, tIdx) => {
+        const match = srcTabs.find(t => t && t.id === defTab.id) || srcTabs[tIdx] || defTab;
+        const srcSteps = Array.isArray(match.steps) && match.steps.length ? match.steps : defTab.steps;
+        return {
+          id: defTab.id,
+          labelId: (match.labelId || defTab.labelId || '').trim() || defTab.labelId,
+          labelEn: (match.labelEn || defTab.labelEn || '').trim() || defTab.labelEn,
+          steps: defTab.steps.map((defSt, sIdx) => {
+            const st = srcSteps[sIdx] || defSt;
+            return {
+              num: st.num || defSt.num,
+              icon: QUICK_FLOW_ICON_OPTIONS.includes(st.icon) ? st.icon : defSt.icon,
+              titleId: (st.titleId || defSt.titleId || '').trim() || defSt.titleId,
+              titleEn: (st.titleEn || defSt.titleEn || '').trim() || defSt.titleEn,
+              descId: (st.descId || defSt.descId || '').trim() || defSt.descId,
+              descEn: (st.descEn || defSt.descEn || '').trim() || defSt.descEn,
+              ctaId: (st.ctaId || defSt.ctaId || '').trim() || defSt.ctaId,
+              ctaEn: (st.ctaEn || defSt.ctaEn || '').trim() || defSt.ctaEn,
+              action: QUICK_FLOW_ACTION_PRESETS.some(a => a.key === st.action) ? st.action : defSt.action,
+              customUrl: typeof st.customUrl === 'string' ? st.customUrl.trim() : ''
+            };
+          })
+        };
+      });
+    }
+
+    function executeQuickFlowAction(action, customUrl) {
+      switch (action) {
+        case 'service': openPublicSubpage('service'); break;
+        case 'auth': showLandingScreen('auth-view'); break;
+        case 'tracker': document.getElementById('sec-sample-tracker')?.scrollIntoView({ behavior: 'smooth' }); break;
+        case 'live_status': document.getElementById('sec-live-status')?.scrollIntoView({ behavior: 'smooth' }); break;
+        case 'features': showLandingScreen('features-view'); break;
+        case 'staff': openPublicSubpage('staff'); break;
+        case 'guest': enterAsGuest(); break;
+        case 'contact': document.getElementById('sec-facility-contact')?.scrollIntoView({ behavior: 'smooth' }); break;
+        case 'info': openPublicSubpage('info'); break;
+        case 'url': {
+          const raw = (customUrl || '').trim();
+          if (/^https?:\/\//i.test(raw)) window.open(raw, '_blank', 'noopener,noreferrer');
+          else showToast('Tautan URL belum diatur atau harus diawali https://', 'warning');
+          break;
+        }
+        default: openPublicSubpage('service');
+      }
+    }
+    window.executeQuickFlowAction = executeQuickFlowAction;
+
+    function renderLandingFlowTabs() {
+      const wrap = document.getElementById('landing-flow-tabs');
+      if (!wrap) return;
+      const lp = (appState && appState.settings && appState.settings.landingPage) ? appState.settings.landingPage : DEFAULT_STATE.settings.landingPage;
+      const tabs = getNormalizedQuickFlowTabs(lp);
+      const isEn = currentLang === 'en';
+      if (!tabs.some(t => t.id === activeLandingFlowRole)) activeLandingFlowRole = tabs[0].id;
+      wrap.innerHTML = tabs.map(t => {
+        const isAct = t.id === activeLandingFlowRole;
+        const cls = isAct
           ? 'landing-flow-tab px-3.5 py-2 rounded-xl text-xs font-bold transition bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] text-white shadow-sm'
           : 'landing-flow-tab px-3.5 py-2 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800';
-      });
+        return `<button type="button" data-flow-role="${escHtml(t.id)}" onclick="switchLandingFlowRole('${escHtml(t.id)}')" class="${cls}">${escHtml(isEn ? t.labelEn : t.labelId)}</button>`;
+      }).join('');
+    }
+    window.renderLandingFlowTabs = renderLandingFlowTabs;
+
+    function switchLandingFlowRole(role) {
+      activeLandingFlowRole = role || 'sample';
+      renderLandingFlowTabs();
       renderLandingFlowSteps();
     }
     window.switchLandingFlowRole = switchLandingFlowRole;
@@ -12862,55 +14110,34 @@ ${innerHtml}
     function renderLandingFlowSteps() {
       const wrap = document.getElementById('landing-flow-steps');
       if (!wrap) return;
+      const lp = (appState && appState.settings && appState.settings.landingPage) ? appState.settings.landingPage : DEFAULT_STATE.settings.landingPage;
+      const tabs = getNormalizedQuickFlowTabs(lp);
+      const activeTab = tabs.find(t => t.id === activeLandingFlowRole) || tabs[0];
       const isEn = currentLang === 'en';
-      const flows = {
-        sample: isEn ? [
-          { num: '01', icon: 'clipboard-list', title: 'Register & Prepare Sample', desc: 'Review sample preparation SOPs and tariffs, then log in or register as a Public/Researcher user to submit a sample request.', cta: 'View SOP & Tariffs', act: "openPublicSubpage('service')" },
-          { num: '02', icon: 'truck', title: 'Drop Off Sample at Lab', desc: 'Deliver your properly labeled sample to the Parasitology Lab at Kampus MERR C during service hours and receive a registration code.', cta: 'Login / Submit Sample', act: "showLandingScreen('auth-view')" },
-          { num: '03', icon: 'search-check', title: 'Track & Download Report', desc: 'Monitor real-time testing status using your sample code on the homepage and download the verified diagnostic report once finished.', cta: 'Track Sample Now', act: "document.getElementById('sec-sample-tracker')?.scrollIntoView({behavior:'smooth'})" }
-        ] : [
-          { num: '01', icon: 'clipboard-list', title: 'Cek SOP & Registrasi', desc: 'Periksa syarat preparasi sampel dan tarif resmi, lalu masuk atau daftar akun Umum/Peneliti untuk mengisi formulir uji sampel.', cta: 'Lihat Tarif & SOP', act: "openPublicSubpage('service')" },
-          { num: '02', icon: 'truck', title: 'Antar Sampel ke Lab', desc: 'Serahkan sampel berlabel rapi ke Laboratorium Parasitologi Kampus MERR C pada jam layanan untuk mendapatkan kode registrasi.', cta: 'Masuk / Ajukan Sampel', act: "showLandingScreen('auth-view')" },
-          { num: '03', icon: 'search-check', title: 'Lacak & Unduh Hasil', desc: 'Pantau progres pemeriksaan langsung melalui kolom Lacak Sampel di halaman depan dan unduh hasil resmi setelah terverifikasi.', cta: 'Lacak Status Sampel', act: "document.getElementById('sec-sample-tracker')?.scrollIntoView({behavior:'smooth'})" }
-        ],
-        loan: isEn ? [
-          { num: '01', icon: 'eye', title: 'Check Live Availability', desc: 'Inspect available Binocular Microscopes, Optilab units, Centrifuges, and room schedules directly on the homepage.', cta: 'Check Equipment Above', act: "document.getElementById('sec-live-status')?.scrollIntoView({behavior:'smooth'})" },
-          { num: '02', icon: 'calendar-check', title: 'Submit Borrowing Form', desc: 'Sign in with your Lecturer, Researcher, or PPDH account to submit equipment or lab room borrowing requests.', cta: 'Login to Workspace', act: "showLandingScreen('auth-view')" },
-          { num: '03', icon: 'rotate-ccw', title: 'Use & Return on Time', desc: 'Use equipment following K3 guidelines and return items before the due date with automatic reminders in SIMLAB.', cta: 'Explore Features', act: "showLandingScreen('features-view')" }
-        ] : [
-          { num: '01', icon: 'eye', title: 'Cek Ketersediaan Live', desc: 'Pantau jumlah Mikroskop Binokuler, Optilab, Sentrifugasi, dan ketersediaan ruang lab langsung dari indikator live di atas.', cta: 'Lihat Status Alat', act: "document.getElementById('sec-live-status')?.scrollIntoView({behavior:'smooth'})" },
-          { num: '02', icon: 'calendar-check', title: 'Ajukan Pinjam di Workspace', desc: 'Masuk menggunakan akun Dosen, Peneliti, atau PPDH untuk mengajukan peminjaman alat, ruang lab, atau bahan penelitian.', cta: 'Masuk ke Workspace', act: "showLandingScreen('auth-view')" },
-          { num: '03', icon: 'rotate-ccw', title: 'Gunakan & Kembalikan Tepat Waktu', desc: 'Gunakan instrumen sesuai SOP K3 laboratorium dan kembalikan sesuai jadwal dengan pengingat otomatis dari SIMLAB.', cta: 'Pelajari Fitur', act: "showLandingScreen('features-view')" }
-        ],
-        guest: isEn ? [
-          { num: '01', icon: 'compass', title: 'Browse Lab Profile & Staff', desc: 'Explore our diagnostic facilities, lecturer team, and academic services without needing an account.', cta: 'View Lab Staff', act: "openPublicSubpage('staff')" },
-          { num: '02', icon: 'user-check', title: 'Enter Guest Mode', desc: 'Use Guest Access to fill in the digital visitor logbook or view public laboratory information and schedules.', cta: 'Open Guest Access', act: "enterAsGuest()" },
-          { num: '03', icon: 'phone-call', title: 'Coordinate with Lab Staff', desc: 'Contact our lab technician via WhatsApp or visit Kampus MERR C FKH UNAIR for institutional visits and collaborations.', cta: 'Contact Lab Staff', act: "document.getElementById('sec-facility-contact')?.scrollIntoView({behavior:'smooth'})" }
-        ] : [
-          { num: '01', icon: 'compass', title: 'Kenali Profil & Staf Lab', desc: 'Jelajahi profil fasilitas laboratorium, tim dosen pemeriksa, serta informasi layanan tanpa perlu membuat akun.', cta: 'Lihat Staf Lab', act: "openPublicSubpage('staff')" },
-          { num: '02', icon: 'user-check', title: 'Masuk via Akses Tamu', desc: 'Gunakan mode Akses Tamu untuk mengisi buku tamu kunjungan digital atau melihat informasi publik laboratorium.', cta: 'Buka Akses Tamu', act: "enterAsGuest()" },
-          { num: '03', icon: 'phone-call', title: 'Koordinasi Kunjungan', desc: 'Hubungi laboran melalui WhatsApp resmi atau kunjungi Kampus MERR C FKH UNAIR untuk kunjungan instansi dan kerja sama.', cta: 'Lihat Kontak & Peta', act: "document.getElementById('sec-facility-contact')?.scrollIntoView({behavior:'smooth'})" }
-        ]
-      };
-      const items = flows[activeLandingFlowRole || 'sample'] || flows.sample;
-      wrap.innerHTML = items.map(st => `
+      wrap.innerHTML = activeTab.steps.map((st, idx) => `
         <div class="group p-6 rounded-3xl bg-purple-50/50 dark:bg-slate-900 border border-purple-100 dark:border-purple-800/50 hover:border-unair-400 dark:hover:border-purple-500 hover:shadow-md transition flex flex-col justify-between gap-5">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between">
               <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#5b21b6] to-[#7c3aed] text-white flex items-center justify-center shadow-sm">
-                <i data-lucide="${st.icon}" class="w-5 h-5"></i>
+                <i data-lucide="${escHtml(st.icon)}" class="w-5 h-5"></i>
               </span>
-              <span class="text-2xl font-serif font-extrabold text-purple-200 dark:text-purple-800 group-hover:text-unair-500 transition">${st.num}</span>
+              <span class="text-2xl font-serif font-extrabold text-purple-200 dark:text-purple-800 group-hover:text-unair-500 transition">${escHtml(st.num)}</span>
             </div>
-            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">${st.title}</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${st.desc}</p>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">${escHtml(isEn ? st.titleEn : st.titleId)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escHtml(isEn ? st.descEn : st.descId)}</p>
           </div>
-          <button type="button" onclick="${st.act}" class="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-800 border border-purple-200 dark:border-purple-700 text-unair-800 dark:text-purple-200 hover:bg-unair-700 hover:text-white hover:border-unair-700 text-xs font-bold transition inline-flex items-center justify-center gap-1.5">
-            <span>${st.cta}</span>
+          <button type="button" data-qf-step-idx="${idx}" class="qf-step-cta w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-800 border border-purple-200 dark:border-purple-700 text-unair-800 dark:text-purple-200 hover:bg-unair-700 hover:text-white hover:border-unair-700 text-xs font-bold transition inline-flex items-center justify-center gap-1.5">
+            <span>${escHtml(isEn ? st.ctaEn : st.ctaId)}</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>
         </div>
       `).join('');
+      wrap.querySelectorAll('.qf-step-cta').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = activeTab.steps[Number(btn.dataset.qfStepIdx)];
+          if (st) executeQuickFlowAction(st.action, st.customUrl);
+        });
+      });
       safeLucideIcons();
     }
 
@@ -12992,7 +14219,7 @@ ${innerHtml}
                   <span class="font-extrabold text-unair-900 dark:text-white">${ready} <span class="font-normal text-slate-400">/ ${total} Unit</span></span>
                 </div>
                 <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r ${barCls} transition-all duration-500" style="width:${pct}%"></div>
+                  <div class="h-full rounded-full bg-gradient-to-r ${barCls} transition-colors duration-500" style="width:${pct}%"></div>
                 </div>
               </div>
             </div>
@@ -13507,7 +14734,7 @@ ${innerHtml}
             ${statuses.map(s => `<button type="button" data-st-btn="${s}" onclick="setTableFilterStatus('${tbodyId}','${s}')" class="px-2.5 py-1 rounded-lg bg-white border border-purple-200 text-slate-600 hover:bg-unair-50 text-[11px] font-semibold transition">${s}</button>`).join('')}
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <input type="text" oninput="applyTableFilter('${tbodyId}')" placeholder="Cari di tabel..." class="px-3 py-1.5 rounded-lg border border-purple-200 bg-white text-xs outline-none focus:border-unair-600" />
+            <input type="text" aria-label="Cari data di ${title}" oninput="applyTableFilter('${tbodyId}')" placeholder="Cari di tabel..." class="min-h-[38px] px-3 py-1.5 rounded-lg border border-purple-200 bg-white text-xs focus:border-unair-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1" />
             ${canPrint ? `<button type="button" onclick="printLogbookTable('${title}','${tbodyId}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-purple-200 text-unair-800 hover:bg-unair-50 text-[11px] font-bold transition">Cetak</button><button type="button" onclick="exportTableCsv('${tbodyId}','${title.replace(/\s+/g,'_')}')" class="px-2.5 py-1.5 rounded-lg bg-unair-700 hover:bg-unair-800 text-white text-[11px] font-bold transition">CSV</button>` : ''}
           </div>
         `;
@@ -13925,7 +15152,7 @@ ${innerHtml}
       activeGsapCtx = gsap.context(() => {
         // Gentle single-unit heading reveal without DOM word-splitting
         const headingSelector = viewId === 'features-view' ? 'h2, h3' : 'h1, h2';
-        root.querySelectorAll(headingSelector).forEach(heading => {
+        if (viewId !== 'welcome-view') root.querySelectorAll(headingSelector).forEach(heading => {
           if (heading.closest('header, footer')) return;
           gsap.from(heading, {
             y: 10,
@@ -13960,19 +15187,19 @@ ${innerHtml}
           });
         };
 
-        const animateBatch = (selector, staggerStep = 0.075, yOffset = 22) => {
+        const animateBatch = (selector, staggerStep = 0.035, yOffset = 10) => {
           const items = Array.from(root.querySelectorAll(selector));
           if (!items.length) return;
-          gsap.set(items, { opacity: 0, y: yOffset, force3D: true });
+          gsap.set(items, { opacity: 0, y: Math.min(yOffset, 10), force3D: true });
           ScrollTrigger.batch(items, {
-            start: 'top 92%',
+            start: 'top 96%',
             once: true,
             onEnter: batch => gsap.to(batch, {
               opacity: 1,
               y: 0,
-              duration: 0.85 * animScale,
+              duration: 0.28 * animScale,
               ease: cardEase,
-              stagger: staggerStep * animScale,
+              stagger: Math.min(staggerStep, 0.04) * animScale,
               overwrite: true,
               force3D: true,
               clearProps: 'transform,opacity'
@@ -13981,14 +15208,9 @@ ${innerHtml}
         };
 
         if (viewId === 'welcome-view') {
-          animateGroup('#welcome-hero .space-y-5 > *:not(h1)', '#welcome-hero', 0.08, 18);
-          animateGroup('#welcome-hero .mascot-float', '#welcome-hero', 0.1, 20);
-          animateBatch('section:nth-of-type(2) .card-hover', 0.09, 22);
-          animateBatch('section:nth-of-type(3) .grid > div', 0.08, 18);
-          animateBatch('#landing-live-assets-grid > *', 0.06, 18);
-          animateBatch('#landing-flow-steps > *', 0.08, 20);
-          animateBatch('#landing-agenda-list > *', 0.085, 20);
-          animateBatch('#landing-pengumuman-list > *', 0.085, 20);
+          // Single-engine scroll reveal on Beranda: .simlab-reveal IntersectionObserver owns section reveals
+          // without competing GSAP ScrollTrigger delays or .mascot-float transform conflicts.
+          if (typeof window.refreshSimlabAnimations === 'function') window.refreshSimlabAnimations();
         } else if (viewId === 'service-view') {
           animateBatch('#srv-tariff-grid > *', 0.04, 18);
           animateBatch('article', 0.08, 22);
@@ -14112,26 +15334,31 @@ ${innerHtml}
       if (!shouldShow || !overlay) {
         return await asyncTask();
       }
-      if (txtEl) txtEl.textContent = customText || cfg.authText || 'Memverifikasi akun & menyinkronkan data server...';
-      overlay.classList.remove('hidden');
-      overlay.style.opacity = '1';
-      safeLucideIcons();
-      const start = Date.now();
+      let shown = false;
+      const thresholdTimer = setTimeout(() => {
+        shown = true;
+        if (txtEl) txtEl.textContent = customText || cfg.authText || 'Memverifikasi akun & menyinkronkan data server...';
+        overlay.classList.remove('hidden');
+        overlay.style.opacity = '1';
+        safeLucideIcons();
+      }, 300);
       try {
         return await asyncTask();
       } finally {
-        const minMs = Math.max(200, Number(cfg.authDurationMs || 900));
-        const elapsed = Date.now() - start;
-        if (elapsed < minMs) await new Promise(r => setTimeout(r, minMs - elapsed));
-        if (typeof gsap !== 'undefined') {
-          gsap.to(overlay, {
-            opacity: 0,
-            duration: 0.32,
-            ease: 'power2.out',
-            onComplete: () => { overlay.classList.add('hidden'); overlay.style.opacity = '1'; }
-          });
-        } else {
-          overlay.classList.add('hidden');
+        clearTimeout(thresholdTimer);
+        if (shown) {
+          const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!reduced && typeof gsap !== 'undefined') {
+            gsap.to(overlay, {
+              opacity: 0,
+              duration: 0.18,
+              ease: 'power2.out',
+              onComplete: () => { overlay.classList.add('hidden'); overlay.style.opacity = '1'; }
+            });
+          } else {
+            overlay.classList.add('hidden');
+            overlay.style.opacity = '1';
+          }
         }
       }
     }
@@ -15789,9 +17016,9 @@ ${innerHtml}
     }
     window.editPpdhWave = editPpdhWave;
 
-    function deletePpdhWave(id) {
+    async function deletePpdhWave(id) {
       ensurePpdhState();
-      if (!confirm('Hapus gelombang PPDH ini beserta seluruh tandem dan kelompok di dalamnya?')) return;
+      if (!(await simlabConfirm({ title: 'Hapus Gelombang PPDH', message: 'Hapus gelombang PPDH ini beserta seluruh tandem dan kelompok di dalamnya? Tindakan ini tidak dapat dibatalkan.', confirmLabel: 'Hapus Gelombang', tone: 'danger' }))) return;
       appState.ppdhConfig.waves = appState.ppdhConfig.waves.filter(w => String(w.id) !== String(id));
       appState.ppdhConfig.tandems = appState.ppdhConfig.tandems.filter(t => String(t.waveId) !== String(id));
       appState.ppdhConfig.groups = appState.ppdhConfig.groups.filter(g => String(g.waveId) !== String(id));
@@ -16043,9 +17270,9 @@ ${innerHtml}
     }
     window.editPpdhGroup = editPpdhGroup;
 
-    function deletePpdhGroup(id) {
+    async function deletePpdhGroup(id) {
       ensurePpdhState();
-      if (!confirm('Hapus kelompok PPDH ini?')) return;
+      if (!(await simlabConfirm({ title: 'Hapus Kelompok PPDH', message: 'Hapus kelompok PPDH ini? Tindakan ini tidak dapat dibatalkan.', confirmLabel: 'Hapus Kelompok', tone: 'danger' }))) return;
       appState.ppdhConfig.groups = appState.ppdhConfig.groups.filter(g => String(g.id) !== String(id));
       saveState({ immediate: true });
       resetPpdhGroupForm();
@@ -17032,7 +18259,7 @@ ${innerHtml}
       return { state: 'ok', daysLeft: diffDays, badgeHtml: `<span class="mt-0.5 inline-block text-[10px] font-medium text-slate-500">ED: ${escHtml(expDateStr)}</span>` };
     };
 
-    window.setStockExpiredDate = function(type, id) {
+    window.setStockExpiredDate = async function(type, id) {
       const list = type === 'kimia' ? appState.reagents : appState.consumables;
       const item = (list || []).find(x => x.id === id);
       if (!item) return;
@@ -17040,9 +18267,14 @@ ${innerHtml}
         showToast('Anda tidak memiliki izin mengubah tanggal kedaluwarsa item ini.', 'error');
         return;
       }
-      const input = prompt(`Masukkan Tanggal Kedaluwarsa (YYYY-MM-DD) untuk "${item.name}" (kosongkan untuk menghapus):`, item.expiredDate || '');
-      if (input === null) return;
-      const cleaned = input.trim();
+      const edRes = await simlabFormDialog({
+        title: 'Atur Tanggal Kedaluwarsa (ED)',
+        subtitle: item.name,
+        fields: [{ name: 'expiredDate', label: 'Tanggal Kedaluwarsa', type: 'date', value: item.expiredDate || '', help: 'Kosongkan tanggal lalu klik Simpan untuk menghapus ED.' }],
+        submitLabel: 'Simpan Tanggal'
+      });
+      if (!edRes) return;
+      const cleaned = (edRes.expiredDate || '').trim();
       if (cleaned && !/^\d{4}-\d{2}-\d{2}$/.test(cleaned)) {
         showToast('Format tanggal harus YYYY-MM-DD (contoh: 2027-06-30).', 'error');
         return;
@@ -17182,7 +18414,7 @@ ${innerHtml}
       }).join('') : `<tr><td colspan="${canDelete ? 7 : 6}" class="py-6 text-center text-xs text-slate-500">Belum ada riwayat mutasi stok pada filter ini.</td></tr>`;
     };
 
-    window.deleteStockMutation = function(id) {
+    window.deleteStockMutation = async function(id) {
       const canDelete = !!(currentUser && (currentUser.role === 'pengelola' || (typeof hasPermission === 'function' && hasPermission('stok', 'delete'))));
       if (!canDelete) {
         showToast('Hanya Pengelola Lab yang dapat menghapus data Kartu Stok.', 'error');
@@ -17192,13 +18424,11 @@ ${innerHtml}
       const item = list.find(m => m.id === id);
       if (!item) return;
       const dirLabel = item.direction === 'in' ? 'Masuk (+)' : 'Keluar (-)';
-      if (!confirm(`Hapus riwayat mutasi Kartu Stok ini?
+      if (!(await simlabConfirm({ title: "Hapus Riwayat Kartu Stok", message: `Hapus riwayat mutasi Kartu Stok ini?
 
 Item: ${item.itemName}
-Mutasi: ${dirLabel} ${item.qty} ${item.unit || ''}
-Waktu: ${item.time || item.isoDate || '-'}
-
-Catatan: Penghapusan hanya menghapus catatan riwayat pada Kartu Stok tanpa mengubah jumlah stok opname saat ini.`)) return;
+Mutasi: ${dirLabel} ${item.qty} ${item.unit || ""}
+Waktu: ${item.time || item.isoDate || "-"}`, confirmLabel: "Hapus Riwayat", tone: "danger" }))) return;
       appState.stockMutations = list.filter(m => m.id !== id);
       addAuditLog(currentUser.name, 'Kartu Stok', `Hapus riwayat mutasi ${item.itemName} (${dirLabel} ${item.qty} ${item.unit || ''})`);
       saveState({ immediate: true });
@@ -17206,7 +18436,7 @@ Catatan: Penghapusan hanya menghapus catatan riwayat pada Kartu Stok tanpa mengu
       showToast('Data riwayat Kartu Stok berhasil dihapus.', 'success');
     };
 
-    window.clearFilteredStockMutations = function() {
+    window.clearFilteredStockMutations = async function() {
       const canDelete = !!(currentUser && (currentUser.role === 'pengelola' || (typeof hasPermission === 'function' && hasPermission('stok', 'delete'))));
       if (!canDelete) {
         showToast('Hanya Pengelola Lab yang dapat menghapus riwayat Kartu Stok.', 'error');
@@ -17228,9 +18458,7 @@ Catatan: Penghapusan hanya menghapus catatan riwayat pada Kartu Stok tanpa mengu
         showToast('Tidak ada data Kartu Stok yang sesuai filter untuk dihapus.', 'warning');
         return;
       }
-      if (!confirm(`Hapus ${targetIds.size} baris riwayat Kartu Stok yang sedang tampil pada filter saat ini?
-
-Tindakan ini tidak dapat dibatalkan dan hanya menghapus catatan riwayat mutasi.`)) return;
+      if (!(await simlabConfirm({ title: "Hapus Massal Riwayat Stok", message: `Hapus ${targetIds.size} baris riwayat Kartu Stok yang sedang tampil pada filter saat ini? Tindakan ini tidak dapat dibatalkan dan hanya menghapus catatan riwayat mutasi.`, confirmLabel: `Hapus ${targetIds.size} Baris`, tone: "danger" }))) return;
       appState.stockMutations = list.filter(m => !targetIds.has(m.id));
       addAuditLog(currentUser.name, 'Kartu Stok', `Hapus massal ${targetIds.size} riwayat mutasi Kartu Stok`);
       saveState({ immediate: true });
@@ -17238,7 +18466,7 @@ Tindakan ini tidak dapat dibatalkan dan hanya menghapus catatan riwayat mutasi.`
       showToast(`${targetIds.size} data riwayat Kartu Stok berhasil dihapus.`, 'success');
     };
 
-    window.openQuickRestockPrompt = function() {
+    window.openQuickRestockPrompt = async function() {
       if (!currentUser || currentUser.role !== 'pengelola') {
         showToast('Hanya Pengelola Lab yang dapat mencatat stok masuk.', 'error');
         return;
@@ -17248,20 +18476,27 @@ Tindakan ini tidak dapat dibatalkan dan hanya menghapus catatan riwayat mutasi.`
         ...(appState.reagents || []).map(r => ({ type: 'kimia', ref: r, label: `[Reagen] ${r.name} (Stok: ${r.stock} ${r.unit})` }))
       ];
       if (!allItems.length) { showToast('Belum ada item di Stok Opname.', 'warning'); return; }
-      const menu = allItems.slice(0, 20).map((it, i) => `${i + 1}. ${it.label}`).join('\n');
-      const pick = prompt(`Pilih nomor item untuk Catat Stok Masuk (1-${Math.min(20, allItems.length)}):\n${menu}`);
-      if (!pick) return;
-      const idx = parseInt(pick, 10) - 1;
-      if (Number.isNaN(idx) || idx < 0 || idx >= Math.min(20, allItems.length)) {
-        showToast('Nomor item tidak valid.', 'error');
-        return;
-      }
-      const chosen = allItems[idx];
-      const qtyStr = prompt(`Jumlah stok masuk untuk "${chosen.ref.name}" (${chosen.ref.unit}):`, '10');
-      if (!qtyStr) return;
-      const qty = parseInt(qtyStr, 10);
-      if (!qty || qty <= 0) { showToast('Jumlah harus lebih dari 0.', 'error'); return; }
-      const note = prompt('Keterangan / Nomor Pengadaan (opsional):', 'Pengadaan / Restock Lab') || 'Restock Lab';
+      const restockRes = await simlabFormDialog({
+        title: 'Catat Stok Masuk (Restock)',
+        subtitle: 'Pilih item BHP atau bahan kimia/reagen yang masuk ke gudang lab',
+        fields: [
+          { name: 'itemIdx', label: 'Item Stok Opname', type: 'select', searchable: true, required: true, options: allItems.map((it, i) => ({ value: String(i), label: it.label })) },
+          { name: 'qty', label: 'Jumlah Stok Masuk', type: 'number', min: 1, step: 1, value: '10', required: true },
+          { name: 'note', label: 'Keterangan / Nomor Pengadaan (opsional)', type: 'text', value: 'Pengadaan / Restock Lab', placeholder: 'Contoh: Pengadaan Triwulan IV' }
+        ],
+        submitLabel: 'Simpan Stok Masuk',
+        validate: (v) => {
+          const i = parseInt(v.itemIdx, 10);
+          const q = parseInt(v.qty, 10);
+          if (Number.isNaN(i) || !allItems[i]) return 'Pilih item stok yang valid.';
+          if (!q || q <= 0) return 'Jumlah stok masuk harus lebih dari 0.';
+          return '';
+        }
+      });
+      if (!restockRes) return;
+      const chosen = allItems[parseInt(restockRes.itemIdx, 10)];
+      const qty = parseInt(restockRes.qty, 10);
+      const note = (restockRes.note || '').trim() || 'Restock Lab';
       chosen.ref.stock = (Number(chosen.ref.stock) || 0) + qty;
       recordStockMutation({ itemType: chosen.type, itemId: chosen.ref.id, itemName: chosen.ref.name, unit: chosen.ref.unit, direction: 'in', qty, balanceAfter: chosen.ref.stock, source: 'Stok Masuk (Restock)', note, actor: currentUser.name });
       addAuditLog(currentUser.name, 'Kartu Stok', `Stok masuk ${qty} ${chosen.ref.unit} ${chosen.ref.name} (${note})`);
@@ -17320,16 +18555,21 @@ Tindakan ini tidak dapat dibatalkan dan hanya menghapus catatan riwayat mutasi.`
       return { state: 'ok', daysLeft: diffDays, badgeHtml: `<p class="mt-1 text-[10px] text-slate-500">Kalibrasi: ${escHtml(asset.nextCalibrationDate)}</p>` };
     };
 
-    window.markAssetCalibrated = function(id) {
+    window.markAssetCalibrated = async function(id) {
       const a = (appState.assets || []).find(x => x.id === id);
       if (!a) return;
       const defaultInterval = Number(a.calibrationIntervalMonths) || 12;
       const dt = new Date();
       dt.setMonth(dt.getMonth() + defaultInterval);
       const suggested = dt.toISOString().slice(0, 10);
-      const nextDate = prompt(`Atur Jadwal Kalibrasi Berikutnya (YYYY-MM-DD) untuk "${a.name}":`, a.nextCalibrationDate || suggested);
-      if (nextDate === null) return;
-      const cleaned = nextDate.trim();
+      const calRes = await simlabFormDialog({
+        title: 'Jadwal Kalibrasi Berikutnya',
+        subtitle: a.name,
+        fields: [{ name: 'nextDate', label: 'Tanggal Kalibrasi Berikutnya', type: 'date', value: a.nextCalibrationDate || suggested, required: true }],
+        submitLabel: 'Simpan Jadwal'
+      });
+      if (!calRes) return;
+      const cleaned = (calRes.nextDate || '').trim();
       if (cleaned && !/^\d{4}-\d{2}-\d{2}$/.test(cleaned)) {
         showToast('Format tanggal harus YYYY-MM-DD.', 'error');
         return;
@@ -17502,10 +18742,10 @@ Tindakan ini tidak dapat dibatalkan dan hanya menghapus catatan riwayat mutasi.`
               if (revealObserver) revealObserver.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+        }, { threshold: 0.01, rootMargin: '0px 0px 40px 0px' });
         targets.forEach(el => {
           const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.96) {
+          if (rect.top < window.innerHeight + 40) {
             el.classList.add('is-visible');
           } else {
             revealObserver.observe(el);
@@ -17519,3 +18759,142 @@ Tindakan ini tidak dapat dibatalkan dan hanya menghapus catatan riwayat mutasi.`
 
       setupScrollReveal();
     })();
+
+    // === RYUX v6-20261218m: Scoped Search Clear, Subtab ARIA Sync & Operational Form Guards ===
+    window.clearScopedSearch = function(inputId) {
+      const inp = document.getElementById(inputId);
+      if (inp) {
+        inp.value = '';
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        inp.focus();
+      }
+      const clr = document.getElementById(inputId + '-clear-btn');
+      if (clr) clr.classList.add('hidden');
+    };
+
+    function syncSimlabAccessibilityRuntime() {
+      // 1. Wire clear buttons for scoped search inputs
+      ['sample-search', 'aset-search', 'settings-search'].forEach((sid) => {
+        const inp = document.getElementById(sid);
+        const clr = document.getElementById(sid + '-clear-btn');
+        if (inp && clr && !inp.dataset.clearWired) {
+          inp.dataset.clearWired = '1';
+          const toggleClr = () => clr.classList.toggle('hidden', !inp.value.trim());
+          inp.addEventListener('input', toggleClr);
+          toggleClr();
+        }
+      });
+
+      // 2. Ensure all subtab buttons (static & dynamic) carry role="tab", aria-selected, and parent role="tablist"
+      document.querySelectorAll('button[onclick*="switch"], button[onclick*="Tab"], button[data-subtab], button[data-tab], button[role="tab"]').forEach((btn) => {
+        if (!btn.getAttribute('role')) {
+          btn.setAttribute('role', 'tab');
+          const cls = btn.className || '';
+          const isActive = cls.includes('bg-unair-700') || cls.includes('bg-unair-800') || cls.includes('active');
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+        const p = btn.parentElement;
+        if (p && !p.getAttribute('role')) p.setAttribute('role', 'tablist');
+      });
+
+      // 3. Ensure dynamically rendered controls inside #page-settings or modals have aria-label
+      document.querySelectorAll('#page-settings input:not([type="hidden"]), #page-settings select, #page-settings textarea, [role="dialog"] input:not([type="hidden"]), [role="dialog"] select, [role="dialog"] textarea').forEach((el) => {
+        const id = el.id;
+        const hasFor = id && !!document.querySelector(`label[for="${CSS.escape(id)}"]`);
+        const hasWrap = !!el.closest('label');
+        const hasAria = !!(el.getAttribute('aria-label') || el.getAttribute('aria-labelledby'));
+        if (!hasFor && !hasWrap && !hasAria) {
+          const prevLabel = el.previousElementSibling && el.previousElementSibling.tagName === 'LABEL'
+            ? el.previousElementSibling.textContent.trim()
+            : '';
+          const fallback = prevLabel || el.getAttribute('placeholder') || (id ? 'Kolom ' + id.replace(/[-_]+/g, ' ') : 'Kolom isian');
+          el.setAttribute('aria-label', fallback);
+        }
+      });
+
+      // 4. Operational form UX guards: inline role="alert" error box + anti double-submit + loading state
+      const guardedFormIds = [
+        'place-form', 'loan-form', 'loan-outside-form', 'bhp-form', 'kimia-form',
+        'dosen-titip-bhp-form', 'dosen-titip-kimia-form', 'sop-alat-form', 'incident-form',
+        'maintenance-form', 'my-profile-form', 'my-profile-pw-form', 'sc-staf-form', 'sc-kontak-form'
+      ];
+      guardedFormIds.forEach((fid) => {
+        const form = document.getElementById(fid);
+        if (!form || form.dataset.ryuxGuarded === '1') return;
+        form.dataset.ryuxGuarded = '1';
+        let errBox = document.getElementById(fid + '-error');
+        if (!errBox) {
+          errBox = document.createElement('div');
+          errBox.id = fid + '-error';
+          errBox.setAttribute('role', 'alert');
+          errBox.setAttribute('aria-live', 'polite');
+          errBox.className = 'hidden sm:col-span-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700';
+          form.prepend(errBox);
+        }
+        const submitBtn = form.querySelector('button[type="submit"], button:not([type])');
+        if (submitBtn && !submitBtn.querySelector('.ryux-btn-spinner')) {
+          const sp = document.createElement('span');
+          sp.className = 'ryux-btn-spinner hidden inline-block w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin mr-1.5 align-middle';
+          sp.setAttribute('aria-hidden', 'true');
+          submitBtn.prepend(sp);
+        }
+        form.addEventListener('invalid', (ev) => {
+          const target = ev.target;
+          const labelTxt = target.getAttribute('aria-label') || target.getAttribute('placeholder') || target.id || 'Kolom wajib';
+          errBox.textContent = 'Mohon lengkapi atau periksa isian: ' + labelTxt + '.';
+          errBox.classList.remove('hidden');
+        }, true);
+        form.addEventListener('submit', (ev) => {
+          if (form.dataset.submitting === '1') {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            return;
+          }
+          if (!form.checkValidity()) {
+            ev.preventDefault();
+            const firstInvalid = form.querySelector(':invalid');
+            if (firstInvalid) {
+              const labelTxt = firstInvalid.getAttribute('aria-label') || firstInvalid.getAttribute('placeholder') || firstInvalid.id || 'Kolom wajib';
+              errBox.textContent = 'Mohon lengkapi atau periksa isian: ' + labelTxt + '.';
+              errBox.classList.remove('hidden');
+              firstInvalid.focus();
+            }
+            return;
+          }
+          errBox.textContent = '';
+          errBox.classList.add('hidden');
+          form.dataset.submitting = '1';
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.setAttribute('aria-busy', 'true');
+            const sp = submitBtn.querySelector('.ryux-btn-spinner');
+            if (sp) sp.classList.remove('hidden');
+          }
+          setTimeout(() => {
+            form.dataset.submitting = '0';
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.removeAttribute('aria-busy');
+              const sp = submitBtn.querySelector('.ryux-btn-spinner');
+              if (sp) sp.classList.add('hidden');
+            }
+          }, 450);
+        }, true);
+      });
+    }
+
+    document.addEventListener('click', (ev) => {
+      const tab = ev.target && ev.target.closest ? ev.target.closest('button[role="tab"]') : null;
+      if (!tab || !tab.parentElement) return;
+      tab.parentElement.querySelectorAll('button[role="tab"]').forEach((t) => {
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+    }, true);
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncSimlabAccessibilityRuntime);
+    } else {
+      syncSimlabAccessibilityRuntime();
+    }
+    window.syncSimlabAccessibilityRuntime = syncSimlabAccessibilityRuntime;
+
