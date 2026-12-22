@@ -1267,15 +1267,16 @@
             pengelola: { showPendingStrip: true, showWelcome: true, showMaintAlert: true, showKpis: true, kpiResearch: true, kpiPlaces: true, kpiLoans: true, kpiBhp: true, kpiKimia: true, kpiSamples: true, showChart: true, chartMode: 'samples', showLabScheduleWidget: true, showTextbookWidget: true, showNewsWidget: true, showSampleProgressWidget: true, showActivity: true, showStockGauge: true, showSampleAsetGauge: true, showAnnouncementsCard: true, showK3Card: true },
             mahasiswa: { showPendingStrip: false, showWelcome: true, showMaintAlert: true, showKpis: true, kpiResearch: true, kpiPlaces: false, kpiLoans: true, kpiBhp: false, kpiKimia: false, kpiSamples: false, showChart: true, chartMode: 'loans', showLabScheduleWidget: true, showTextbookWidget: true, showNewsWidget: false, showSampleProgressWidget: false, showActivity: true, showStockGauge: false, showSampleAsetGauge: false, showAnnouncementsCard: true, showK3Card: true },
             dosen:     { showPendingStrip: false, showWelcome: true, showMaintAlert: true, showKpis: true, kpiResearch: false, kpiPlaces: false, kpiLoans: true, kpiBhp: true, kpiKimia: true, kpiSamples: false, showChart: true, chartMode: 'loans', showLabScheduleWidget: true, showTextbookWidget: false, showNewsWidget: true, showSampleProgressWidget: false, showActivity: true, showStockGauge: true, showSampleAsetGauge: false, showAnnouncementsCard: true, showK3Card: true },
-            ppdh:      { showPendingStrip: false, showWelcome: true, showMaintAlert: true, showKpis: true, kpiResearch: false, kpiPlaces: false, kpiLoans: true, kpiBhp: true, kpiKimia: true, kpiSamples: true, showChart: true, chartMode: 'loans', showLabScheduleWidget: false, showTextbookWidget: true, showNewsWidget: true, showSampleProgressWidget: false, showActivity: true, showStockGauge: true, showSampleAsetGauge: true, showAnnouncementsCard: true, showK3Card: true },
-            umum:      { showPendingStrip: false, showWelcome: true, showMaintAlert: false, showKpis: true, kpiResearch: false, kpiPlaces: false, kpiLoans: false, kpiBhp: false, kpiKimia: false, kpiSamples: true, showChart: true, chartMode: 'samples', showLabScheduleWidget: false, showTextbookWidget: false, showNewsWidget: false, showSampleProgressWidget: true, showActivity: false, showStockGauge: false, showSampleAsetGauge: true, showAnnouncementsCard: true, showK3Card: true },
+            ppdh:      { showPendingStrip: false, showWelcome: true, showMaintAlert: true, showKpis: true, kpiResearch: false, kpiPlaces: false, kpiLoans: true, kpiBhp: true, kpiKimia: true, kpiSamples: true, showChart: true, chartMode: 'loans', showLabScheduleWidget: true, showTextbookWidget: true, showNewsWidget: true, showSampleProgressWidget: false, showActivity: true, showStockGauge: true, showSampleAsetGauge: true, showAnnouncementsCard: true, showK3Card: true },
+            umum:      { showPendingStrip: false, showWelcome: true, showMaintAlert: false, showKpis: true, kpiResearch: false, kpiPlaces: false, kpiLoans: false, kpiBhp: false, kpiKimia: false, kpiSamples: true, showChart: true, chartMode: 'samples', showLabScheduleWidget: true, showTextbookWidget: false, showNewsWidget: false, showSampleProgressWidget: true, showActivity: false, showStockGauge: false, showSampleAsetGauge: true, showAnnouncementsCard: true, showK3Card: true },
             tamu:      { showPendingStrip: false, showWelcome: true, showMaintAlert: true, showKpis: true, kpiResearch: true, kpiPlaces: true, kpiLoans: true, kpiBhp: false, kpiKimia: false, kpiSamples: true, showChart: true, chartMode: 'samples', showLabScheduleWidget: true, showTextbookWidget: false, showNewsWidget: false, showSampleProgressWidget: true, showActivity: true, showStockGauge: false, showSampleAsetGauge: true, showAnnouncementsCard: false, showK3Card: true }
           }
         },
         masterData: {
           categories: ['Optik & Mikroskopi', 'Preparasi & Sentrifugasi', 'Sterilisasi & Riset', 'Histoparasitologi', 'Reagen', 'Pewarna', 'Pengawet', 'Pelarut', 'Optik', 'Mounting', 'Anestesi', 'Preparasi & Riset', 'Lemari & Penyimpanan', 'Optilab', 'Micropipette', 'PH Meter', 'Sentrifugasi', 'Mikroskop Upright', 'Mikroskop Binokuler', 'Mikroskop Dissecting Stereo', 'Timbangan Digital', 'Vortex Mixer', 'Hotplate & Stirrer', 'Hotplate', 'Stirrer'],
           units: ["Unit", "Box", "Pcs", "Botol 1L", "Botol 500mL", "Botol 100mL", "Jerigen 1L", "Slide", "box/72 slide", "pack/100 slide", "box/100 slide", "box/100 pcs", "box/100 pcs/box", "pcs/60 ml", "pack/100 pcs", "pack", "pcs", "box", "pack/10 pcs", "set", "lembar", "Botol 50mL", "Pack 500mL", "Botol 2.5L", "Botol 1kg", "Botol 500g", "Botol 25g"],
-          locations: ['Meja Praktikum A-D', 'Ruang Dokumentasi', 'Area Preparasi Feses', 'Ruang Riset Steril', 'Ruang Histoparasit', 'Lemari Bahan B1', 'Lemari Asam', 'Lab Besar', 'Ruang Nekropsi & Lab PPDH', 'Lab Basah', 'Lab Kering', 'Ruang Administrasi', 'Lemari Alat Lab', 'Lemari Bahan Kimia']
+          locations: ['Meja Praktikum A-D', 'Ruang Dokumentasi', 'Area Preparasi Feses', 'Ruang Riset Steril', 'Ruang Histoparasit', 'Lemari Bahan B1', 'Lemari Asam', 'Lab Besar', 'Ruang Nekropsi & Lab PPDH', 'Lab Basah', 'Lab Kering', 'Ruang Administrasi', 'Lemari Alat Lab', 'Lemari Bahan Kimia'],
+          rooms: ['Ruang Praktikum Parasitologi Lt. 2', 'Ruang Seminar / Diskusi Divisi', 'Ruang Koleksi Preparat', 'Lab Besar', 'Lab Kering', 'Lab Basah', 'Ruang Nekropsi & Lab PPDH']
         },
         ux: {
           enableCounters: true,
@@ -1295,6 +1296,19 @@
           animSpeed: 'normal',
           animEasing: 'flowy',
           mascotFloatSpeed: 'normal'
+        },
+        chat: {
+          enabled: true,
+          retentionDays: 7,
+          maxBodyLen: 1000,
+          cooldownMs: 1500,
+          maxPerThread: 100,
+          excludeGuest: true
+        },
+        interactiveFeatures: {
+          globalMotion: true,
+          minimalistResearchDateRange: true,
+          pengelolaSwitchRole: true
         },
         workflow: {
           researchApprover: 'Pengelola Laboratorium & Ketua Divisi',
@@ -2382,6 +2396,7 @@
         return;
       }
       currentUser = user;
+      if (typeof window.__simlabOnSessionStart === 'function') window.__simlabOnSessionStart(user);
       ['welcome-view', 'service-view', 'staff-view', 'info-view', 'features-view', 'auth-view'].forEach(id => { document.getElementById(id)?.classList.add('hidden'); });
       const appEl = document.getElementById('app-view');
 
@@ -2423,6 +2438,7 @@
         : `Hi ${firstName}! Panduan K3 Laboratorium bersama Si Aska 💜`;
 
       applyGlobalSettingsUI();
+      if (typeof window.simlabApplyInteractiveSettings === 'function') window.simlabApplyInteractiveSettings();
       renderDynamicSidebar();
       document.getElementById('guest-banner').classList.toggle('hidden', user.role !== 'tamu');
       if (typeof processPendingQrAction === 'function') setTimeout(processPendingQrAction, 80);
@@ -2437,6 +2453,7 @@
       if (isSupabaseEnabled()) { try { await supabaseClient.auth.signOut(); } catch (_) {} }
       currentUser = null;
       _maintBypassRequested = false;
+      if (typeof window.__simlabOnSessionEnd === 'function') window.__simlabOnSessionEnd();
       document.getElementById('app-view').classList.add('hidden');
       showLandingScreen('auth-view');
       showToast('Anda telah keluar dari sesi SIMLAB.', 'info');
@@ -3302,22 +3319,36 @@
       if (roleWidgetsEl) {
         const cards = [];
         if (ds.showLabScheduleWidget) {
-          const schedList = appState.places.slice(0, 4);
+          const todayIso = new Date().toISOString().slice(0, 10);
+          const approvedScheds = (appState.places || []).filter(p => p && p.status === 'Disetujui').slice().sort((a, b) => {
+            const da = String(a.date || '9999-12-31');
+            const db = String(b.date || '9999-12-31');
+            return da.localeCompare(db);
+          });
+          const schedList = (approvedScheds.length ? approvedScheds : (appState.places || [])).slice(0, 4);
           cards.push(`
             <div class="rounded-2xl border border-purple-100 bg-unair-50/40 p-4 flex flex-col justify-between gap-3">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="w-8 h-8 rounded-xl bg-unair-700 text-white flex items-center justify-center"><i data-lucide="calendar-clock" class="w-4 h-4"></i></span>
-                  <div><h4 class="text-xs sm:text-sm font-bold text-slate-900">Jadwal Penggunaan Lab</h4><p class="text-[11px] text-slate-500">Pemakaian ruang &amp; kegiatan lab</p></div>
+                  <div><h4 class="text-xs sm:text-sm font-bold text-slate-900">Jadwal Penggunaan Lab</h4><p class="text-[11px] text-slate-500">Pemakaian ruang &amp; kegiatan lab tersinkron</p></div>
                 </div>
                 ${isPageAllowedForCurrentRole('tempat') ? `<button type="button" onclick="navigateTo('tempat')" class="px-2.5 py-1 rounded-lg bg-white border border-purple-200 text-unair-800 text-[11px] font-semibold hover:bg-unair-50">Lihat</button>` : ''}
               </div>
               <div class="space-y-2">
                 ${schedList.length ? schedList.map(p => {
+                  const isToday = p.date && p.date === todayIso;
+                  const agendaSynced = !!(p.syncAgenda && p.linkedAgendaId && Array.isArray(appState.agendas) && appState.agendas.some(a => String(a.id) === String(p.linkedAgendaId)));
                   const stCls = p.status === 'Disetujui' ? 'bg-emerald-100 text-emerald-800' : p.status === 'Ditolak' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800';
-                  return `<div class="p-2.5 rounded-xl bg-white border border-purple-100 flex items-center justify-between gap-2 text-xs">
-                    <div class="min-w-0"><p class="font-semibold text-slate-800 truncate">${p.activity}</p><p class="text-[11px] text-slate-500 truncate">${p.room} • ${p.time}</p></div>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${stCls}">${p.status}</span>
+                  return `<div class="p-2.5 rounded-xl bg-white border ${isToday ? 'border-amber-200 bg-amber-50/30' : 'border-purple-100'} flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                      <p class="font-semibold text-slate-800 truncate">${escHtml(p.activity)}</p>
+                      <p class="text-[11px] text-slate-500 truncate">${escHtml(p.room)} • ${escHtml(p.time)}</p>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      ${agendaSynced ? '<span class="px-1.5 py-0.5 rounded-full bg-unair-100 text-unair-800 text-[10px] font-bold">Agenda</span>' : ''}
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stCls}">${isToday ? 'Hari Ini' : escHtml(p.status)}</span>
+                    </div>
                   </div>`;
                 }).join('') : '<p class="text-xs text-slate-400 italic py-2">Belum ada jadwal penggunaan lab tercatat.</p>'}
               </div>
@@ -4360,7 +4391,8 @@
     function renderPlaces() {
       const isPengelola = currentUser && currentUser.role === 'pengelola';
       document.getElementById('place-action-th').classList.toggle('hidden', !isPengelola);
-      document.getElementById('places-tbody').innerHTML = appState.places.map(p => {
+      const requestPlaces = (appState.places || []).filter(p => !p.isOfficialSchedule);
+      document.getElementById('places-tbody').innerHTML = requestPlaces.length ? requestPlaces.map(p => {
         const badge = p.status === 'Disetujui' ? 'bg-emerald-100 text-emerald-800' : p.status === 'Ditolak' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800';
         const act = isPengelola ? `<td class="py-3 px-4 text-right whitespace-nowrap space-x-1">${p.status === 'Menunggu' ? `<button type="button" onclick="updatePlaceStatus('${escHtml(p.id)}','Disetujui')" class="px-2.5 py-1 rounded-lg bg-unair-700 hover:bg-unair-800 text-white text-xs font-semibold">Setujui</button><button type="button" onclick="updatePlaceStatus('${escHtml(p.id)}','Ditolak')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold">Tolak</button>` : '<span class="text-xs text-slate-400 mr-1">Selesai</span>'}<button type="button" onclick="deletePlaceLog('${escHtml(p.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition" title="Hapus data peminjaman tempat">Hapus</button></td>` : '';
         const safeUrl = /^https?:\/\//i.test(String(p.docUrl || '')) ? escHtml(p.docUrl) : '';
@@ -4376,7 +4408,8 @@
             ${act}
           </tr>
         `;
-      }).join('');
+      }).join('') : `<tr><td colspan="${isPengelola ? 5 : 4}" class="py-6 px-4 text-center text-xs text-slate-400 italic">Belum ada pengajuan peminjaman tempat dari pengguna.</td></tr>`;
+      if (typeof window.simlabRenderLabScheduleBoard === 'function') window.simlabRenderLabScheduleBoard();
     }
     window.deletePlaceLog = async function(id) {
       if (!currentUser || currentUser.role !== 'pengelola') {
@@ -4388,14 +4421,28 @@
       const p = appState.places[idx];
       if (!(await simlabConfirm({ title: "Hapus Peminjaman Tempat", message: `Hapus data peminjaman tempat "${p.activity || p.room}"? Tindakan ini tidak dapat dibatalkan.`, confirmLabel: "Hapus Data", tone: "danger" }))) return;
       appState.places.splice(idx, 1);
-      addAuditLog(currentUser.name, 'Peminjaman Tempat', `Menghapus logbook tempat: ${p.activity || p.room}`);
+      if (Array.isArray(appState.agendas)) {
+        appState.agendas = appState.agendas.filter(a => !(a && ((p.linkedAgendaId && String(a.id) === String(p.linkedAgendaId)) || String(a.linkedPlaceId || '') === String(p.id))));
+      }
+      addAuditLog(currentUser.name, 'Peminjaman Tempat', `Menghapus jadwal/logbook tempat: ${p.activity || p.room}`);
       saveState({ immediate: true });
       renderPlaces();
-      showToast('Data logbook peminjaman tempat dihapus.', 'info');
+      if (typeof renderLandingAgendaAndAnnouncements === 'function') renderLandingAgendaAndAnnouncements();
+      if (typeof renderLandingHub === 'function') renderLandingHub();
+      if (typeof renderOverview === 'function') renderOverview();
+      if (typeof renderSettingsPanel === 'function' && typeof settingsDraft !== 'undefined' && settingsDraft) renderSettingsPanel();
+      showToast('Jadwal & data peminjaman tempat dihapus (tersinkron dengan Agenda).', 'info');
     };
     window.updatePlaceStatus = function(id, st) {
       const p = appState.places.find(x => x.id === id);
-      if (p) { p.status = st; saveState({ immediate: true }); renderPlaces(); showToast(`Peminjaman tempat: ${st}`, 'success'); }
+      if (p) {
+        p.status = st;
+        saveState({ immediate: true });
+        renderPlaces();
+        if (typeof renderLandingHub === 'function') renderLandingHub();
+        if (typeof renderOverview === 'function') renderOverview();
+        showToast(`Peminjaman tempat: ${st}`, 'success');
+      }
     };
     document.getElementById('place-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -7795,6 +7842,7 @@
       { id: 'dashboard_cfg', group: 'K3, Tampilan & Administrasi', label: 'Widget Dashboard (Per Role)', icon: 'layout-dashboard' },
       { id: 'theme_mode', group: 'K3, Tampilan & Administrasi', label: 'Tema & Mode Tampilan', icon: 'sun-moon' },
       { id: 'loading_cfg', group: 'K3, Tampilan & Administrasi', label: 'Animasi, Transisi & Loading', icon: 'loader' },
+      { id: 'chat_features', group: 'K3, Tampilan & Administrasi', label: 'Chat, Motion & Fitur Interaktif', icon: 'message-circle' },
       { id: 'users_cfg', group: 'K3, Tampilan & Administrasi', label: 'Manajemen Akun Pengguna', icon: 'users' },
       { id: 'roles', group: 'K3, Tampilan & Administrasi', label: 'Hak Akses (Roles & Matrix)', icon: 'shield-check' },
       { id: 'audit_logs', group: 'K3, Tampilan & Administrasi', label: 'Log Aktivitas (Audit Logs)', icon: 'history' },
@@ -7826,7 +7874,8 @@
         pill('security', 'Maintenance', maintOn ? 'Mode Maintenance Aktif' : 'Website Normal', !maintOn),
         pill('documents', 'TTD Ketua Divisi', sigOk ? 'Siap Otomatis' : 'Belum Diunggah', sigOk),
         pill('loading_cfg', 'Animasi & Loading', `Kecepatan: ${animSpeed}`, true),
-        pill('ui_customizer', 'Kustom Label', uiCount ? `${uiCount} Menu Dikustom` : 'Standar SIMLAB', true)
+        pill('ui_customizer', 'Kustom Label', uiCount ? `${uiCount} Menu Dikustom` : 'Standar SIMLAB', true),
+        pill('chat_features', 'Chat & Motion', (d.chat?.enabled !== false ? `Chat Aktif (${d.chat?.retentionDays || 7} Hr)` : 'Chat Nonaktif'), d.chat?.enabled !== false)
       ].join('');
     }
 
@@ -9829,11 +9878,50 @@
 
       else if (activeSettingsCat === 'master_data') {
         container.innerHTML = `
-          <div><h4 class="text-base font-bold text-unair-900">Master Data Settings</h4><p class="text-xs text-slate-500">Kelola daftar kategori, satuan, dan lokasi penyimpanan (pisahkan dengan koma).</p></div>
-          <div class="space-y-4 max-w-2xl">
+          <div><h4 class="text-base font-bold text-unair-900">Master Data Settings</h4><p class="text-xs text-slate-500">Kelola daftar ruangan lab, lokasi penyimpanan, kategori, dan satuan. Perubahan langsung tersinkron ke seluruh formulir &amp; beranda.</p></div>
+          <div class="space-y-4 max-w-3xl">
+            <div class="p-3.5 rounded-2xl border border-unair-200 bg-unair-50/40 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs font-bold text-unair-950">Daftar Ruangan Lab (Peminjaman Tempat &amp; Status Beranda)</label>
+                <span class="text-[10.5px] font-semibold text-unair-700">${(d.masterData.rooms || DEFAULT_STATE.settings.masterData.rooms).length} Ruangan</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${(d.masterData.rooms || DEFAULT_STATE.settings.masterData.rooms).map((rm, idx) => `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-purple-200 text-[11.5px] font-semibold text-slate-700">
+                    <span>${rm}</span>
+                    <button type="button" onclick="simlabRemoveMasterItem('rooms', ${idx})" class="text-slate-400 hover:text-rose-600 font-bold leading-none" aria-label="Hapus ruangan ${rm}">&times;</button>
+                  </span>
+                `).join('')}
+              </div>
+              <div class="flex gap-2">
+                <input type="text" id="md-add-room-input" placeholder="Tambah nama ruangan baru (mis. Ruang PCR / Lab Molekuler)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+                <button type="button" id="md-add-room-btn" onclick="simlabAddMasterItem('rooms', 'md-add-room-input')" class="px-3.5 py-2 rounded-xl bg-unair-700 hover:bg-unair-800 text-white text-xs font-bold shrink-0">+ Tambah</button>
+              </div>
+              <textarea id="md-rooms-textarea" rows="2" onchange="settingsDraft.masterData.rooms = this.value.split(',').map(s=>s.trim()).filter(Boolean); renderSettingsPanel();" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-[11.5px] text-slate-600" aria-label="Edit cepat daftar ruangan pisahkan dengan koma">${(d.masterData.rooms || DEFAULT_STATE.settings.masterData.rooms).join(', ')}</textarea>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-unair-200 bg-unair-50/40 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs font-bold text-unair-950">Lokasi Penyimpanan Lab (Aset, BHP, Reagen &amp; Titipan Dosen)</label>
+                <span class="text-[10.5px] font-semibold text-unair-700">${(d.masterData.locations || []).length} Lokasi</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${(d.masterData.locations || []).map((loc, idx) => `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-purple-200 text-[11.5px] font-semibold text-slate-700">
+                    <span>${loc}</span>
+                    <button type="button" onclick="simlabRemoveMasterItem('locations', ${idx})" class="text-slate-400 hover:text-rose-600 font-bold leading-none" aria-label="Hapus lokasi ${loc}">&times;</button>
+                  </span>
+                `).join('')}
+              </div>
+              <div class="flex gap-2">
+                <input type="text" id="md-add-loc-input" placeholder="Tambah lokasi penyimpanan baru (mis. Freezer -80°C / Rak B3)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+                <button type="button" id="md-add-loc-btn" onclick="simlabAddMasterItem('locations', 'md-add-loc-input')" class="px-3.5 py-2 rounded-xl bg-unair-700 hover:bg-unair-800 text-white text-xs font-bold shrink-0">+ Tambah</button>
+              </div>
+              <textarea id="md-locations-textarea" rows="2" onchange="settingsDraft.masterData.locations = this.value.split(',').map(s=>s.trim()).filter(Boolean); renderSettingsPanel();" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-[11.5px] text-slate-600" aria-label="Edit cepat lokasi penyimpanan pisahkan dengan koma">${(d.masterData.locations || []).join(', ')}</textarea>
+            </div>
+
             <div><label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Aset &amp; Reagen</label><textarea rows="2" onchange="settingsDraft.masterData.categories = this.value.split(',').map(s=>s.trim()).filter(Boolean)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">${d.masterData.categories.join(', ')}</textarea></div>
             <div><label class="block text-xs font-semibold text-slate-700 mb-1">Satuan Stok Opname</label><textarea rows="2" onchange="settingsDraft.masterData.units = this.value.split(',').map(s=>s.trim()).filter(Boolean)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">${d.masterData.units.join(', ')}</textarea></div>
-            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Lokasi Penyimpanan Lab</label><textarea rows="2" onchange="settingsDraft.masterData.locations = this.value.split(',').map(s=>s.trim()).filter(Boolean)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">${d.masterData.locations.join(', ')}</textarea></div>
           </div>
           <div class="pt-4 border-t border-purple-100 space-y-3">
             <h5 class="text-xs font-bold text-unair-900 uppercase tracking-wide">Kelola &amp; Hapus Cepat Aset Lab dan Stok Opname</h5>
@@ -10667,6 +10755,87 @@
           if (file) restoreSupabaseSnapshotJson(file);
           e.target.value = '';
         });
+      } else if (activeSettingsCat === 'chat_features') {
+        if (!d.chat) d.chat = JSON.parse(JSON.stringify(DEFAULT_STATE.settings.chat));
+        if (!d.interactiveFeatures) d.interactiveFeatures = JSON.parse(JSON.stringify(DEFAULT_STATE.settings.interactiveFeatures));
+        container.innerHTML = `
+          <div class="space-y-5 max-w-3xl">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-extrabold text-unair-950">Chat Antar Pengguna, Motion &amp; Fitur Interaktif</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Kelola fitur komunikasi pengguna, hemat database Supabase, motion halus lintas halaman, dan pratinjau peran Pengelola dari satu tempat.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">0 Byte Local Storage</span>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-unair-200 bg-white space-y-4">
+              <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                  <p class="text-sm font-bold text-unair-950">Widget Chat Mengambang (Antar Pengguna Terdaftar)</p>
+                  <p class="text-[11px] text-slate-500">Hanya tampil untuk Pengelola, Dosen, Mahasiswa, PPDH, dan Umum. Akun Tamu dikecualikan otomatis dan tidak ada pesan tersimpan di Local Storage.</p>
+                </div>
+                <input type="checkbox" id="cfg-chat-enabled" ${d.chat.enabled !== false ? 'checked' : ''} onchange="settingsDraft.chat.enabled = this.checked" class="w-4 h-4 accent-unair-700 shrink-0" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Masa Simpan Pesan (Hari)</label>
+                  <input type="number" min="1" max="90" value="${d.chat.retentionDays || 7}" onchange="settingsDraft.chat.retentionDays = Math.max(1, Math.min(90, Number(this.value) || 7))" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50" />
+                  <p class="text-[10.5px] text-slate-400 mt-1">Default 7 hari untuk menghemat kapasitas database Supabase.</p>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Batas Maksimal Karakter per Pesan</label>
+                  <input type="number" min="200" max="2000" step="100" value="${d.chat.maxBodyLen || 1000}" onchange="settingsDraft.chat.maxBodyLen = Math.max(200, Math.min(2000, Number(this.value) || 1000))" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Jeda Anti-Spam Kirim (Milidetik)</label>
+                  <input type="number" min="500" max="10000" step="250" value="${d.chat.cooldownMs || 1500}" onchange="settingsDraft.chat.cooldownMs = Math.max(500, Math.min(10000, Number(this.value) || 1500))" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Batas Pesan per Ruang Obrolan</label>
+                  <input type="number" min="20" max="300" step="10" value="${d.chat.maxPerThread || 100}" onchange="settingsDraft.chat.maxPerThread = Math.max(20, Math.min(300, Number(this.value) || 100))" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50" />
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-unair-200 bg-white space-y-3">
+              <p class="text-sm font-bold text-unair-950">Motion Halus &amp; Fitur Interaktif Global</p>
+              <label class="flex items-center justify-between gap-3 cursor-pointer py-1">
+                <div>
+                  <p class="text-xs font-semibold text-slate-800">Aktifkan Motion Halus di Semua Halaman, Menu &amp; Komponen</p>
+                  <p class="text-[11px] text-slate-500">Transisi halaman, navigasi sidebar, kartu KPI, modal, date picker, dan widget chat (otomatis mematuhi prefers-reduced-motion).</p>
+                </div>
+                <input type="checkbox" id="cfg-global-motion" ${d.interactiveFeatures.globalMotion !== false ? 'checked' : ''} onchange="settingsDraft.interactiveFeatures.globalMotion = this.checked" class="w-4 h-4 accent-unair-700 shrink-0" />
+              </label>
+              <label class="flex items-center justify-between gap-3 cursor-pointer py-1 border-t border-slate-100 pt-3">
+                <div>
+                  <p class="text-xs font-semibold text-slate-800">Tampilkan Tombol Switch Role di Topbar Pengelola</p>
+                  <p class="text-[11px] text-slate-500">Memungkinkan Pengelola berpindah pratinjau tampilan ke role Dosen, Mahasiswa, PPDH, Umum, atau Tamu secara instan.</p>
+                </div>
+                <input type="checkbox" id="cfg-switch-role" ${d.interactiveFeatures.pengelolaSwitchRole !== false ? 'checked' : ''} onchange="settingsDraft.interactiveFeatures.pengelolaSwitchRole = this.checked" class="w-4 h-4 accent-unair-700 shrink-0" />
+              </label>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2">
+              <p class="text-xs font-bold text-unair-950">Status Komponen UI &amp; Formulir Terintegrasi</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px] text-slate-600">
+                <div class="px-3 py-2 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+                  <span>Date Range Picker Penelitian (Bebas Multi-Tahun)</span>
+                  <span class="font-bold text-emerald-700">Aktif</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+                  <span>8 Komponen Interaktif Arc UI &amp; 24 Date Picker</span>
+                  <span class="font-bold text-emerald-700">Aktif</span>
+                </div>
+              </div>
+              <div class="pt-2 flex flex-wrap gap-2">
+                <button type="button" onclick="if (typeof switchPengelolaPreviewRole === 'function') switchPengelolaPreviewRole('mahasiswa')" class="px-3 py-1.5 rounded-lg bg-white border border-unair-200 hover:bg-unair-50 text-unair-800 text-[11px] font-semibold">Uji Tampilan Mahasiswa</button>
+                <button type="button" onclick="if (typeof switchPengelolaPreviewRole === 'function') switchPengelolaPreviewRole('dosen')" class="px-3 py-1.5 rounded-lg bg-white border border-unair-200 hover:bg-unair-50 text-unair-800 text-[11px] font-semibold">Uji Tampilan Dosen</button>
+                <button type="button" onclick="if (typeof switchPengelolaPreviewRole === 'function') switchPengelolaPreviewRole('tamu')" class="px-3 py-1.5 rounded-lg bg-white border border-unair-200 hover:bg-unair-50 text-unair-800 text-[11px] font-semibold">Uji Tampilan Tamu</button>
+              </div>
+            </div>
+          </div>
+        `;
       }
       safeLucideIcons();
     }
@@ -10692,7 +10861,8 @@
         workflow: ['workflow'],
         notifications: ['notifications'],
         documents: ['documents'],
-        security: ['security']
+        security: ['security'],
+        chat_features: ['chat', 'interactiveFeatures']
       };
       const keys = keyMap[cat];
       if (!keys) {
@@ -10792,6 +10962,7 @@
         }
       }
       appState.settings = JSON.parse(JSON.stringify(settingsDraft));
+      if (typeof window.simlabApplyInteractiveSettings === 'function') window.simlabApplyInteractiveSettings();
       addAuditLog(currentUser ? currentUser.name : 'Admin', 'Settings Center', `Menyimpan perubahan konfigurasi (${activeSettingsCat})`);
       const [, syncRes] = await Promise.all([pushDirtyModulesToSupabase(), pushSettingsToSupabase()]);
       try { _simlabSyncedSnapshots['settings'] = JSON.stringify(appState.settings); } catch (_) {}
@@ -13870,7 +14041,7 @@ ${innerHtml}
       list[target] = tmp;
       settingsDraft.landingPage.sectionOrder = list;
       applyLandingSectionOrder(list);
-      if (typeof renderSettingsPanel === 'function') renderSettingsPanel();
+      if (typeof renderSettingsPanel === 'function' && typeof settingsDraft !== 'undefined' && settingsDraft) renderSettingsPanel();
     }
     window.moveLandingSectionOrder = moveLandingSectionOrder;
 
@@ -13878,7 +14049,7 @@ ${innerHtml}
       if (!settingsDraft || !settingsDraft.landingPage) return;
       settingsDraft.landingPage.sectionOrder = [...DEFAULT_LANDING_SECTION_ORDER];
       applyLandingSectionOrder(settingsDraft.landingPage.sectionOrder);
-      if (typeof renderSettingsPanel === 'function') renderSettingsPanel();
+      if (typeof renderSettingsPanel === 'function' && typeof settingsDraft !== 'undefined' && settingsDraft) renderSettingsPanel();
       showToast('Urutan layout dikembalikan ke default. Klik Simpan Pengaturan untuk menyimpan ke database.', 'info');
     }
     window.resetLandingSectionOrder = resetLandingSectionOrder;
@@ -14230,12 +14401,23 @@ ${innerHtml}
       // Live Room Status Today from appState.places
       const todayIso = new Date().toISOString().slice(0, 10);
       const places = (appState && Array.isArray(appState.places)) ? appState.places : [];
-      const roomDefs = [
-        { name: 'Lab Besar', desc: 'Praktikum & Mikroskopi', matchRe: /lab\s*besar/i },
-        { name: 'Lab Kering', desc: 'Identifikasi & Optilab', matchRe: /lab\s*kering/i },
-        { name: 'Lab Basah', desc: 'Preparasi & Pewarnaan', matchRe: /lab\s*basah/i },
-        { name: 'Ruang Nekropsi & Lab PPDH', desc: 'Rotasi Koas PPDH', matchRe: /nekropsi|ppdh/i }
-      ];
+      const cfgRooms = (appState && appState.settings && appState.settings.masterData && Array.isArray(appState.settings.masterData.rooms) && appState.settings.masterData.rooms.length)
+        ? appState.settings.masterData.rooms
+        : (DEFAULT_STATE.settings.masterData.rooms || ['Lab Besar', 'Lab Kering', 'Lab Basah', 'Ruang Nekropsi & Lab PPDH']);
+      const roomDescMap = {
+        'Lab Besar': 'Praktikum & Mikroskopi',
+        'Lab Kering': 'Identifikasi & Optilab',
+        'Lab Basah': 'Preparasi & Pewarnaan',
+        'Ruang Nekropsi & Lab PPDH': 'Rotasi Koas PPDH',
+        'Ruang Praktikum Parasitologi Lt. 2': 'Praktikum & Pembelajaran',
+        'Ruang Seminar / Diskusi Divisi': 'Seminar & Diskusi Ilmiah',
+        'Ruang Koleksi Preparat': 'Arsip & Koleksi Spesimen'
+      };
+      const roomDefs = cfgRooms.map((nm) => ({
+        name: nm,
+        desc: roomDescMap[nm] || 'Ruang Laboratorium Parasitologi',
+        matchRe: new RegExp(String(nm).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+      }));
       let roomsReadyCount = 0;
       if (roomsGrid) {
         roomsGrid.innerHTML = roomDefs.map(rm => {
@@ -18898,3 +19080,2619 @@ Waktu: ${item.time || item.isoDate || "-"}`, confirmLabel: "Hapus Riwayat", tone
     }
     window.syncSimlabAccessibilityRuntime = syncSimlabAccessibilityRuntime;
 
+
+// === SIMLAB ARC UI DATE PICKER (v6-20261221c) ===
+(function initSimlabArcDatePicker() {
+  if (window.__SIMLAB_ARC_DP_LOADED__) return;
+  window.__SIMLAB_ARC_DP_LOADED__ = true;
+
+  const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const MONTHS_LONG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const WEEKDAYS_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+  const WEEKDAYS_LONG = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+  const instances = new WeakMap();
+  let activePopover = null;
+  let activeInstance = null;
+  let closeTimer = null;
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function parseIsoDate(val) {
+    if (!val || typeof val !== 'string') return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(val.trim());
+    if (!m) return null;
+    const y = Number(m[1]), mo = Number(m[2]) - 1, d = Number(m[3]);
+    const dt = new Date(y, mo, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function toIsoDate(dt) {
+    if (!dt) return '';
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth() + 1).padStart(2, '0');
+    const d = String(dt.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatFullIndo(dt) {
+    if (!dt) return 'Belum dipilih';
+    return `${WEEKDAYS_LONG[dt.getDay()]}, ${dt.getDate()} ${MONTHS_SHORT[dt.getMonth()]} ${dt.getFullYear()}`;
+  }
+
+  function isSameDay(a, b) {
+    return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+
+  function isDateDisabled(dt, minDt, maxDt) {
+    if (minDt && dt < minDt) return true;
+    if (maxDt && dt > maxDt) return true;
+    return false;
+  }
+
+  function closePopover(returnFocus) {
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    if (!activePopover) return;
+    const pop = activePopover;
+    const inst = activeInstance;
+    activePopover = null;
+    activeInstance = null;
+    if (inst) {
+      inst.trigger.setAttribute('aria-expanded', 'false');
+    }
+    pop.classList.remove('is-open');
+    const removeDelay = prefersReducedMotion() ? 0 : 160;
+    setTimeout(() => {
+      if (pop.parentNode) pop.parentNode.removeChild(pop);
+    }, removeDelay);
+    if (returnFocus && inst && inst.trigger) {
+      try { inst.trigger.focus(); } catch (_) {}
+    }
+  }
+
+  function positionPopover(pop, trigger) {
+    const rect = trigger.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const popWidth = Math.min(320, vw <= 360 ? vw - 24 : vw - 32);
+    const popHeight = pop.offsetHeight || 336;
+    let left = rect.left;
+    if (vw <= 360) {
+      left = 12;
+    } else if (left + popWidth > vw - 12) {
+      left = Math.max(12, vw - popWidth - 12);
+    } else if (left < 12) {
+      left = 12;
+    }
+    const spaceBelow = vh - rect.bottom - 12;
+    const spaceAbove = rect.top - 12;
+    let top;
+    if (spaceBelow >= popHeight || spaceBelow >= spaceAbove) {
+      top = Math.min(vh - popHeight - 8, rect.bottom + 6);
+      pop.classList.remove('is-above');
+    } else {
+      top = Math.max(8, rect.top - popHeight - 6);
+      pop.classList.add('is-above');
+    }
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+  }
+
+  function updateDisplay(inst, animate) {
+    const input = inst.input;
+    const nextDate = parseIsoDate(input.value);
+    const prevDate = inst.lastDate;
+    const reduced = prefersReducedMotion();
+    inst.trigger.disabled = !!input.disabled;
+
+    if (!nextDate) {
+      inst.srSpan.textContent = 'Belum memilih tanggal';
+      inst.display.innerHTML = `<span class="simlab-dp-placeholder">${inst.placeholder}</span>`;
+      inst.clearBtn.style.display = 'none';
+      inst.lastDate = null;
+      return;
+    }
+
+    inst.srSpan.textContent = formatFullIndo(nextDate);
+    inst.clearBtn.style.display = input.disabled || input.required ? 'none' : 'inline-flex';
+
+    const dirClass = !animate || !prevDate
+      ? ''
+      : (reduced ? 'is-fade' : (nextDate > prevDate ? 'is-roll-up' : (nextDate < prevDate ? 'is-roll-down' : '')));
+
+    const parts = [
+      { key: 'day', text: String(nextDate.getDate()), changed: !prevDate || prevDate.getDate() !== nextDate.getDate() },
+      { key: 'month', text: MONTHS_SHORT[nextDate.getMonth()], changed: !prevDate || prevDate.getMonth() !== nextDate.getMonth() },
+      { key: 'year', text: String(nextDate.getFullYear()), changed: !prevDate || prevDate.getFullYear() !== nextDate.getFullYear() }
+    ];
+
+    inst.display.innerHTML = parts.map((p) => {
+      const cls = (p.changed && dirClass) ? `simlab-dp-part-val ${dirClass}` : 'simlab-dp-part-val';
+      return `<span class="simlab-dp-part" data-part="${p.key}"><span class="${cls}">${p.text}</span></span>`;
+    }).join('');
+
+    inst.lastDate = nextDate;
+  }
+
+  function commitDate(inst, dt, shouldClose) {
+    const iso = dt ? toIsoDate(dt) : '';
+    const changed = inst.input.value !== iso;
+    inst.input.value = iso;
+    updateDisplay(inst, true);
+    if (changed) {
+      inst.input.dispatchEvent(new Event('input', { bubbles: true }));
+      inst.input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    if (shouldClose) {
+      const delay = prefersReducedMotion() ? 0 : 220;
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => closePopover(true), delay);
+    }
+  }
+
+  function openPopover(inst) {
+    if (inst.input.disabled) return;
+    if (activeInstance === inst && activePopover) {
+      closePopover(true);
+      return;
+    }
+    closePopover(false);
+
+    const selected = parseIsoDate(inst.input.value);
+    const today = new Date();
+    const todayClean = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const minDt = parseIsoDate(inst.input.min);
+    const maxDt = parseIsoDate(inst.input.max);
+
+    let viewYear = (selected || todayClean).getFullYear();
+    let viewMonth = (selected || todayClean).getMonth();
+    let focusDate = selected || todayClean;
+
+    const pop = document.createElement('div');
+    pop.className = 'simlab-dp-popover';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-modal', 'false');
+    pop.setAttribute('aria-label', `${inst.labelText} kalender`);
+
+    function renderGrid(autoFocusDay) {
+      const currentSelected = parseIsoDate(inst.input.value);
+      const firstOfMonth = new Date(viewYear, viewMonth, 1);
+      const startOffset = firstOfMonth.getDay();
+      const startDate = new Date(viewYear, viewMonth, 1 - startOffset);
+
+      const currentYear = todayClean.getFullYear();
+      const minYear = Math.min(currentYear - 10, viewYear - 5);
+      const maxYear = Math.max(currentYear + 10, viewYear + 5);
+      let yearOptions = '';
+      for (let y = minYear; y <= maxYear; y++) {
+        yearOptions += `<option value="${y}"${y === viewYear ? ' selected' : ''}>${y}</option>`;
+      }
+
+      let daysHtml = '';
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
+        const iso = toIsoDate(d);
+        const outside = d.getMonth() !== viewMonth;
+        const isToday = isSameDay(d, todayClean);
+        const isSel = isSameDay(d, currentSelected);
+        const isFocus = isSameDay(d, focusDate);
+        const dis = isDateDisabled(d, minDt, maxDt);
+        const cls = [
+          'simlab-dp-day',
+          outside ? 'is-outside' : '',
+          isToday ? 'is-today' : '',
+          isSel ? 'is-selected' : ''
+        ].filter(Boolean).join(' ');
+        daysHtml += `<button type="button" class="${cls}" data-iso="${iso}" tabindex="${isFocus ? '0' : '-1'}" aria-label="${formatFullIndo(d)}" aria-pressed="${isSel ? 'true' : 'false'}"${dis ? ' disabled' : ''}>${d.getDate()}</button>`;
+      }
+
+      pop.innerHTML = `
+        <div class="simlab-dp-header">
+          <div class="simlab-dp-nav-group">
+            <button type="button" class="simlab-dp-nav-btn" data-action="prev" aria-label="Bulan sebelumnya">&#8249;</button>
+            <button type="button" class="simlab-dp-nav-btn" data-action="next" aria-label="Bulan berikutnya">&#8250;</button>
+          </div>
+          <div class="simlab-dp-month-label">
+            <span>${MONTHS_LONG[viewMonth]}</span>
+            <select class="simlab-dp-year-select" aria-label="Pilih tahun">${yearOptions}</select>
+          </div>
+          <button type="button" class="simlab-dp-today-btn" data-action="today">Hari Ini</button>
+        </div>
+        <div class="simlab-dp-weekdays" aria-hidden="true">
+          ${WEEKDAYS_SHORT.map((w) => `<span class="simlab-dp-weekday">${w}</span>`).join('')}
+        </div>
+        <div class="simlab-dp-grid" role="grid">
+          ${daysHtml}
+        </div>
+        <div class="simlab-dp-footer">
+          <span>${formatFullIndo(currentSelected)}</span>
+          ${inst.input.required ? '' : '<button type="button" class="simlab-dp-footer-clear" data-action="clear">Hapus</button>'}
+        </div>
+      `;
+
+      const yearSel = pop.querySelector('.simlab-dp-year-select');
+      if (yearSel) {
+        yearSel.addEventListener('change', () => {
+          viewYear = Number(yearSel.value);
+          focusDate = new Date(viewYear, viewMonth, Math.min(focusDate.getDate(), 28));
+          renderGrid(false);
+        });
+      }
+
+      if (autoFocusDay) {
+        const targetBtn = pop.querySelector(`.simlab-dp-day[data-iso="${toIsoDate(focusDate)}"]`)
+          || pop.querySelector('.simlab-dp-day:not(:disabled)');
+        if (targetBtn) {
+          try { targetBtn.focus(); } catch (_) {}
+        }
+      }
+    }
+
+    pop.addEventListener('click', (ev) => {
+      const btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+      if (!btn) return;
+      const action = btn.getAttribute('data-action');
+      if (action === 'prev') {
+        viewMonth -= 1;
+        if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+        focusDate = new Date(viewYear, viewMonth, 1);
+        renderGrid(false);
+        return;
+      }
+      if (action === 'next') {
+        viewMonth += 1;
+        if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+        focusDate = new Date(viewYear, viewMonth, 1);
+        renderGrid(false);
+        return;
+      }
+      if (action === 'today') {
+        if (!isDateDisabled(todayClean, minDt, maxDt)) {
+          viewYear = todayClean.getFullYear();
+          viewMonth = todayClean.getMonth();
+          focusDate = todayClean;
+          commitDate(inst, todayClean, true);
+          renderGrid(false);
+        }
+        return;
+      }
+      if (action === 'clear') {
+        commitDate(inst, null, true);
+        return;
+      }
+      const iso = btn.getAttribute('data-iso');
+      if (iso && !btn.disabled) {
+        const picked = parseIsoDate(iso);
+        if (picked) {
+          focusDate = picked;
+          viewYear = picked.getFullYear();
+          viewMonth = picked.getMonth();
+          commitDate(inst, picked, true);
+          renderGrid(false);
+        }
+      }
+    });
+
+    pop.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closePopover(true);
+        return;
+      }
+      let deltaDays = 0;
+      if (ev.key === 'ArrowRight') deltaDays = 1;
+      else if (ev.key === 'ArrowLeft') deltaDays = -1;
+      else if (ev.key === 'ArrowDown') deltaDays = 7;
+      else if (ev.key === 'ArrowUp') deltaDays = -7;
+      else if (ev.key === 'Home') deltaDays = -focusDate.getDay();
+      else if (ev.key === 'End') deltaDays = 6 - focusDate.getDay();
+      else if (ev.key === 'PageUp') {
+        ev.preventDefault();
+        viewMonth -= 1;
+        if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+        focusDate = new Date(viewYear, viewMonth, Math.min(focusDate.getDate(), 28));
+        renderGrid(true);
+        return;
+      } else if (ev.key === 'PageDown') {
+        ev.preventDefault();
+        viewMonth += 1;
+        if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+        focusDate = new Date(viewYear, viewMonth, Math.min(focusDate.getDate(), 28));
+        renderGrid(true);
+        return;
+      }
+      if (deltaDays !== 0) {
+        ev.preventDefault();
+        const next = new Date(focusDate.getFullYear(), focusDate.getMonth(), focusDate.getDate() + deltaDays);
+        focusDate = next;
+        viewYear = next.getFullYear();
+        viewMonth = next.getMonth();
+        renderGrid(true);
+      }
+    });
+
+    document.body.appendChild(pop);
+    activePopover = pop;
+    activeInstance = inst;
+    inst.trigger.setAttribute('aria-expanded', 'true');
+    renderGrid(true);
+    positionPopover(pop, inst.trigger);
+    requestAnimationFrame(() => pop.classList.add('is-open'));
+  }
+
+  function enhanceDateInput(input) {
+    if (!input || input.tagName !== 'INPUT' || input.type !== 'date') return;
+    if (instances.has(input) || input.dataset.simlabDpIgnore === 'true') return;
+
+    const wrap = document.createElement('div');
+    const isFull = input.classList.contains('w-full') || !input.className.includes('w-');
+    wrap.className = isFull ? 'simlab-dp-wrap is-full' : 'simlab-dp-wrap';
+
+    const labelEl = input.id ? document.querySelector(`label[for="${CSS.escape(input.id)}"]`) : null;
+    const labelText = (labelEl && labelEl.textContent.trim()) || input.getAttribute('aria-label') || 'Tanggal';
+    const placeholder = input.getAttribute('placeholder') || 'Pilih tanggal';
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'simlab-dp-trigger';
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-label', labelText);
+
+    const srSpan = document.createElement('span');
+    srSpan.className = 'sr-only';
+
+    const left = document.createElement('span');
+    left.className = 'simlab-dp-left';
+    left.innerHTML = `<svg class="simlab-dp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`;
+
+    const display = document.createElement('span');
+    display.className = 'simlab-dp-display';
+    display.setAttribute('aria-hidden', 'true');
+    left.appendChild(display);
+
+    const clearBtn = document.createElement('span');
+    clearBtn.className = 'simlab-dp-clear';
+    clearBtn.setAttribute('role', 'button');
+    clearBtn.setAttribute('tabindex', '-1');
+    clearBtn.setAttribute('aria-label', 'Hapus tanggal');
+    clearBtn.innerHTML = '&times;';
+
+    trigger.appendChild(srSpan);
+    trigger.appendChild(left);
+    trigger.appendChild(clearBtn);
+
+    if (input.parentNode) {
+      input.parentNode.insertBefore(wrap, input);
+    }
+    wrap.appendChild(input);
+    wrap.appendChild(trigger);
+    input.classList.add('simlab-dp-native');
+    input.setAttribute('tabindex', '-1');
+    input.setAttribute('aria-hidden', 'true');
+
+    const inst = { input, wrap, trigger, srSpan, display, clearBtn, labelText, placeholder, lastDate: null };
+    instances.set(input, inst);
+    updateDisplay(inst, false);
+
+    // Intercept programmatic input.value = '...' so Arc display stays synced
+    const valDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    if (valDesc && valDesc.get && valDesc.set) {
+      try {
+        Object.defineProperty(input, 'value', {
+          configurable: true,
+          get() { return valDesc.get.call(this); },
+          set(v) {
+            valDesc.set.call(this, v);
+            updateDisplay(inst, true);
+          }
+        });
+      } catch (_) {}
+    }
+
+    input.addEventListener('change', () => updateDisplay(inst, true));
+    input.addEventListener('input', () => updateDisplay(inst, true));
+
+    trigger.addEventListener('click', (ev) => {
+      if (ev.target && ev.target.closest && ev.target.closest('.simlab-dp-clear')) {
+        ev.stopPropagation();
+        commitDate(inst, null, false);
+        return;
+      }
+      openPopover(inst);
+    });
+
+    trigger.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowDown' || ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        openPopover(inst);
+      }
+    });
+  }
+
+  function scanDateInputs(root) {
+    const scope = root && root.querySelectorAll ? root : document;
+    scope.querySelectorAll('input[type="date"]').forEach(enhanceDateInput);
+  }
+
+  document.addEventListener('pointerdown', (ev) => {
+    if (!activePopover || !activeInstance) return;
+    if (activePopover.contains(ev.target) || activeInstance.trigger.contains(ev.target)) return;
+    closePopover(false);
+  }, true);
+
+  window.addEventListener('resize', () => {
+    if (activePopover && activeInstance) positionPopover(activePopover, activeInstance.trigger);
+  });
+
+  window.addEventListener('scroll', () => {
+    if (activePopover && activeInstance) positionPopover(activePopover, activeInstance.trigger);
+  }, true);
+
+  function boot() {
+    scanDateInputs(document);
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      const obs = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          for (const node of m.addedNodes) {
+            if (node.nodeType !== 1) continue;
+            if (node.matches && node.matches('input[type="date"]')) enhanceDateInput(node);
+            else if (node.querySelectorAll) scanDateInputs(node);
+          }
+        }
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+  window.simlabRefreshDatePickers = () => scanDateInputs(document);
+})();
+
+// === SIMLAB ARC UI SUITE & PENGELOLA ROLE SWITCHER (v6-20261221d) ===
+(function initSimlabArcSuiteAndRoleSwitcher() {
+  if (window.__SIMLAB_ARC_SUITE_LOADED__) return;
+  window.__SIMLAB_ARC_SUITE_LOADED__ = true;
+
+  const ROLE_LABELS = {
+    pengelola: 'Pengelola Laboratorium',
+    dosen: 'Dosen',
+    mahasiswa: 'Mahasiswa Peneliti',
+    ppdh: 'Mahasiswa PPDH (Koas)',
+    umum: 'Umum (Pelayanan Sampel)',
+    tamu: 'Tamu / Asesor Akreditasi'
+  };
+
+  let realPengelolaUser = null;
+  let activePreviewRole = null;
+
+  function updateRoleSwitcherUI() {
+    const wrap = document.getElementById('pengelola-role-switch-wrap');
+    const btn = document.getElementById('pengelola-role-switch-btn');
+    const banner = document.getElementById('pengelola-role-preview-banner');
+    const bannerText = document.getElementById('pengelola-role-preview-text');
+    const isRealPengelola = !!(realPengelolaUser && realPengelolaUser.role === 'pengelola');
+    if (wrap) wrap.classList.toggle('hidden', !isRealPengelola);
+    if (!isRealPengelola) {
+      if (banner) banner.classList.add('hidden');
+      return;
+    }
+    const viewingRole = activePreviewRole || 'pengelola';
+    const isPreviewing = viewingRole !== 'pengelola';
+    if (btn) btn.classList.toggle('is-previewing', isPreviewing);
+    if (banner) banner.classList.toggle('hidden', !isPreviewing);
+    if (bannerText && isPreviewing) {
+      bannerText.textContent = `Mode Pratinjau: ${ROLE_LABELS[viewingRole] || viewingRole} (Akun asli Anda tetap Pengelola Lab)`;
+    }
+    document.querySelectorAll('.simlab-role-option').forEach((opt) => {
+      const active = opt.getAttribute('data-switch-role') === viewingRole;
+      opt.classList.toggle('is-active', active);
+      opt.setAttribute('aria-checked', active ? 'true' : 'false');
+    });
+  }
+
+  function closeRoleMenu() {
+    const menu = document.getElementById('pengelola-role-switch-menu');
+    const btn = document.getElementById('pengelola-role-switch-btn');
+    if (menu) menu.classList.remove('is-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function switchPengelolaPreviewRole(targetRole) {
+    if (!realPengelolaUser || realPengelolaUser.role !== 'pengelola') return;
+    if (!ROLE_LABELS[targetRole]) return;
+    closeRoleMenu();
+
+    activePreviewRole = targetRole;
+    if (targetRole === 'pengelola') {
+      currentUser = realPengelolaUser;
+    } else {
+      currentUser = Object.assign({}, realPengelolaUser, {
+        role: targetRole,
+        status: targetRole === 'dosen' ? 'Dosen FKH UNAIR' : (targetRole === 'mahasiswa' ? 'S1/S2/S3 FKH UNAIR' : (realPengelolaUser.status || '')),
+        _isRolePreview: true,
+        _realRole: 'pengelola'
+      });
+    }
+
+    const badge = document.getElementById('role-badge');
+    if (badge) badge.textContent = targetRole === 'pengelola' ? ROLE_LABELS.pengelola : `Pratinjau: ${ROLE_LABELS[targetRole]}`;
+    const meta = document.getElementById('current-user-meta');
+    if (meta) meta.textContent = ROLE_LABELS[targetRole];
+    const profBtn = document.getElementById('open-my-profile-btn');
+    if (profBtn) profBtn.classList.toggle('hidden', targetRole === 'tamu');
+    const guestBanner = document.getElementById('guest-banner');
+    if (guestBanner) guestBanner.classList.toggle('hidden', targetRole !== 'tamu');
+
+    if (typeof applyGlobalSettingsUI === 'function') applyGlobalSettingsUI();
+    if (typeof renderDynamicSidebar === 'function') renderDynamicSidebar();
+    updateRoleSwitcherUI();
+
+    if (typeof navigateTo === 'function') {
+      const targetPage = (typeof _activeWorkspacePage === 'string' && typeof isPageAllowedForCurrentRole === 'function' && isPageAllowedForCurrentRole(_activeWorkspacePage))
+        ? _activeWorkspacePage
+        : (targetRole === 'umum' ? 'samples' : 'overview');
+      navigateTo(targetPage);
+    }
+    if (typeof showToast === 'function') {
+      showToast(
+        targetRole === 'pengelola'
+          ? 'Kembali ke tampilan penuh Pengelola Laboratorium.'
+          : `Mode pratinjau aktif: melihat tampilan sebagai ${ROLE_LABELS[targetRole]}.`,
+        targetRole === 'pengelola' ? 'success' : 'info'
+      );
+    }
+  }
+
+  window.__simlabOnSessionStart = function(user) {
+    if (user && user.role === 'pengelola' && !user._isRolePreview) {
+      realPengelolaUser = user;
+      activePreviewRole = 'pengelola';
+    } else if (!user || !user._isRolePreview) {
+      realPengelolaUser = null;
+      activePreviewRole = null;
+    }
+    updateRoleSwitcherUI();
+  };
+
+  window.__simlabOnSessionEnd = function() {
+    realPengelolaUser = null;
+    activePreviewRole = null;
+    closeRoleMenu();
+    updateRoleSwitcherUI();
+  };
+
+  window.switchPengelolaPreviewRole = switchPengelolaPreviewRole;
+  window.exitPengelolaRolePreview = () => switchPengelolaPreviewRole('pengelola');
+
+  // --- 2. Arc UI Theme Switch ---
+  function enhanceThemeSwitches() {
+    const icons = {
+      light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+      dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+      system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
+    };
+    const labels = { light: 'Tema Terang', dark: 'Tema Gelap', system: 'Ikuti Sistem' };
+
+    function syncAllSwitches(mode) {
+      document.querySelectorAll('.simlab-arc-theme').forEach((group) => {
+        const btns = Array.from(group.querySelectorAll('.simlab-arc-theme-btn'));
+        const thumb = group.querySelector('.simlab-arc-theme-thumb');
+        let activeIdx = btns.findIndex((b) => b.dataset.themeMode === mode);
+        if (activeIdx < 0) activeIdx = 0;
+        btns.forEach((b, idx) => {
+          const isAct = idx === activeIdx;
+          b.setAttribute('aria-checked', isAct ? 'true' : 'false');
+          b.tabIndex = isAct ? 0 : -1;
+        });
+        if (thumb && btns[activeIdx]) {
+          thumb.style.width = `${btns[activeIdx].offsetWidth || 28}px`;
+          thumb.style.transform = `translateX(${activeIdx * ((btns[activeIdx].offsetWidth || 28) + 2)}px)`;
+        }
+      });
+    }
+
+    document.querySelectorAll('select.theme-select').forEach((sel) => {
+      if (sel.dataset.arcThemeBound === '1') return;
+      sel.dataset.arcThemeBound = '1';
+      sel.classList.add('simlab-theme-native-hidden');
+      sel.setAttribute('tabindex', '-1');
+      sel.setAttribute('aria-hidden', 'true');
+
+      const opts = Array.from(sel.options).map((o) => o.value).filter((v) => icons[v]);
+      const modes = opts.length ? opts : ['light', 'dark', 'system'];
+      const group = document.createElement('div');
+      group.className = 'simlab-arc-theme';
+      group.setAttribute('role', 'radiogroup');
+      group.setAttribute('aria-label', 'Pilih tema tampilan');
+
+      const thumb = document.createElement('span');
+      thumb.className = 'simlab-arc-theme-thumb';
+      thumb.setAttribute('aria-hidden', 'true');
+      group.appendChild(thumb);
+
+      modes.forEach((m) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'simlab-arc-theme-btn';
+        b.dataset.themeMode = m;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-label', labels[m] || m);
+        b.title = labels[m] || m;
+        b.innerHTML = icons[m];
+        b.addEventListener('click', () => {
+          if (typeof applyTheme === 'function') applyTheme(m);
+          syncAllSwitches(m);
+        });
+        b.addEventListener('keydown', (ev) => {
+          const btns = Array.from(group.querySelectorAll('.simlab-arc-theme-btn'));
+          const idx = btns.indexOf(b);
+          if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
+            ev.preventDefault();
+            const next = btns[(idx + 1) % btns.length];
+            next.focus(); next.click();
+          } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
+            ev.preventDefault();
+            const prev = btns[(idx - 1 + btns.length) % btns.length];
+            prev.focus(); prev.click();
+          }
+        });
+        group.appendChild(b);
+      });
+
+      if (sel.parentNode) sel.parentNode.insertBefore(group, sel.nextSibling);
+    });
+
+    if (typeof applyTheme === 'function' && !window.__SIMLAB_THEME_WRAPPED__) {
+      window.__SIMLAB_THEME_WRAPPED__ = true;
+      const origApply = applyTheme;
+      window.applyTheme = function(mode) {
+        origApply(mode);
+        syncAllSwitches(mode || 'light');
+      };
+    }
+    syncAllSwitches(typeof currentTheme !== 'undefined' ? currentTheme : 'light');
+  }
+
+  // --- 3. Arc UI Action Button ---
+  function enhanceActionButtons() {
+    let liveStatus = document.getElementById('simlab-arc-action-live');
+    if (!liveStatus && document.body) {
+      liveStatus = document.createElement('div');
+      liveStatus.id = 'simlab-arc-action-live';
+      liveStatus.className = 'sr-only';
+      liveStatus.setAttribute('role', 'status');
+      liveStatus.setAttribute('aria-live', 'polite');
+      document.body.appendChild(liveStatus);
+    }
+
+    document.querySelectorAll('form button[type="submit"], button[data-arc-action]').forEach((btn) => {
+      if (btn.dataset.arcActionBound === '1' || btn.closest('table') || btn.querySelector('[id$="-spinner"]')) return;
+      btn.dataset.arcActionBound = '1';
+      btn.classList.add('simlab-arc-action-btn');
+    });
+
+    document.addEventListener('submit', (ev) => {
+      const form = ev.target;
+      if (!form || form.tagName !== 'FORM') return;
+      const btn = form.querySelector('button[type="submit"].simlab-arc-action-btn');
+      if (!btn || btn.dataset.arcState === 'pending') return;
+      if (typeof form.checkValidity === 'function' && !form.checkValidity()) return;
+
+      const origHtml = btn.dataset.arcOrigHtml || btn.innerHTML;
+      btn.dataset.arcOrigHtml = origHtml;
+      const pendingText = btn.dataset.pendingLabel || 'Memproses...';
+      const successText = btn.dataset.successLabel || 'Tersimpan';
+
+      btn.dataset.arcState = 'pending';
+      btn.setAttribute('aria-busy', 'true');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.innerHTML = `<span class="simlab-arc-action-spinner" aria-hidden="true"></span><span>${pendingText}</span>`;
+      if (liveStatus) liveStatus.textContent = pendingText;
+
+      setTimeout(() => {
+        if (!document.body.contains(btn)) return;
+        btn.dataset.arcState = 'success';
+        btn.removeAttribute('aria-busy');
+        btn.innerHTML = `<svg class="simlab-arc-action-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>${successText}</span>`;
+        if (liveStatus) liveStatus.textContent = successText;
+        setTimeout(() => {
+          if (!document.body.contains(btn)) return;
+          btn.dataset.arcState = 'idle';
+          btn.removeAttribute('aria-disabled');
+          btn.innerHTML = origHtml;
+        }, 1800);
+      }, 420);
+    }, true);
+  }
+
+  // --- 4. Arc UI Form Field Validation ---
+  function enhanceFormFields() {
+    function getIndoError(el) {
+      const v = el.validity;
+      if (!v) return '';
+      if (v.valueMissing) return 'Bagian ini wajib diisi.';
+      if (v.typeMismatch && el.type === 'email') return 'Format alamat email belum valid.';
+      if (v.typeMismatch && el.type === 'url') return 'Format tautan URL belum valid.';
+      if (v.tooShort) return `Minimal ${el.minLength} karakter.`;
+      if (v.tooLong) return `Maksimal ${el.maxLength} karakter.`;
+      if (v.rangeUnderflow) return `Nilai minimal ${el.min}.`;
+      if (v.rangeOverflow) return `Nilai maksimal ${el.max}.`;
+      return el.validationMessage || 'Periksa kembali isian ini.';
+    }
+
+    function clearFieldErr(el) {
+      el.classList.remove('simlab-arc-invalid');
+      el.removeAttribute('aria-invalid');
+      const errId = el.dataset.arcErrId;
+      if (errId) {
+        const errEl = document.getElementById(errId);
+        if (errEl) errEl.remove();
+        delete el.dataset.arcErrId;
+      }
+    }
+
+    document.addEventListener('invalid', (ev) => {
+      const el = ev.target;
+      if (!el || !el.form) return;
+      ev.preventDefault();
+      clearFieldErr(el);
+
+      const errId = `simlab-err-${el.id || Math.random().toString(36).slice(2, 8)}`;
+      const msg = document.createElement('div');
+      msg.id = errId;
+      msg.className = 'simlab-arc-field-error';
+      msg.setAttribute('role', 'alert');
+      msg.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>${getIndoError(el)}</span>`;
+
+      el.classList.add('simlab-arc-invalid');
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', errId);
+      el.dataset.arcErrId = errId;
+
+      const host = el.closest('.simlab-dp-wrap, .simlab-arc-dz') || el;
+      if (host.parentNode) host.parentNode.insertBefore(msg, host.nextSibling);
+
+      const firstInvalid = el.form.querySelector('.simlab-arc-invalid');
+      if (firstInvalid === el) {
+        try { el.focus(); } catch (_) {}
+      }
+    }, true);
+
+    document.addEventListener('input', (ev) => {
+      if (ev.target && ev.target.classList && ev.target.classList.contains('simlab-arc-invalid')) {
+        clearFieldErr(ev.target);
+      }
+    }, true);
+    document.addEventListener('change', (ev) => {
+      if (ev.target && ev.target.classList && ev.target.classList.contains('simlab-arc-invalid')) {
+        clearFieldErr(ev.target);
+      }
+    }, true);
+  }
+
+  // --- 5. Arc UI Expanding Search ---
+  function enhanceExpandingSearches() {
+    const searchIds = ['sample-search', 'aset-search', 'tb-search', 'settings-search', 'na-search', 'srv-tariff-search', 'news-filter-search'];
+    searchIds.forEach((id) => {
+      const inp = document.getElementById(id);
+      if (!inp || inp.dataset.arcSearchBound === '1') return;
+      inp.dataset.arcSearchBound = '1';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'simlab-arc-search';
+      if (inp.value) wrap.classList.add('has-value', 'is-expanded');
+
+      const ico = document.createElement('span');
+      ico.className = 'simlab-arc-search-icon';
+      ico.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'simlab-arc-search-clear';
+      clearBtn.setAttribute('aria-label', 'Bersihkan pencarian');
+      clearBtn.innerHTML = '&times;';
+
+      if (inp.parentNode) inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(ico);
+      wrap.appendChild(inp);
+      wrap.appendChild(clearBtn);
+
+      const sync = () => {
+        const hasVal = !!inp.value.trim();
+        wrap.classList.toggle('has-value', hasVal);
+        wrap.classList.toggle('is-expanded', hasVal || document.activeElement === inp);
+      };
+      inp.addEventListener('focus', sync);
+      inp.addEventListener('blur', sync);
+      inp.addEventListener('input', sync);
+      inp.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') {
+          if (inp.value) {
+            inp.value = '';
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          inp.blur();
+          sync();
+        }
+      });
+      clearBtn.addEventListener('click', () => {
+        inp.value = '';
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        inp.focus();
+        sync();
+      });
+    });
+  }
+
+  // --- 6. Arc UI File Dropzone ---
+  function formatFileSize(bytes) {
+    if (!bytes || bytes < 1024) return `${bytes || 0} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function enhanceFileDropzones() {
+    const dropIds = ['res-doc', 'place-doc', 'loan-out-doc', 'sop-alat-file', 'news-cover', 'ppdh-f-exam-photo', 'ppdh-f-ref-photo', 'upd-sample-photo-file'];
+    dropIds.forEach((id) => {
+      const inp = document.getElementById(id);
+      if (!inp || inp.dataset.arcDzBound === '1') return;
+      inp.dataset.arcDzBound = '1';
+
+      const accept = inp.getAttribute('accept') || '';
+      const dz = document.createElement('div');
+      dz.className = 'simlab-arc-dz';
+
+      const target = document.createElement('button');
+      target.type = 'button';
+      target.className = 'simlab-arc-dz-target';
+      target.innerHTML = `
+        <svg class="simlab-arc-dz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span class="simlab-arc-dz-title">Tarik file ke sini atau klik untuk memilih</span>
+        <span class="simlab-arc-dz-sub">${accept ? `Format didukung: ${accept}` : 'Mendukung tarik-lepas & tempel Ctrl+V'}</span>
+      `;
+
+      const list = document.createElement('div');
+      list.className = 'simlab-arc-dz-list';
+      list.setAttribute('aria-live', 'polite');
+
+      if (inp.parentNode) inp.parentNode.insertBefore(dz, inp);
+      dz.appendChild(inp);
+      dz.appendChild(target);
+      dz.appendChild(list);
+      inp.classList.add('simlab-dp-native');
+      inp.setAttribute('tabindex', '-1');
+
+      let activeUrls = [];
+      function renderFiles() {
+        activeUrls.forEach((u) => { try { URL.revokeObjectURL(u); } catch (_) {} });
+        activeUrls = [];
+        list.innerHTML = '';
+        const files = Array.from(inp.files || []);
+        files.forEach((file, idx) => {
+          const row = document.createElement('div');
+          row.className = 'simlab-arc-dz-row';
+          let thumbHtml = '<div class="simlab-arc-dz-thumb flex items-center justify-center bg-purple-50 text-unair-700 font-bold text-[10px]">FILE</div>';
+          if (file.type && file.type.startsWith('image/')) {
+            const url = URL.createObjectURL(file);
+            activeUrls.push(url);
+            thumbHtml = `<img src="${url}" alt="${file.name}" class="simlab-arc-dz-thumb">`;
+          }
+          row.innerHTML = `
+            ${thumbHtml}
+            <div class="simlab-arc-dz-meta">
+              <div class="simlab-arc-dz-name">${file.name}</div>
+              <div class="simlab-arc-dz-size">${formatFileSize(file.size)} &middot; Siap diunggah</div>
+              <div class="simlab-arc-dz-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+            </div>
+            <button type="button" class="simlab-arc-dz-remove" aria-label="Hapus ${file.name}">&times;</button>
+          `;
+          row.querySelector('.simlab-arc-dz-remove').addEventListener('click', () => {
+            if (typeof DataTransfer !== 'undefined') {
+              const dt = new DataTransfer();
+              files.forEach((f, i) => { if (i !== idx) dt.items.add(f); });
+              inp.files = dt.files;
+            } else {
+              inp.value = '';
+            }
+            inp.dispatchEvent(new Event('change', { bubbles: true }));
+            renderFiles();
+            target.focus();
+          });
+          list.appendChild(row);
+        });
+      }
+
+      function assignFiles(fileList) {
+        if (!fileList || !fileList.length) return;
+        if (typeof DataTransfer !== 'undefined') {
+          const dt = new DataTransfer();
+          const listArr = inp.multiple ? Array.from(fileList) : [fileList[0]];
+          listArr.forEach((f) => dt.items.add(f));
+          inp.files = dt.files;
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        renderFiles();
+      }
+
+      target.addEventListener('click', () => inp.click());
+      target.addEventListener('dragover', (ev) => { ev.preventDefault(); target.classList.add('is-dragover'); });
+      target.addEventListener('dragleave', () => target.classList.remove('is-dragover'));
+      target.addEventListener('drop', (ev) => {
+        ev.preventDefault();
+        target.classList.remove('is-dragover');
+        if (ev.dataTransfer && ev.dataTransfer.files) assignFiles(ev.dataTransfer.files);
+      });
+      dz.addEventListener('paste', (ev) => {
+        if (ev.clipboardData && ev.clipboardData.files && ev.clipboardData.files.length) {
+          ev.preventDefault();
+          assignFiles(ev.clipboardData.files);
+        }
+      });
+      inp.addEventListener('change', renderFiles);
+    });
+  }
+
+  // --- 7. Arc UI Expandable Card ---
+  function enhanceExpandableCards() {
+    document.querySelectorAll('[data-arc-expandable]').forEach((card) => {
+      if (card.dataset.arcExpBound === '1') return;
+      card.dataset.arcExpBound = '1';
+      card.classList.add('simlab-arc-exp-card');
+      const trig = card.querySelector('[data-arc-expand-trigger]');
+      if (!trig) return;
+      trig.classList.add('simlab-arc-exp-trigger');
+      trig.addEventListener('click', () => {
+        const next = card.getAttribute('data-expanded') !== 'true';
+        card.setAttribute('data-expanded', next ? 'true' : 'false');
+        trig.setAttribute('aria-expanded', next ? 'true' : 'false');
+      });
+    });
+
+    // Wire native <details> elements cleanly with smooth toggle feedback
+    document.querySelectorAll('details.simlab-sop-details, #page-features details').forEach((det) => {
+      det.classList.add('simlab-arc-exp-card');
+    });
+  }
+
+  // --- 8. Arc UI Avatar Upload (My Profile interactive crop + zoom + progress ring) ---
+  function enhanceAvatarUpload() {
+    const photoInp = document.getElementById('prof-photo-input');
+    const avatarImg = document.getElementById('prof-avatar-img');
+    if (!photoInp || !avatarImg || photoInp.dataset.arcAvatarBound === '1') return;
+    photoInp.dataset.arcAvatarBound = '1';
+
+    const avatarBox = avatarImg.parentElement;
+    if (!avatarBox) return;
+    avatarBox.classList.add('simlab-arc-avatar-zone');
+    avatarBox.setAttribute('title', 'Klik atau tarik foto ke sini untuk potong & unggah avatar');
+
+    const ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    ring.setAttribute('class', 'simlab-arc-avatar-ring');
+    ring.setAttribute('viewBox', '0 0 100 100');
+    ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = '<circle cx="50" cy="50" r="45"></circle>';
+    avatarBox.appendChild(ring);
+    const circle = ring.querySelector('circle');
+
+    function setRingProgress(pct) {
+      const offset = 283 - (283 * Math.max(0, Math.min(100, pct))) / 100;
+      circle.style.strokeDashoffset = String(offset);
+    }
+
+    function openCropper(file) {
+      const existing = document.getElementById('simlab-arc-avatar-cropper');
+      if (existing) existing.remove();
+      if (!file || !file.type.startsWith('image/')) {
+        if (typeof showToast === 'function') showToast('Format foto tidak didukung. Pilih JPG, PNG, atau WebP.', 'error');
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        if (typeof showToast === 'function') showToast('Ukuran foto terlalu besar (maksimal 5 MB).', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        const panel = document.createElement('div');
+        panel.id = 'simlab-arc-avatar-cropper';
+        panel.className = 'simlab-arc-avatar-cropper';
+        panel.innerHTML = `
+          <div class="text-xs font-bold text-center text-unair-800 dark:text-purple-200">Geser &amp; Perbesar Foto Profil</div>
+          <div class="simlab-arc-avatar-stage" tabindex="0" aria-label="Area geser foto profil">
+            <img id="simlab-crop-img" src="${dataUrl}" alt="Pratinjau potong avatar">
+          </div>
+          <div class="simlab-arc-avatar-controls">
+            <label class="text-xs font-semibold flex items-center gap-2">Zoom <input id="simlab-crop-zoom" type="range" min="1" max="2.5" step="0.05" value="1.1" class="w-28 accent-purple-700"></label>
+            <button type="button" id="simlab-crop-apply" class="px-3 py-1.5 rounded-lg bg-unair-700 text-white text-xs font-bold">Terapkan Foto</button>
+            <button type="button" id="simlab-crop-cancel" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">Batal</button>
+          </div>
+        `;
+        const host = avatarBox.closest('.flex') || avatarBox.parentElement;
+        if (host && host.parentNode) host.parentNode.insertBefore(panel, host.nextSibling);
+
+        const imgEl = panel.querySelector('#simlab-crop-img');
+        const stage = panel.querySelector('.simlab-arc-avatar-stage');
+        const zoomInp = panel.querySelector('#simlab-crop-zoom');
+        let zoom = 1.1, offX = 0, offY = 0, dragging = false, startX = 0, startY = 0;
+
+        function applyTransform() {
+          imgEl.style.transform = `translate(calc(-50% + ${offX}px), calc(-50% + ${offY}px)) scale(${zoom})`;
+        }
+        imgEl.onload = () => {
+          const baseScale = Math.max(132 / (imgEl.naturalWidth || 132), 132 / (imgEl.naturalHeight || 132));
+          imgEl.style.width = `${Math.round((imgEl.naturalWidth || 132) * baseScale)}px`;
+          imgEl.style.height = `${Math.round((imgEl.naturalHeight || 132) * baseScale)}px`;
+          applyTransform();
+        };
+
+        stage.addEventListener('pointerdown', (e) => {
+          dragging = true; startX = e.clientX - offX; startY = e.clientY - offY;
+          stage.setPointerCapture(e.pointerId);
+        });
+        stage.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          offX = Math.max(-90, Math.min(90, e.clientX - startX));
+          offY = Math.max(-90, Math.min(90, e.clientY - startY));
+          applyTransform();
+        });
+        stage.addEventListener('pointerup', () => { dragging = false; });
+        stage.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); offX -= 6; applyTransform(); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); offX += 6; applyTransform(); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); offY -= 6; applyTransform(); }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); offY += 6; applyTransform(); }
+        });
+        zoomInp.addEventListener('input', () => { zoom = Number(zoomInp.value) || 1; applyTransform(); });
+        panel.querySelector('#simlab-crop-cancel').addEventListener('click', () => panel.remove());
+
+        panel.querySelector('#simlab-crop-apply').addEventListener('click', () => {
+          setRingProgress(35);
+          const canvas = document.createElement('canvas');
+          canvas.width = 256; canvas.height = 256;
+          const ctx = canvas.getContext('2d');
+          const ratio = 256 / 132;
+          const drawW = (parseFloat(imgEl.style.width) || 132) * zoom * ratio;
+          const drawH = (parseFloat(imgEl.style.height) || 132) * zoom * ratio;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 256, 256);
+          ctx.drawImage(imgEl, (256 - drawW) / 2 + offX * ratio, (256 - drawH) / 2 + offY * ratio, drawW, drawH);
+          const croppedUrl = canvas.toDataURL('image/jpeg', 0.86);
+          setRingProgress(100);
+
+          if (currentUser) {
+            currentUser.photoDataUrl = croppedUrl;
+            if (Array.isArray(appState?.users)) {
+              const targetU = appState.users.find((u) => u.id === currentUser.id);
+              if (targetU) targetU.photoDataUrl = croppedUrl;
+            }
+            if (typeof saveAppState === 'function') saveAppState();
+            if (typeof syncProfileDisplaysEverywhere === 'function') syncProfileDisplaysEverywhere();
+          }
+          avatarImg.src = croppedUrl;
+          avatarImg.classList.remove('hidden');
+          const initEl = document.getElementById('prof-avatar-initials');
+          if (initEl) initEl.classList.add('hidden');
+          panel.remove();
+          setTimeout(() => setRingProgress(0), 700);
+          if (typeof showToast === 'function') showToast('Foto profil berhasil diperbarui.', 'success');
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    avatarBox.addEventListener('dragover', (e) => { e.preventDefault(); avatarBox.classList.add('is-dragover'); });
+    avatarBox.addEventListener('dragleave', () => avatarBox.classList.remove('is-dragover'));
+    avatarBox.addEventListener('drop', (e) => {
+      e.preventDefault();
+      avatarBox.classList.remove('is-dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) openCropper(e.dataTransfer.files[0]);
+    });
+    avatarBox.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      photoInp.click();
+    });
+    photoInp.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) openCropper(e.target.files[0]);
+    });
+  }
+
+  // --- 9. Arc UI Alert ---
+  function enhanceArcAlerts() {
+    const alertMap = [
+      { id: 'guest-banner', variant: 'info' },
+      { id: 'pengelola-hint-box', variant: 'info' },
+      { id: 'umum-access-box', variant: 'info' },
+      { id: 'guest-access-box', variant: 'warning' },
+      { id: 'my-profile-form-error', variant: 'error' }
+    ];
+    alertMap.forEach(({ id, variant }) => {
+      const el = document.getElementById(id);
+      if (!el || el.dataset.arcAlertBound === '1') return;
+      el.dataset.arcAlertBound = '1';
+      el.classList.add('simlab-arc-alert');
+      el.setAttribute('data-variant', variant);
+      if (!el.getAttribute('role')) el.setAttribute('role', variant === 'error' ? 'alert' : 'status');
+    });
+
+    window.simlabShowArcAlert = function(container, { variant = 'info', title = '', description = '', dismissible = true } = {}) {
+      const host = typeof container === 'string' ? document.querySelector(container) : container;
+      if (!host) return null;
+      const box = document.createElement('div');
+      box.className = 'simlab-arc-alert';
+      box.setAttribute('data-variant', variant);
+      box.setAttribute('role', variant === 'error' ? 'alert' : 'status');
+      box.innerHTML = `
+        <svg class="simlab-arc-alert-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div class="min-w-0 flex-1">${title ? `<div class="font-bold">${title}</div>` : ''}${description ? `<div>${description}</div>` : ''}</div>
+        ${dismissible ? '<button type="button" class="simlab-arc-alert-close" aria-label="Tutup pemberitahuan">&times;</button>' : ''}
+      `;
+      const closeBtn = box.querySelector('.simlab-arc-alert-close');
+      if (closeBtn) closeBtn.addEventListener('click', () => { box.style.opacity = '0'; setTimeout(() => box.remove(), 160); });
+      host.prepend(box);
+      return box;
+    };
+  }
+
+  function wireRoleSwitchEvents() {
+    const btn = document.getElementById('pengelola-role-switch-btn');
+    const menu = document.getElementById('pengelola-role-switch-menu');
+    const exitBtn = document.getElementById('pengelola-role-preview-exit');
+    if (btn && menu && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const willOpen = !menu.classList.contains('is-open');
+        menu.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+      menu.querySelectorAll('.simlab-role-option').forEach((opt) => {
+        opt.addEventListener('click', () => switchPengelolaPreviewRole(opt.getAttribute('data-switch-role')));
+      });
+      document.addEventListener('pointerdown', (ev) => {
+        if (!menu.classList.contains('is-open')) return;
+        if (!menu.contains(ev.target) && !btn.contains(ev.target)) closeRoleMenu();
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && menu.classList.contains('is-open')) {
+          closeRoleMenu();
+          btn.focus();
+        }
+      });
+    }
+    if (exitBtn && !exitBtn.dataset.bound) {
+      exitBtn.dataset.bound = '1';
+      exitBtn.addEventListener('click', () => switchPengelolaPreviewRole('pengelola'));
+    }
+  }
+
+  function bootSuite() {
+    wireRoleSwitchEvents();
+    enhanceThemeSwitches();
+    enhanceActionButtons();
+    enhanceFormFields();
+    enhanceExpandingSearches();
+    enhanceFileDropzones();
+    enhanceExpandableCards();
+    enhanceAvatarUpload();
+    enhanceArcAlerts();
+    if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'pengelola') {
+      window.__simlabOnSessionStart(currentUser);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootSuite);
+  } else {
+    bootSuite();
+  }
+})();
+
+// === SIMLAB ARC UI DATE RANGE PICKER (v6-20261221e) ===
+(function initSimlabArcDateRangePicker() {
+  if (window.__SIMLAB_ARC_DRP_LOADED__) return;
+  window.__SIMLAB_ARC_DRP_LOADED__ = true;
+
+  const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const MONTHS_LONG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const WEEKDAYS_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+  function cleanDate(y, m, d) { return new Date(y, m, d); }
+  function toIso(dt) {
+    if (!dt) return '';
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+  function parseIso(str) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || '').trim());
+    if (!m) return null;
+    return cleanDate(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  function formatShortIndo(dt) {
+    if (!dt) return '';
+    return `${dt.getDate()} ${MONTHS_SHORT[dt.getMonth()]} ${dt.getFullYear()}`;
+  }
+  function sameDay(a, b) {
+    return !!(a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate());
+  }
+  function addMonths(dt, months) {
+    const targetMonth = dt.getMonth() + months;
+    const res = new Date(dt.getFullYear(), targetMonth, dt.getDate());
+    if (res.getDate() !== dt.getDate()) res.setDate(0);
+    return res;
+  }
+  function describeDuration(start, end) {
+    if (!start || !end) return '';
+    const a = start <= end ? start : end;
+    const b = start <= end ? end : start;
+    const totalDays = Math.round((b - a) / 86400000) + 1;
+    let months = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
+    let anchor = addMonths(a, months);
+    if (anchor > b) {
+      months -= 1;
+      anchor = addMonths(a, months);
+    }
+    const remDays = Math.max(0, Math.round((b - anchor) / 86400000));
+    const years = Math.floor(months / 12);
+    const remMonths = months % 12;
+    const parts = [];
+    if (years > 0) parts.push(`${years} thn`);
+    if (remMonths > 0) parts.push(`${remMonths} bln`);
+    if (remDays > 0 || parts.length === 0) parts.push(`${remDays || totalDays} hr`);
+    return `${parts.join(' ')} (${totalDays} hari)`;
+  }
+
+  function enhanceResearchPeriod() {
+    const input = document.getElementById('res-period');
+    if (!input || input.dataset.arcDrpBound === '1') return;
+    input.dataset.arcDrpBound = '1';
+
+    let startDate = null;
+    let endDate = null;
+    let hoverDate = null;
+    let activePopover = null;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'simlab-drp-wrap';
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.id = 'res-period-drp-trigger';
+    trigger.className = 'simlab-drp-trigger';
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-label', 'Pilih rentang tanggal waktu pelaksanaan penelitian');
+
+    const left = document.createElement('span');
+    left.className = 'simlab-drp-left';
+    left.innerHTML = `<svg class="simlab-dp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`;
+
+    const rangeSpan = document.createElement('span');
+    rangeSpan.className = 'simlab-drp-range-text';
+    left.appendChild(rangeSpan);
+
+    const badge = document.createElement('span');
+    badge.className = 'simlab-drp-badge hidden';
+    left.appendChild(badge);
+
+    const clearBtn = document.createElement('span');
+    clearBtn.className = 'simlab-dp-clear';
+    clearBtn.setAttribute('role', 'button');
+    clearBtn.setAttribute('tabindex', '-1');
+    clearBtn.setAttribute('aria-label', 'Hapus rentang tanggal');
+    clearBtn.innerHTML = '&times;';
+
+    trigger.appendChild(left);
+    trigger.appendChild(clearBtn);
+
+    const helper = document.createElement('div');
+    helper.className = 'text-[11px] text-slate-500 dark:text-slate-400';
+    helper.textContent = 'Rentang bebas tanpa batas durasi (bisa memilih lebih dari 6 bulan, 1 tahun, hingga multi-tahun).';
+
+    if (input.parentNode) input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    wrap.appendChild(trigger);
+    wrap.appendChild(helper);
+    input.classList.add('simlab-dp-native');
+    input.setAttribute('tabindex', '-1');
+
+    function syncDisplay() {
+      if (startDate && endDate) {
+        const sTxt = formatShortIndo(startDate);
+        const eTxt = formatShortIndo(endDate);
+        const dur = describeDuration(startDate, endDate);
+        rangeSpan.innerHTML = `<span class="simlab-dp-part-val is-roll-up">${sTxt}</span><span class="simlab-drp-sep">&rarr;</span><span class="simlab-dp-part-val is-roll-up">${eTxt}</span>`;
+        badge.textContent = dur;
+        badge.classList.remove('hidden');
+        clearBtn.style.display = 'inline-flex';
+        input.value = `${sTxt} - ${eTxt}`;
+        input.dataset.startIso = toIso(startDate);
+        input.dataset.endIso = toIso(endDate);
+      } else if (startDate) {
+        rangeSpan.innerHTML = `<span>${formatShortIndo(startDate)}</span><span class="simlab-drp-sep">&rarr;</span><span class="simlab-dp-placeholder">Pilih tanggal selesai...</span>`;
+        badge.classList.add('hidden');
+        clearBtn.style.display = 'inline-flex';
+        input.value = '';
+      } else {
+        rangeSpan.innerHTML = `<span class="simlab-dp-placeholder">Pilih tanggal mulai &rarr; tanggal selesai penelitian</span>`;
+        badge.classList.add('hidden');
+        clearBtn.style.display = 'none';
+        input.value = '';
+        delete input.dataset.startIso;
+        delete input.dataset.endIso;
+      }
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    function closeDrp(returnFocus) {
+      if (!activePopover) return;
+      const pop = activePopover;
+      activePopover = null;
+      trigger.setAttribute('aria-expanded', 'false');
+      pop.classList.remove('is-open');
+      setTimeout(() => { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 160);
+      if (returnFocus) { try { trigger.focus(); } catch (_) {} }
+    }
+
+    function positionDrp(pop) {
+      const rect = trigger.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const popW = Math.min(324, vw - 24);
+      const popH = pop.offsetHeight || 360;
+      let leftPos = rect.left;
+      if (leftPos + popW > vw - 10) leftPos = Math.max(10, vw - popW - 10);
+      if (leftPos < 10) leftPos = 10;
+      const spaceBelow = vh - rect.bottom - 12;
+      const topPos = spaceBelow >= popH || spaceBelow >= rect.top
+        ? Math.min(vh - popH - 10, rect.bottom + 6)
+        : Math.max(10, rect.top - popH - 6);
+      pop.style.left = `${Math.round(leftPos)}px`;
+      pop.style.top = `${Math.round(topPos)}px`;
+    }
+
+    function openDrp() {
+      if (activePopover) { closeDrp(true); return; }
+      const today = new Date();
+      const todayClean = cleanDate(today.getFullYear(), today.getMonth(), today.getDate());
+      let leftYear = (startDate || todayClean).getFullYear();
+      let leftMonth = (startDate || todayClean).getMonth();
+      let draftStart = startDate;
+      let draftEnd = endDate;
+      hoverDate = null;
+      let slideDir = '';
+      let justPickedIso = '';
+
+      const pop = document.createElement('div');
+      pop.className = 'simlab-drp-popover';
+      pop.setAttribute('role', 'dialog');
+      pop.setAttribute('aria-label', 'Kalender rentang tanggal penelitian');
+
+      const presets = [
+        { label: '1 Bln', months: 1 },
+        { label: '3 Bln', months: 3 },
+        { label: '6 Bln', months: 6 },
+        { label: '9 Bln', months: 9 },
+        { label: '1 Thn', months: 12 },
+        { label: '2 Thn', months: 24 }
+      ];
+
+      function buildMonthPane(y, m) {
+        const first = cleanDate(y, m, 1);
+        const startOffset = first.getDay();
+        const gridStart = cleanDate(y, m, 1 - startOffset);
+        const curY = todayClean.getFullYear();
+        const minY = Math.min(curY - 5, y - 5);
+        const maxY = Math.max(curY + 25, y + 10);
+
+        const monthOpts = MONTHS_LONG.map((nm, idx) => `<option value="${idx}"${idx === m ? ' selected' : ''}>${nm}</option>`).join('');
+        let yearOpts = '';
+        for (let yr = minY; yr <= maxY; yr++) {
+          yearOpts += `<option value="${yr}"${yr === y ? ' selected' : ''}>${yr}</option>`;
+        }
+
+        const effEnd = draftEnd || (draftStart && hoverDate ? hoverDate : null);
+        const rangeA = draftStart && effEnd ? (draftStart <= effEnd ? draftStart : effEnd) : draftStart;
+        const rangeB = draftStart && effEnd ? (draftStart <= effEnd ? effEnd : draftStart) : null;
+        const hasRange = !!(rangeA && rangeB && !sameDay(rangeA, rangeB));
+
+        let daysHtml = '';
+        for (let i = 0; i < 42; i++) {
+          const d = cleanDate(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+          const iso = toIso(d);
+          const outside = d.getMonth() !== m;
+          const isStart = rangeA && sameDay(d, rangeA);
+          const isEnd = rangeB && sameDay(d, rangeB);
+          const inRange = hasRange && d > rangeA && d < rangeB;
+          const isToday = sameDay(d, todayClean);
+          const cls = [
+            'simlab-drp-day',
+            outside ? 'is-outside' : '',
+            isToday ? 'is-today' : '',
+            inRange ? 'is-in-range' : '',
+            isStart ? 'is-start' : '',
+            isEnd ? 'is-end' : '',
+            hasRange ? 'has-range' : '',
+            iso === justPickedIso ? 'is-just-picked' : ''
+          ].filter(Boolean).join(' ');
+          daysHtml += `<button type="button" class="${cls}" data-iso="${iso}" aria-label="${formatShortIndo(d)}">${d.getDate()}</button>`;
+        }
+
+        const slideCls = slideDir === 'next' ? ' is-slide-next' : (slideDir === 'prev' ? ' is-slide-prev' : '');
+        return `
+          <div class="simlab-drp-month-pane" data-pane="0">
+            <div class="simlab-drp-pane-head">
+              <button type="button" class="simlab-dp-nav-btn" data-nav="prev-month" title="Bulan sebelumnya" aria-label="Bulan sebelumnya">&lsaquo;</button>
+              <div class="simlab-drp-select-group">
+                <select class="simlab-drp-select" data-pane-month="0" aria-label="Pilih bulan">${monthOpts}</select>
+                <select class="simlab-drp-select" data-pane-year="0" aria-label="Pilih tahun">${yearOpts}</select>
+              </div>
+              <button type="button" class="simlab-dp-nav-btn" data-nav="next-month" title="Bulan berikutnya" aria-label="Bulan berikutnya">&rsaquo;</button>
+            </div>
+            <div class="simlab-dp-weekdays" aria-hidden="true">
+              ${WEEKDAYS_SHORT.map((w) => `<span class="simlab-dp-weekday">${w}</span>`).join('')}
+            </div>
+            <div class="simlab-drp-grid${slideCls}" role="grid">${daysHtml}</div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const effEnd = draftEnd || (draftStart && hoverDate ? hoverDate : null);
+        const statusText = draftStart && effEnd
+          ? `<strong>${describeDuration(draftStart, effEnd)}</strong>`
+          : (draftStart ? `Mulai ${formatShortIndo(draftStart)} &rarr; pilih selesai` : 'Pilih tanggal mulai');
+
+        pop.innerHTML = `
+          <div class="simlab-drp-presets">
+            ${presets.map((p) => `<button type="button" class="simlab-drp-preset-btn" data-preset-months="${p.months}">${p.label}</button>`).join('')}
+          </div>
+          <div class="simlab-drp-months">
+            ${buildMonthPane(leftYear, leftMonth)}
+          </div>
+          <div class="simlab-drp-footer">
+            <div class="simlab-drp-status">${statusText}</div>
+            <div class="simlab-drp-footer-actions">
+              <button type="button" class="simlab-dp-footer-clear" data-drp-action="clear">Hapus</button>
+              <button type="button" class="simlab-drp-apply-btn" data-drp-action="apply"${draftStart && draftEnd ? '' : ' disabled'}>Terapkan</button>
+            </div>
+          </div>
+        `;
+        slideDir = '';
+        justPickedIso = '';
+
+        const mSel = pop.querySelector('[data-pane-month]');
+        if (mSel) {
+          mSel.addEventListener('change', () => {
+            const newM = Number(mSel.value);
+            slideDir = newM > leftMonth ? 'next' : 'prev';
+            leftMonth = newM;
+            render();
+          });
+        }
+        const ySel = pop.querySelector('[data-pane-year]');
+        if (ySel) {
+          ySel.addEventListener('change', () => {
+            const newY = Number(ySel.value);
+            slideDir = newY > leftYear ? 'next' : 'prev';
+            leftYear = newY;
+            render();
+          });
+        }
+      }
+
+      pop.addEventListener('mouseover', (ev) => {
+        if (!draftStart || draftEnd) return;
+        const btn = ev.target && ev.target.closest ? ev.target.closest('.simlab-drp-day') : null;
+        if (!btn) return;
+        const dt = parseIso(btn.getAttribute('data-iso'));
+        if (dt && (!hoverDate || !sameDay(dt, hoverDate))) {
+          hoverDate = dt;
+          slideDir = '';
+          justPickedIso = '';
+          render();
+        }
+      });
+
+      pop.addEventListener('click', (ev) => {
+        const btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+        if (!btn) return;
+        const nav = btn.getAttribute('data-nav');
+        if (nav === 'prev-month') { leftMonth -= 1; if (leftMonth < 0) { leftMonth = 11; leftYear -= 1; } slideDir = 'prev'; render(); return; }
+        if (nav === 'next-month') { leftMonth += 1; if (leftMonth > 11) { leftMonth = 0; leftYear += 1; } slideDir = 'next'; render(); return; }
+
+        const presetM = btn.getAttribute('data-preset-months');
+        if (presetM) {
+          const baseStart = draftStart || todayClean;
+          draftStart = baseStart;
+          draftEnd = addMonths(baseStart, Number(presetM));
+          hoverDate = null;
+          startDate = draftStart;
+          endDate = draftEnd;
+          justPickedIso = toIso(draftEnd);
+          syncDisplay();
+          render();
+          setTimeout(() => closeDrp(true), 200);
+          return;
+        }
+
+        const act = btn.getAttribute('data-drp-action');
+        if (act === 'clear') {
+          draftStart = null; draftEnd = null; hoverDate = null;
+          startDate = null; endDate = null;
+          syncDisplay();
+          render();
+          return;
+        }
+        if (act === 'apply' && draftStart && draftEnd) {
+          startDate = draftStart <= draftEnd ? draftStart : draftEnd;
+          endDate = draftStart <= draftEnd ? draftEnd : draftStart;
+          syncDisplay();
+          closeDrp(true);
+          return;
+        }
+
+        const iso = btn.getAttribute('data-iso');
+        if (iso) justPickedIso = iso;
+        if (iso) {
+          const picked = parseIso(iso);
+          if (!picked) return;
+          if (!draftStart || (draftStart && draftEnd)) {
+            draftStart = picked;
+            draftEnd = null;
+            hoverDate = null;
+          } else {
+            if (picked < draftStart) {
+              draftEnd = draftStart;
+              draftStart = picked;
+            } else {
+              draftEnd = picked;
+            }
+            hoverDate = null;
+            startDate = draftStart;
+            endDate = draftEnd;
+            syncDisplay();
+          }
+          render();
+        }
+      });
+
+      pop.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') {
+          ev.preventDefault();
+          closeDrp(true);
+        }
+      });
+
+      document.body.appendChild(pop);
+      activePopover = pop;
+      trigger.setAttribute('aria-expanded', 'true');
+      render();
+      positionDrp(pop);
+      requestAnimationFrame(() => pop.classList.add('is-open'));
+    }
+
+    trigger.addEventListener('click', (ev) => {
+      if (ev.target && ev.target.closest && ev.target.closest('.simlab-dp-clear')) {
+        ev.stopPropagation();
+        startDate = null; endDate = null;
+        syncDisplay();
+        return;
+      }
+      openDrp();
+    });
+
+    trigger.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        openDrp();
+      }
+    });
+
+    document.addEventListener('pointerdown', (ev) => {
+      if (!activePopover) return;
+      if (activePopover.contains(ev.target) || trigger.contains(ev.target)) return;
+      closeDrp(false);
+    }, true);
+
+    window.addEventListener('resize', () => { if (activePopover) positionDrp(activePopover); });
+
+    // Programmatic helper for testing & form reset
+    const resForm = document.getElementById('research-form');
+    if (resForm) {
+      resForm.addEventListener('reset', () => {
+        startDate = null; endDate = null;
+        setTimeout(syncDisplay, 0);
+      });
+    }
+
+    window.simlabSetResearchDateRange = function(startIso, endIso) {
+      const s = parseIso(startIso);
+      const e = parseIso(endIso);
+      if (s && e) {
+        startDate = s <= e ? s : e;
+        endDate = s <= e ? e : s;
+        syncDisplay();
+      }
+    };
+
+    syncDisplay();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enhanceResearchPeriod);
+  } else {
+    enhanceResearchPeriod();
+  }
+})();
+
+// === SIMLAB INTERACTIVE SETTINGS, GLOBAL MOTION & ZERO-LOCALSTORAGE FLOATING CHAT (v6-20261221i) ===
+(function initSimlabInteractiveAndChat() {
+  if (window.__SIMLAB_FLOATING_CHAT_LOADED__) return;
+  window.__SIMLAB_FLOATING_CHAT_LOADED__ = true;
+
+  const PAGE_SIZE = 30;
+  const ROLE_TAG = {
+    pengelola: 'Pengelola',
+    dosen: 'Dosen',
+    mahasiswa: 'Mahasiswa',
+    ppdh: 'PPDH',
+    umum: 'Umum'
+  };
+
+  function getChatCfg() {
+    const s = (typeof appState !== 'undefined' && appState.settings && appState.settings.chat) ? appState.settings.chat : {};
+    return {
+      enabled: s.enabled !== false,
+      retentionDays: Math.max(1, Math.min(90, Number(s.retentionDays) || 7)),
+      maxBodyLen: Math.max(200, Math.min(2000, Number(s.maxBodyLen) || 1000)),
+      cooldownMs: Math.max(500, Math.min(10000, Number(s.cooldownMs) || 1500)),
+      maxPerThread: Math.max(20, Math.min(300, Number(s.maxPerThread) || 100))
+    };
+  }
+
+  function applyInteractiveSettings() {
+    const feat = (typeof appState !== 'undefined' && appState.settings && appState.settings.interactiveFeatures) ? appState.settings.interactiveFeatures : {};
+    const motionOn = feat.globalMotion !== false;
+    document.documentElement.classList.toggle('simlab-motion-on', motionOn);
+    document.documentElement.classList.toggle('simlab-motion-off', !motionOn);
+
+    const swWrap = document.getElementById('pengelola-role-switch-wrap');
+    if (swWrap && typeof currentUser !== 'undefined' && currentUser && currentUser._realRole === 'pengelola') {
+      swWrap.classList.toggle('hidden', feat.pengelolaSwitchRole === false);
+    }
+    if (typeof refreshVisibility === 'function') refreshVisibility();
+  }
+  window.simlabApplyInteractiveSettings = applyInteractiveSettings;
+
+  let rootEl = null;
+  let fabBtn = null;
+  let badgeEl = null;
+  let panelEl = null;
+  let isOpen = false;
+  let activePeer = null;
+  let searchQuery = '';
+  let messages = [];
+  let realtimeChannel = null;
+  let hasSyncedUserId = null;
+  let lastSendTs = 0;
+  let visibleThreadLimit = PAGE_SIZE;
+
+  function getActiveUser() {
+    if (typeof currentUser === 'undefined' || !currentUser) return null;
+    if (currentUser.role === 'tamu') return null;
+    return currentUser;
+  }
+
+  function getChatUserId(u) {
+    if (!u) return '';
+    if (u._isRolePreview && u.role !== 'pengelola') return `demo-${u.role}`;
+    return String(u.id || u.email || u.role);
+  }
+
+  function pairKey(a, b) {
+    return a < b ? `${a}::${b}` : `${b}::${a}`;
+  }
+
+  function pruneMessages(list) {
+    const cfg = getChatCfg();
+    const cutoff = Date.now() - (cfg.retentionDays * 24 * 60 * 60 * 1000);
+    const fresh = (Array.isArray(list) ? list : []).filter((m) => {
+      if (!m || !m.created_at) return false;
+      const t = new Date(m.created_at).getTime();
+      return Number.isFinite(t) && t >= cutoff;
+    });
+    const byPair = new Map();
+    fresh.forEach((m) => {
+      const k = pairKey(String(m.sender_id || ''), String(m.recipient_id || ''));
+      if (!byPair.has(k)) byPair.set(k, []);
+      byPair.get(k).push(m);
+    });
+    const kept = [];
+    byPair.forEach((arr) => {
+      arr.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+      kept.push(...arr.slice(-cfg.maxPerThread));
+    });
+    kept.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+    return kept;
+  }
+
+  // Zero localStorage: pesan hanya berada di memori sesi (RAM) dan disinkronkan ke Supabase Realtime saat aktif
+  function initSessionMessages() {
+    const now = Date.now();
+    return [
+      {
+        id: 'seed-1',
+        sender_id: 'demo-pengelola',
+        sender_name: 'Demo Pengelola Lab',
+        sender_role: 'pengelola',
+        recipient_id: 'demo-dosen',
+        recipient_name: 'Dr. Demo Dosen, drh., M.Si.',
+        recipient_role: 'dosen',
+        body: 'Selamat datang di fitur Chat SIMLAB. Anda dapat berkoordinasi langsung terkait jadwal mikroskop, sampel, atau bimbingan PPDH.',
+        read_at: null,
+        created_at: new Date(now - 1000 * 60 * 14).toISOString()
+      },
+      {
+        id: 'seed-2',
+        sender_id: 'demo-mahasiswa',
+        sender_name: 'Demo Mahasiswa Peneliti',
+        sender_role: 'mahasiswa',
+        recipient_id: 'demo-pengelola',
+        recipient_name: 'Demo Pengelola Lab',
+        recipient_role: 'pengelola',
+        body: 'Halo Pak/Bu Pengelola, izin bertanya apakah Mikroskop Binokuler #02 tersedia besok pagi pukul 09.00?',
+        read_at: null,
+        created_at: new Date(now - 1000 * 60 * 5).toISOString()
+      }
+    ];
+  }
+
+  function keepMemoryMessagesFresh() {
+    messages = pruneMessages(messages);
+  }
+
+  function getAllRegisteredContacts(me) {
+    const myId = getChatUserId(me);
+    const map = new Map();
+    const sources = [];
+    if (typeof appState !== 'undefined' && Array.isArray(appState.users)) sources.push(...appState.users);
+    if (typeof DEMO_ACCOUNTS !== 'undefined' && DEMO_ACCOUNTS) sources.push(...Object.values(DEMO_ACCOUNTS));
+    sources.forEach((u) => {
+      if (!u || u.role === 'tamu') return;
+      const uid = String(u.id || u.email || '');
+      if (!uid || uid === myId) return;
+      if (!map.has(uid)) {
+        map.set(uid, { id: uid, name: u.name || 'Pengguna SIMLAB', role: u.role || 'umum' });
+      }
+    });
+    return Array.from(map.values());
+  }
+
+  function formatTime(iso) {
+    try {
+      const d = new Date(iso);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    } catch (_) { return ''; }
+  }
+
+  function initialsOf(name) {
+    return (name || 'U').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase() || 'U';
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function getUnreadCountFor(me, peerId) {
+    const myId = getChatUserId(me);
+    return messages.filter((m) => m.recipient_id === myId && !m.read_at && (!peerId || m.sender_id === peerId)).length;
+  }
+
+  async function markThreadRead(me, peerId) {
+    const myId = getChatUserId(me);
+    const nowIso = new Date().toISOString();
+    const unreadIds = [];
+    messages.forEach((m) => {
+      if (m.recipient_id === myId && m.sender_id === peerId && !m.read_at) {
+        m.read_at = nowIso;
+        unreadIds.push(m.id);
+      }
+    });
+    if (!unreadIds.length) return;
+    keepMemoryMessagesFresh();
+    updateUnreadBadge();
+    if (typeof isSupabaseEnabled === 'function' && isSupabaseEnabled() && typeof supabaseClient !== 'undefined' && supabaseClient && !me.isDemo) {
+      try {
+        await supabaseClient.from('simlab_messages').update({ read_at: nowIso }).eq('recipient_id', myId).eq('sender_id', peerId).is('read_at', null);
+      } catch (_) {}
+    }
+  }
+
+  function updateUnreadBadge(overrideCount) {
+    const me = getActiveUser();
+    if (!fabBtn || !badgeEl) return;
+    if (!me || !getChatCfg().enabled) {
+      badgeEl.classList.add('hidden');
+      fabBtn.classList.remove('has-unread');
+      return;
+    }
+    const cnt = typeof overrideCount === 'number' ? overrideCount : getUnreadCountFor(me);
+    badgeEl.textContent = cnt > 99 ? '99+' : String(cnt);
+    badgeEl.classList.toggle('hidden', cnt === 0);
+    fabBtn.classList.toggle('has-unread', cnt > 0);
+  }
+
+  function renderPanel() {
+    const me = getActiveUser();
+    const cfg = getChatCfg();
+    if (!panelEl || !me || !cfg.enabled) return;
+    keepMemoryMessagesFresh();
+    const myId = getChatUserId(me);
+
+    if (!activePeer) {
+      const contacts = getAllRegisteredContacts(me);
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = contacts.filter((c) => !q || c.name.toLowerCase().includes(q) || (ROLE_TAG[c.role] || c.role).toLowerCase().includes(q));
+
+      filtered.sort((a, b) => {
+        const lastA = messages.filter((m) => (m.sender_id === a.id && m.recipient_id === myId) || (m.sender_id === myId && m.recipient_id === a.id)).slice(-1)[0];
+        const lastB = messages.filter((m) => (m.sender_id === b.id && m.recipient_id === myId) || (m.sender_id === myId && m.recipient_id === b.id)).slice(-1)[0];
+        const tA = lastA ? new Date(lastA.created_at).getTime() : 0;
+        const tB = lastB ? new Date(lastB.created_at).getTime() : 0;
+        return tB - tA;
+      });
+
+      const listHtml = filtered.length
+        ? filtered.map((c) => {
+            const last = messages.filter((m) => (m.sender_id === c.id && m.recipient_id === myId) || (m.sender_id === myId && m.recipient_id === c.id)).slice(-1)[0];
+            const unread = getUnreadCountFor(me, c.id);
+            const preview = last ? (last.sender_id === myId ? `Anda: ${last.body}` : last.body) : 'Mulai percakapan baru...';
+            return `
+              <button type="button" class="simlab-chat-contact" data-peer-id="${escapeHtml(c.id)}">
+                <span class="simlab-chat-av">${escapeHtml(initialsOf(c.name))}</span>
+                <span class="simlab-chat-cmeta">
+                  <span class="block simlab-chat-cname">${escapeHtml(c.name)}<span class="simlab-chat-crole">${escapeHtml(ROLE_TAG[c.role] || c.role)}</span></span>
+                  <span class="block simlab-chat-cpreview">${escapeHtml(preview)}</span>
+                </span>
+                ${unread > 0 ? `<span class="simlab-chat-unread-pill">${unread}</span>` : ''}
+              </button>
+            `;
+          }).join('')
+        : '<div class="text-xs text-slate-500 text-center py-8">Tidak ada pengguna yang cocok.</div>';
+
+      panelEl.innerHTML = `
+        <div class="simlab-chat-head">
+          <div class="simlab-chat-head-left">
+            <div>
+              <div class="simlab-chat-title">Pesan SIMLAB</div>
+              <div class="simlab-chat-sub">${escapeHtml(me.name)} &middot; ${escapeHtml(ROLE_TAG[me.role] || me.role)}</div>
+            </div>
+          </div>
+          <button type="button" class="simlab-chat-back" data-chat-close aria-label="Tutup panel chat">&times;</button>
+        </div>
+        <div class="simlab-chat-ttl-note">Pesan otomatis terhapus setelah ${cfg.retentionDays} hari</div>
+        <div class="simlab-chat-search-bar">
+          <input type="text" id="simlab-chat-search" class="simlab-chat-search-input" value="${escapeHtml(searchQuery)}" placeholder="Cari nama atau peran pengguna..." aria-label="Cari kontak chat">
+        </div>
+        <div class="simlab-chat-body">${listHtml}</div>
+      `;
+
+      const srch = panelEl.querySelector('#simlab-chat-search');
+      if (srch) {
+        srch.addEventListener('input', () => {
+          searchQuery = srch.value;
+          const pos = srch.selectionStart;
+          renderPanel();
+          const nextSrch = panelEl.querySelector('#simlab-chat-search');
+          if (nextSrch) { nextSrch.focus(); try { nextSrch.setSelectionRange(pos, pos); } catch (_) {} }
+        });
+      }
+      panelEl.querySelectorAll('.simlab-chat-contact').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pid = btn.getAttribute('data-peer-id');
+          activePeer = contacts.find((c) => c.id === pid) || null;
+          visibleThreadLimit = PAGE_SIZE;
+          if (activePeer) {
+            markThreadRead(me, activePeer.id);
+            renderPanel();
+          }
+        });
+      });
+    } else {
+      const peer = activePeer;
+      const fullThread = messages
+        .filter((m) => (m.sender_id === myId && m.recipient_id === peer.id) || (m.sender_id === peer.id && m.recipient_id === myId))
+        .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+
+      const hasMore = fullThread.length > visibleThreadLimit;
+      const shownThread = hasMore ? fullThread.slice(-visibleThreadLimit) : fullThread;
+      const loadMoreHtml = hasMore
+        ? `<button type="button" id="simlab-chat-load-more" class="simlab-chat-load-more">Muat pesan lebih lama (${fullThread.length - shownThread.length})</button>`
+        : '';
+
+      const msgsHtml = shownThread.length
+        ? loadMoreHtml + shownThread.map((m) => {
+            const mine = m.sender_id === myId;
+            return `
+              <div class="simlab-chat-msg ${mine ? 'is-me' : 'is-them'}">
+                <div>${escapeHtml(m.body)}</div>
+                <div class="simlab-chat-msg-time">${formatTime(m.created_at)}</div>
+              </div>
+            `;
+          }).join('')
+        : `<div class="text-xs text-slate-500 text-center my-auto py-8">Belum ada pesan dengan ${escapeHtml(peer.name)}. Kirim pesan pertama Anda di bawah.</div>`;
+
+      panelEl.innerHTML = `
+        <div class="simlab-chat-head">
+          <div class="simlab-chat-head-left">
+            <button type="button" class="simlab-chat-back" data-chat-back aria-label="Kembali ke daftar kontak">&#8249;</button>
+            <div class="min-w-0">
+              <div class="simlab-chat-title">${escapeHtml(peer.name)}</div>
+              <div class="simlab-chat-sub">${escapeHtml(ROLE_TAG[peer.role] || peer.role)}</div>
+            </div>
+          </div>
+          <button type="button" class="simlab-chat-back" data-chat-close aria-label="Tutup panel chat">&times;</button>
+        </div>
+        <div class="simlab-chat-ttl-note">Pesan otomatis terhapus setelah ${cfg.retentionDays} hari</div>
+        <div class="simlab-chat-body" id="simlab-chat-thread-body">${msgsHtml}</div>
+        <form class="simlab-chat-composer" id="simlab-chat-form">
+          <textarea id="simlab-chat-textarea" class="simlab-chat-input" rows="1" maxlength="${cfg.maxBodyLen}" placeholder="Tulis pesan (maks ${cfg.maxBodyLen} karakter)..." aria-label="Tulis pesan"></textarea>
+          <button type="submit" id="simlab-chat-send-btn" class="simlab-chat-send" aria-label="Kirim pesan">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+        <div id="simlab-chat-char-hint" class="simlab-chat-char-hint hidden"></div>
+      `;
+
+      const body = panelEl.querySelector('#simlab-chat-thread-body');
+      if (body) body.scrollTop = body.scrollHeight;
+
+      const loadMoreBtn = panelEl.querySelector('#simlab-chat-load-more');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          visibleThreadLimit += PAGE_SIZE;
+          renderPanel();
+        });
+      }
+
+      const backBtn = panelEl.querySelector('[data-chat-back]');
+      if (backBtn) backBtn.addEventListener('click', () => { activePeer = null; visibleThreadLimit = PAGE_SIZE; renderPanel(); });
+
+      const form = panelEl.querySelector('#simlab-chat-form');
+      const ta = panelEl.querySelector('#simlab-chat-textarea');
+      const charHint = panelEl.querySelector('#simlab-chat-char-hint');
+      if (ta) {
+        ta.focus();
+        ta.addEventListener('input', () => {
+          const len = ta.value.length;
+          if (charHint) {
+            if (len >= Math.round(cfg.maxBodyLen * 0.75)) {
+              charHint.textContent = `${len}/${cfg.maxBodyLen} karakter`;
+              charHint.classList.remove('hidden');
+              charHint.classList.toggle('is-near', len >= Math.round(cfg.maxBodyLen * 0.92));
+            } else {
+              charHint.classList.add('hidden');
+            }
+          }
+        });
+        ta.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' && !ev.shiftKey) {
+            ev.preventDefault();
+            if (form) form.requestSubmit();
+          }
+        });
+      }
+      if (form) {
+        form.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const nowTs = Date.now();
+          if (nowTs - lastSendTs < cfg.cooldownMs) {
+            if (typeof showToast === 'function') showToast('Tunggu sebentar sebelum mengirim pesan berikutnya.', 'info');
+            return;
+          }
+          const rawText = (ta ? ta.value : '').trim();
+          if (!rawText) return;
+          const text = rawText.slice(0, cfg.maxBodyLen);
+          lastSendTs = nowTs;
+
+          const msg = {
+            id: 'msg-' + nowTs + '-' + Math.random().toString(36).slice(2, 6),
+            sender_id: myId,
+            sender_name: me.name || 'Pengguna',
+            sender_role: me.role,
+            recipient_id: peer.id,
+            recipient_name: peer.name,
+            recipient_role: peer.role,
+            body: text,
+            read_at: null,
+            created_at: new Date(nowTs).toISOString()
+          };
+          messages.push(msg);
+          keepMemoryMessagesFresh();
+          renderPanel();
+          updateUnreadBadge();
+
+          if (typeof isSupabaseEnabled === 'function' && isSupabaseEnabled() && typeof supabaseClient !== 'undefined' && supabaseClient && !me.isDemo) {
+            try {
+              const { error } = await supabaseClient.from('simlab_messages').insert({
+                sender_id: msg.sender_id,
+                sender_name: msg.sender_name,
+                sender_role: msg.sender_role,
+                recipient_id: msg.recipient_id,
+                recipient_name: msg.recipient_name,
+                recipient_role: msg.recipient_role,
+                body: msg.body
+              });
+              if (error && typeof showToast === 'function') showToast('Gagal mengirim ke Supabase (cek tabel simlab_messages).', 'warning');
+            } catch (_) {}
+          }
+        });
+      }
+    }
+
+    const closeBtn = panelEl.querySelector('[data-chat-close]');
+    if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+  }
+
+  function setOpen(next) {
+    isOpen = !!next;
+    if (!panelEl || !fabBtn) return;
+    panelEl.classList.toggle('is-open', isOpen);
+    fabBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (isOpen) {
+      const me = getActiveUser();
+      if (me) lazyFetchSupabaseMessages(me);
+      renderPanel();
+    }
+  }
+
+  async function lazyFetchSupabaseMessages(me) {
+    if (!me || me.isDemo || typeof isSupabaseEnabled !== 'function' || !isSupabaseEnabled() || typeof supabaseClient === 'undefined' || !supabaseClient) {
+      return;
+    }
+    const myId = getChatUserId(me);
+    if (hasSyncedUserId === myId) return;
+    hasSyncedUserId = myId;
+    const cfg = getChatCfg();
+    const cutoffIso = new Date(Date.now() - cfg.retentionDays * 24 * 60 * 60 * 1000).toISOString();
+    try {
+      const { data } = await supabaseClient
+        .from('simlab_messages')
+        .select('id,sender_id,sender_name,sender_role,recipient_id,recipient_name,recipient_role,body,read_at,created_at')
+        .or(`sender_id.eq.${myId},recipient_id.eq.${myId}`)
+        .gte('created_at', cutoffIso)
+        .order('created_at', { ascending: false })
+        .limit(120);
+      if (Array.isArray(data)) {
+        messages = pruneMessages(data.reverse());
+        updateUnreadBadge();
+        if (isOpen) renderPanel();
+      }
+    } catch (_) {
+      hasSyncedUserId = null;
+    }
+  }
+
+  async function subscribeRealtimeIncoming(me) {
+    if (realtimeChannel && typeof supabaseClient !== 'undefined' && supabaseClient) {
+      try { supabaseClient.removeChannel(realtimeChannel); } catch (_) {}
+      realtimeChannel = null;
+    }
+    if (!me || me.isDemo || !getChatCfg().enabled || typeof isSupabaseEnabled !== 'function' || !isSupabaseEnabled() || typeof supabaseClient === 'undefined' || !supabaseClient) {
+      return;
+    }
+    const myId = getChatUserId(me);
+    const cfg = getChatCfg();
+    const cutoffIso = new Date(Date.now() - cfg.retentionDays * 24 * 60 * 60 * 1000).toISOString();
+    try {
+      const { count } = await supabaseClient
+        .from('simlab_messages')
+        .select('id', { count: 'exact', head: true })
+        .eq('recipient_id', myId)
+        .is('read_at', null)
+        .gte('created_at', cutoffIso);
+      if (typeof count === 'number') updateUnreadBadge(count);
+
+      realtimeChannel = supabaseClient
+        .channel(`simlab-chat-in-${myId}`)
+        .on('postgres_changes', {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'simlab_messages',
+          filter: `recipient_id=eq.${myId}`
+        }, (payload) => {
+          const row = payload && payload.new;
+          if (!row) return;
+          if (!messages.some((m) => m.id === row.id)) {
+            messages.push(row);
+            keepMemoryMessagesFresh();
+            if (isOpen && activePeer && row.sender_id === activePeer.id) {
+              markThreadRead(me, activePeer.id);
+            }
+            updateUnreadBadge();
+            if (isOpen) renderPanel();
+          }
+        })
+        .subscribe();
+    } catch (_) {}
+  }
+
+  function refreshVisibility() {
+    const me = getActiveUser();
+    const cfg = getChatCfg();
+    if (!rootEl) return;
+    const allowed = Boolean(me && cfg.enabled);
+    rootEl.classList.toggle('hidden', !allowed);
+    if (!allowed) {
+      setOpen(false);
+      activePeer = null;
+      hasSyncedUserId = null;
+      if (realtimeChannel && typeof supabaseClient !== 'undefined' && supabaseClient) {
+        try { supabaseClient.removeChannel(realtimeChannel); } catch (_) {}
+        realtimeChannel = null;
+      }
+      return;
+    }
+    keepMemoryMessagesFresh();
+    updateUnreadBadge();
+    if (isOpen) {
+      lazyFetchSupabaseMessages(me);
+      renderPanel();
+    }
+    subscribeRealtimeIncoming(me);
+  }
+
+  function mount() {
+    if (document.getElementById('simlab-chat-root') || !document.body) return;
+    messages = initSessionMessages();
+
+    rootEl = document.createElement('div');
+    rootEl.id = 'simlab-chat-root';
+    rootEl.className = 'simlab-chat-root hidden';
+
+    panelEl = document.createElement('div');
+    panelEl.id = 'simlab-chat-panel';
+    panelEl.className = 'simlab-chat-panel';
+    panelEl.setAttribute('role', 'dialog');
+    panelEl.setAttribute('aria-label', 'Chat antar pengguna SIMLAB');
+
+    fabBtn = document.createElement('button');
+    fabBtn.type = 'button';
+    fabBtn.id = 'simlab-chat-fab';
+    fabBtn.className = 'simlab-chat-fab';
+    fabBtn.setAttribute('aria-haspopup', 'dialog');
+    fabBtn.setAttribute('aria-expanded', 'false');
+    fabBtn.setAttribute('aria-label', 'Buka chat antar pengguna');
+    fabBtn.innerHTML = `
+      <span class="simlab-chat-fab-ico-wrap" aria-hidden="true">
+        <svg class="simlab-chat-fab-ico is-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <svg class="simlab-chat-fab-ico is-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </span>
+      <span class="simlab-chat-fab-lbl">Chat</span>
+    `;
+
+    badgeEl = document.createElement('span');
+    badgeEl.id = 'simlab-chat-badge';
+    badgeEl.className = 'simlab-chat-badge hidden';
+    fabBtn.appendChild(badgeEl);
+
+    rootEl.appendChild(panelEl);
+    rootEl.appendChild(fabBtn);
+    document.body.appendChild(rootEl);
+
+    fabBtn.addEventListener('click', () => setOpen(!isOpen));
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && isOpen) {
+        setOpen(false);
+        fabBtn.focus();
+      }
+    });
+
+    const origStart = window.__simlabOnSessionStart;
+    window.__simlabOnSessionStart = function(u) {
+      if (typeof origStart === 'function') origStart(u);
+      activePeer = null;
+      hasSyncedUserId = null;
+      visibleThreadLimit = PAGE_SIZE;
+      applyInteractiveSettings();
+    };
+    const origEnd = window.__simlabOnSessionEnd;
+    window.__simlabOnSessionEnd = function() {
+      if (typeof origEnd === 'function') origEnd();
+      activePeer = null;
+      hasSyncedUserId = null;
+      visibleThreadLimit = PAGE_SIZE;
+      refreshVisibility();
+    };
+    const origSwitch = window.switchPengelolaPreviewRole;
+    if (typeof origSwitch === 'function') {
+      window.switchPengelolaPreviewRole = function(r) {
+        origSwitch(r);
+        activePeer = null;
+        hasSyncedUserId = null;
+        visibleThreadLimit = PAGE_SIZE;
+        refreshVisibility();
+      };
+    }
+
+    window.simlabRefreshFloatingChat = refreshVisibility;
+    applyInteractiveSettings();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();
+
+// === SIMLAB DYNAMIC MASTER DATA SYNC: ROOMS & STORAGE LOCATIONS (v6-20261221m) ===
+(function initSimlabDynamicMasterData() {
+  if (window.__SIMLAB_DYNAMIC_MD_LOADED__) return;
+  window.__SIMLAB_DYNAMIC_MD_LOADED__ = true;
+
+  function ensureMasterDefaults(target) {
+    if (!target) return;
+    if (!target.masterData) target.masterData = JSON.parse(JSON.stringify(DEFAULT_STATE.settings.masterData));
+    if (!Array.isArray(target.masterData.rooms) || !target.masterData.rooms.length) {
+      target.masterData.rooms = [...DEFAULT_STATE.settings.masterData.rooms];
+    }
+    if (!Array.isArray(target.masterData.locations)) {
+      target.masterData.locations = [...DEFAULT_STATE.settings.masterData.locations];
+    }
+  }
+
+  window.simlabAddMasterItem = function(key, inputId) {
+    if (typeof settingsDraft === 'undefined' || !settingsDraft) return;
+    ensureMasterDefaults(settingsDraft);
+    const inp = document.getElementById(inputId);
+    const val = inp ? inp.value.trim() : '';
+    if (!val) return;
+    const arr = settingsDraft.masterData[key];
+    if (!arr.some((x) => x.toLowerCase() === val.toLowerCase())) {
+      arr.push(val);
+    }
+    if (inp) inp.value = '';
+    if (typeof renderSettingsPanel === 'function' && typeof settingsDraft !== 'undefined' && settingsDraft) renderSettingsPanel();
+  };
+
+  window.simlabRemoveMasterItem = function(key, idx) {
+    if (typeof settingsDraft === 'undefined' || !settingsDraft) return;
+    ensureMasterDefaults(settingsDraft);
+    const arr = settingsDraft.masterData[key];
+    if (key === 'rooms' && arr.length <= 1) {
+      if (typeof showToast === 'function') showToast('Minimal harus ada 1 ruangan di daftar.', 'warning');
+      return;
+    }
+    arr.splice(idx, 1);
+    if (typeof renderSettingsPanel === 'function' && typeof settingsDraft !== 'undefined' && settingsDraft) renderSettingsPanel();
+  };
+
+  function syncMasterDataOptions() {
+    if (typeof appState === 'undefined' || !appState.settings) return;
+    ensureMasterDefaults(appState.settings);
+    const rooms = appState.settings.masterData.rooms;
+    const locations = appState.settings.masterData.locations;
+
+    // 1. Sync #place-room, #pengelola-sched-room, and #lab-schedule-room-filter dropdowns
+    const roomOptsHtml = rooms.map((r) => {
+      const esc = String(r).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return `<option value="${esc}">${esc}</option>`;
+    }).join('');
+    ['place-room', 'pengelola-sched-room'].forEach((selId) => {
+      const roomSel = document.getElementById(selId);
+      if (!roomSel) return;
+      const prevVal = roomSel.value;
+      roomSel.innerHTML = roomOptsHtml;
+      if (prevVal && rooms.includes(prevVal)) roomSel.value = prevVal;
+    });
+    const filterSel = document.getElementById('lab-schedule-room-filter');
+    if (filterSel) {
+      const prevF = filterSel.value;
+      filterSel.innerHTML = `<option value="">Semua Ruangan</option>` + roomOptsHtml;
+      if (prevF && rooms.includes(prevF)) filterSel.value = prevF;
+    }
+
+    // 2. Sync shared storage locations datalist across all 5 storage inputs
+    let dl = document.getElementById('simlab-storage-locations-list');
+    if (!dl && document.body) {
+      dl = document.createElement('datalist');
+      dl.id = 'simlab-storage-locations-list';
+      document.body.appendChild(dl);
+    }
+    if (dl) {
+      dl.innerHTML = locations.map((loc) => {
+        const esc = String(loc).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        return `<option value="${esc}"></option>`;
+      }).join('');
+    }
+    ['add-aset-loc', 'add-bhp-loc', 'add-kimia-loc', 'dt-bhp-loc', 'dt-kimia-loc'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute('list', 'simlab-storage-locations-list');
+    });
+
+    // 3. Refresh landing live rooms status grid
+    if (typeof renderLandingHub === 'function') {
+      try { renderLandingHub(); } catch (_) {}
+    }
+  }
+
+  window.simlabSyncMasterDataOptions = syncMasterDataOptions;
+
+  // Hook into simlabApplyInteractiveSettings so Save Changes in Settings Center syncs rooms & locations immediately
+  const origApply = window.simlabApplyInteractiveSettings;
+  window.simlabApplyInteractiveSettings = function() {
+    if (typeof origApply === 'function') origApply();
+    syncMasterDataOptions();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncMasterDataOptions);
+  } else {
+    syncMasterDataOptions();
+  }
+})();
+
+// === SIMLAB LAB USAGE SCHEDULE & AGENDA SYNC (v6-20261221n) ===
+(function initSimlabLabScheduleSync() {
+  if (window.__SIMLAB_LAB_SCHEDULE_SYNC_LOADED__) return;
+  window.__SIMLAB_LAB_SCHEDULE_SYNC_LOADED__ = true;
+
+  const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function getTodayIso() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatIndoDate(isoStr) {
+    if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr || '-';
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const parts = isoStr.split('-');
+    const mIdx = parseInt(parts[1], 10) - 1;
+    return `${parseInt(parts[2], 10)} ${months[mIdx] || parts[1]} ${parts[0]}`;
+  }
+
+  function getApprovedSchedules() {
+    const places = (typeof appState !== 'undefined' && Array.isArray(appState.places)) ? appState.places : [];
+    return places.filter((p) => p && p.status === 'Disetujui').slice().sort((a, b) => {
+      const da = String(a.date || '9999-12-31');
+      const db = String(b.date || '9999-12-31');
+      if (da !== db) return da.localeCompare(db);
+      return String(a.rawTime || a.time || '').localeCompare(String(b.rawTime || b.time || ''));
+    });
+  }
+
+  function checkScheduleConflict() {
+    const box = document.getElementById('pengelola-sched-conflict');
+    const roomEl = document.getElementById('pengelola-sched-room');
+    const dateEl = document.getElementById('pengelola-sched-date');
+    if (!box || !roomEl || !dateEl) return;
+    const room = roomEl.value;
+    const date = dateEl.value;
+    if (!room || !date) {
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return;
+    }
+    const conflicts = getApprovedSchedules().filter((p) => p.room === room && p.date === date);
+    if (!conflicts.length) {
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return;
+    }
+    const listHtml = conflicts.map((c) => `<li><strong>${esc(c.activity)}</strong> (${esc(c.rawTime || c.time)}) &bull; PIC: ${esc(c.pic)}</li>`).join('');
+    box.innerHTML = `<p class="font-bold text-amber-900 mb-1">Perhatian: Sudah ada ${conflicts.length} jadwal disetujui di ${esc(room)} pada ${esc(formatIndoDate(date))}:</p><ul class="list-disc pl-4 space-y-0.5">${listHtml}</ul><p class="mt-1 text-[11px] text-amber-800">Anda tetap dapat menyimpan jadwal ini jika jam penggunaannya berbeda.</p>`;
+    box.classList.remove('hidden');
+  }
+
+  function renderLabScheduleBoard() {
+    const isPengelola = (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'pengelola');
+    const formCard = document.getElementById('pengelola-schedule-card');
+    if (formCard) formCard.classList.toggle('hidden', !isPengelola);
+
+    const todayIso = getTodayIso();
+    const allApproved = getApprovedSchedules();
+    const upcomingOnly = allApproved.filter((p) => !p.date || p.date >= todayIso);
+
+
+    // 2. Render Main Board on #page-tempat
+    const boardList = document.getElementById('lab-schedule-board-list');
+    const boardCount = document.getElementById('lab-schedule-board-count');
+    if (!boardList) return;
+    const roomFilter = document.getElementById('lab-schedule-room-filter')?.value || '';
+    const scopeFilter = document.getElementById('lab-schedule-scope-filter')?.value || 'upcoming';
+
+    let filtered = scopeFilter === 'upcoming' ? upcomingOnly : allApproved;
+    if (roomFilter) filtered = filtered.filter((p) => p.room === roomFilter);
+
+    if (boardCount) boardCount.textContent = `${filtered.length} jadwal`;
+    boardList.innerHTML = filtered.length ? filtered.map((p) => {
+      const isToday = p.date === todayIso;
+      const dateLabel = p.date ? formatIndoDate(p.date) : 'Jadwal Disetujui';
+      const timeLabel = p.rawTime || p.time || '-';
+      const catLabel = p.category || (p.isOfficialSchedule ? 'Jadwal Lab' : 'Peminjaman Tempat');
+      const agendaSynced = !!(p.syncAgenda && p.linkedAgendaId && Array.isArray(appState.agendas) && appState.agendas.some((a) => String(a.id) === String(p.linkedAgendaId)));
+      return `
+        <article class="p-4 rounded-2xl border ${isToday ? 'border-amber-300 bg-amber-50/40' : 'border-purple-100 bg-slate-50/50'} hover:border-unair-300 transition flex flex-col justify-between gap-2.5">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isToday ? 'bg-amber-200 text-amber-950' : 'bg-unair-100 text-unair-800'}">${isToday ? 'Hari Ini • ' : ''}${esc(dateLabel)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-white border border-purple-200 text-slate-700 text-[10px] font-semibold">${esc(catLabel)}</span>
+                ${agendaSynced ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Sinkron Agenda</span>' : ''}
+              </div>
+              ${isPengelola ? `<button type="button" onclick="deletePlaceLog('${esc(p.id)}')" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold transition" title="Hapus jadwal">Hapus</button>` : ''}
+            </div>
+            <h4 class="text-sm font-bold text-slate-900 leading-snug">${esc(p.activity)}</h4>
+            <div class="text-xs text-slate-600 space-y-0.5">
+              <p><strong class="text-slate-800">Ruangan:</strong> ${esc(p.room)}</p>
+              <p><strong class="text-slate-800">Waktu:</strong> ${esc(timeLabel)}</p>
+              <p><strong class="text-slate-800">PIC / Kelas:</strong> ${esc(p.pic)}</p>
+              ${p.desc ? `<p class="text-[11px] text-slate-500 pt-0.5">${esc(p.desc)}</p>` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('') : '<div class="md:col-span-2 p-6 rounded-2xl border border-dashed border-purple-200 bg-slate-50/60 text-center text-xs text-slate-500">Belum ada jadwal penggunaan laboratorium untuk filter ini.</div>';
+
+    if (typeof safeLucideIcons === 'function') safeLucideIcons();
+  }
+
+  window.simlabRenderLabScheduleBoard = renderLabScheduleBoard;
+
+  function bindEvents() {
+    const toggleBtn = document.getElementById('pengelola-sched-toggle-btn');
+    const formWrap = document.getElementById('pengelola-schedule-form-wrap');
+    if (toggleBtn && formWrap) {
+      toggleBtn.addEventListener('click', () => {
+        const hidden = formWrap.classList.toggle('hidden');
+        toggleBtn.textContent = hidden ? 'Tampilkan Form' : 'Sembunyikan Form';
+      });
+    }
+
+    const roomEl = document.getElementById('pengelola-sched-room');
+    const dateEl = document.getElementById('pengelola-sched-date');
+    if (dateEl && !dateEl.value) dateEl.value = getTodayIso();
+    if (roomEl) roomEl.addEventListener('change', checkScheduleConflict);
+    if (dateEl) dateEl.addEventListener('change', checkScheduleConflict);
+
+    const fRoom = document.getElementById('lab-schedule-room-filter');
+    const fScope = document.getElementById('lab-schedule-scope-filter');
+    if (fRoom) fRoom.addEventListener('change', renderLabScheduleBoard);
+    if (fScope) fScope.addEventListener('change', renderLabScheduleBoard);
+
+    const form = document.getElementById('pengelola-schedule-form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentUser || currentUser.role !== 'pengelola') {
+          if (typeof showToast === 'function') showToast('Hanya Pengelola Laboratorium yang dapat menambahkan jadwal resmi.', 'error');
+          return;
+        }
+        const room = document.getElementById('pengelola-sched-room')?.value?.trim() || '';
+        const category = document.getElementById('pengelola-sched-category')?.value?.trim() || 'Jadwal Lab';
+        const activity = document.getElementById('pengelola-sched-activity')?.value?.trim() || '';
+        const pic = document.getElementById('pengelola-sched-pic')?.value?.trim() || '';
+        const date = document.getElementById('pengelola-sched-date')?.value?.trim() || '';
+        const rawTime = document.getElementById('pengelola-sched-time')?.value?.trim() || '';
+        const desc = document.getElementById('pengelola-sched-desc')?.value?.trim() || '';
+        const syncAgenda = !!document.getElementById('pengelola-sched-sync-agenda')?.checked;
+
+        if (!room || !activity || !pic || !date || !rawTime) {
+          if (typeof showToast === 'function') showToast('Lengkapi seluruh kolom wajib jadwal penggunaan lab.', 'warning');
+          return;
+        }
+
+        const nowId = Date.now();
+        const placeId = 'pl-sched-' + nowId;
+        const agendaId = syncAgenda ? ('ag-sched-' + nowId) : '';
+        const formattedDateTime = `${formatIndoDate(date)}, ${rawTime}`;
+
+        const placeEntry = {
+          id: placeId,
+          pic,
+          room,
+          activity,
+          date,
+          rawTime,
+          time: formattedDateTime,
+          category,
+          desc,
+          docName: 'Jadwal Resmi Lab',
+          docUrl: '',
+          status: 'Disetujui',
+          isOfficialSchedule: true,
+          syncAgenda,
+          linkedAgendaId: agendaId
+        };
+
+        if (!Array.isArray(appState.places)) appState.places = [];
+        appState.places.unshift(placeEntry);
+
+        if (syncAgenda) {
+          if (!Array.isArray(appState.agendas)) appState.agendas = [];
+          appState.agendas.unshift({
+            id: agendaId,
+            date,
+            time: rawTime,
+            category,
+            title: `${activity} (${room})`,
+            location: room,
+            desc: desc || `PIC: ${pic}. Jadwal resmi penggunaan ${room}.`,
+            source: 'lab_schedule',
+            linkedPlaceId: placeId
+          });
+        }
+
+        if (Array.isArray(appState.activities)) {
+          appState.activities.unshift({
+            text: `Jadwal Lab ditambahkan: ${activity} di ${room} (${formattedDateTime})${syncAgenda ? ' • Tersinkron ke Agenda' : ''}.`,
+            time: 'Baru saja'
+          });
+        }
+        if (typeof addAuditLog === 'function') {
+          addAuditLog(currentUser.name, 'Jadwal Penggunaan Lab', `Menambahkan jadwal resmi: ${activity} (${room}, ${formattedDateTime})${syncAgenda ? ' [Sinkron Agenda]' : ''}`);
+        }
+
+        if (typeof saveState === 'function') saveState({ immediate: true });
+        form.reset();
+        if (dateEl) dateEl.value = getTodayIso();
+        const syncCb = document.getElementById('pengelola-sched-sync-agenda');
+        if (syncCb) syncCb.checked = true;
+        checkScheduleConflict();
+
+        if (typeof renderPlaces === 'function') renderPlaces();
+        renderLabScheduleBoard();
+        if (typeof renderLandingAgendaAndAnnouncements === 'function') renderLandingAgendaAndAnnouncements();
+        if (typeof renderLandingHub === 'function') renderLandingHub();
+        if (typeof renderOverview === 'function') renderOverview();
+        if (typeof renderSettingsPanel === 'function' && typeof settingsDraft !== 'undefined' && settingsDraft) renderSettingsPanel();
+        if (typeof showToast === 'function') {
+          showToast(syncAgenda
+            ? 'Jadwal penggunaan lab dipublikasikan & tersinkron ke semua peran serta Agenda!'
+            : 'Jadwal penggunaan lab dipublikasikan ke semua peran!', 'success');
+        }
+      });
+    }
+
+    // Hook into session start & role switching so board & form card always match active role
+    const origStart = window.__simlabOnSessionStart;
+    window.__simlabOnSessionStart = function(u) {
+      if (typeof origStart === 'function') origStart(u);
+      if (typeof window.simlabSyncMasterDataOptions === 'function') window.simlabSyncMasterDataOptions();
+      renderLabScheduleBoard();
+    };
+    const origSwitch = window.switchPengelolaPreviewRole;
+    if (typeof origSwitch === 'function') {
+      window.switchPengelolaPreviewRole = function(r) {
+        origSwitch(r);
+        renderLabScheduleBoard();
+      };
+    }
+
+    if (typeof window.simlabSyncMasterDataOptions === 'function') window.simlabSyncMasterDataOptions();
+    renderLabScheduleBoard();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindEvents);
+  } else {
+    bindEvents();
+  }
+})();
