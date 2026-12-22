@@ -20776,6 +20776,8 @@ Waktu: ${item.time || item.isoDate || "-"}`, confirmLabel: "Hapus Riwayat", tone
   let activePeer = null;
   let searchQuery = '';
   let messages = [];
+  let remoteContacts = [];
+  let hasSyncedContactsForUserId = null;
   let realtimeChannel = null;
   let hasSyncedUserId = null;
   let lastSendTs = 0;
@@ -20829,10 +20831,35 @@ Waktu: ${item.time || item.isoDate || "-"}`, confirmLabel: "Hapus Riwayat", tone
     messages = pruneMessages(messages);
   }
 
+  async function fetchChatContactsFromSupabase(me) {
+    if (!me || me.isDemo || me._isRolePreview || typeof isSupabaseEnabled !== 'function' || !isSupabaseEnabled() || typeof supabaseClient === 'undefined' || !supabaseClient) {
+      return;
+    }
+    const myId = getChatUserId(me);
+    if (hasSyncedContactsForUserId === myId && remoteContacts.length > 0) return;
+    hasSyncedContactsForUserId = myId;
+    try {
+      const { data, error } = await supabaseClient.rpc('get_simlab_chat_contacts');
+      if (!error && Array.isArray(data)) {
+        remoteContacts = data.filter((c) => c && c.id && c.role !== 'tamu').map((c) => ({
+          id: String(c.id),
+          name: c.name || 'Pengguna SIMLAB',
+          role: c.role || 'umum'
+        }));
+        if (isOpen) renderPanel();
+      } else {
+        hasSyncedContactsForUserId = null;
+      }
+    } catch (_) {
+      hasSyncedContactsForUserId = null;
+    }
+  }
+
   function getAllRegisteredContacts(me) {
     const myId = getChatUserId(me);
     const map = new Map();
     const sources = [];
+    if (Array.isArray(remoteContacts) && remoteContacts.length) sources.push(...remoteContacts);
     if (typeof appState !== 'undefined' && Array.isArray(appState.users)) sources.push(...appState.users);
     sources.forEach((u) => {
       if (!u || u.role === 'tamu') return;
@@ -20935,7 +20962,7 @@ Waktu: ${item.time || item.isoDate || "-"}`, confirmLabel: "Hapus Riwayat", tone
               </button>
             `;
           }).join('')
-        : '<div class="text-xs text-slate-500 text-center py-8">Tidak ada pengguna yang cocok.</div>';
+        : '<div class="text-xs text-slate-600 text-center py-8 px-4">Belum ada kontak pengguna terdaftar yang dapat ditampilkan. Pastikan migrasi SQL <code>supabase_simlab_chat_migration.sql</code> versi terbaru sudah dijalankan di Supabase.</div>';
 
       panelEl.innerHTML = `
         <div class="simlab-chat-head">
@@ -21089,6 +21116,11 @@ Waktu: ${item.time || item.isoDate || "-"}`, confirmLabel: "Hapus Riwayat", tone
           renderPanel();
           updateUnreadBadge();
 
+          if (me._isRolePreview) {
+            if (typeof showToast === 'function') showToast('Pesan hanya simulasi saat mode Switch Role aktif. Kembali ke akun asli Pengelola untuk mengirim ke Supabase.', 'info');
+            return;
+          }
+
           if (typeof isSupabaseEnabled === 'function' && isSupabaseEnabled() && typeof supabaseClient !== 'undefined' && supabaseClient && !me.isDemo) {
             try {
               const { error } = await supabaseClient.from('simlab_messages').insert({
@@ -21100,8 +21132,24 @@ Waktu: ${item.time || item.isoDate || "-"}`, confirmLabel: "Hapus Riwayat", tone
                 recipient_role: msg.recipient_role,
                 body: msg.body
               });
-              if (error && typeof showToast === 'function') showToast('Gagal mengirim ke Supabase (cek tabel simlab_messages).', 'warning');
-            } catch (_) {}
+              if (error) {
+                console.error('[SIMLAB Chat INSERT error]', error);
+                messages = messages.filter((m) => m.id !== msg.id);
+                renderPanel();
+                updateUnreadBadge();
+                if (typeof showToast === 'function') {
+                  showToast(`Gagal mengirim pesan (${error.code || 'RLS/DB'}): ${error.message || 'Cek migrasi supabase_simlab_chat_migration.sql'}`, 'error');
+                }
+              }
+            } catch (err) {
+              console.error('[SIMLAB Chat INSERT exception]', err);
+              messages = messages.filter((m) => m.id !== msg.id);
+              renderPanel();
+              updateUnreadBadge();
+              if (typeof showToast === 'function') {
+                showToast('Gagal mengirim pesan: koneksi Supabase terputus.', 'error');
+              }
+            }
           }
         });
       }
@@ -21118,7 +21166,10 @@ Waktu: ${item.time || item.isoDate || "-"}`, confirmLabel: "Hapus Riwayat", tone
     fabBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     if (isOpen) {
       const me = getActiveUser();
-      if (me) lazyFetchSupabaseMessages(me);
+      if (me) {
+        fetchChatContactsFromSupabase(me);
+        lazyFetchSupabaseMessages(me);
+      }
       renderPanel();
     }
   }
