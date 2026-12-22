@@ -131,8 +131,6 @@ body { font-family: 'Inter', sans-serif; }
     body.ux-no-animations #simlab-hero-3d-canvas {
       display: none !important;
     }
-      .simlab-hover-lift:hover { transform: none !important; }
-    }
 
     /* Unified SIMLAB Workspace Purple Gradient System & Lab Photo Watermark */
     #app-view {
@@ -217,8 +215,6 @@ body { font-family: 'Inter', sans-serif; }
     html.dark #app-view table thead {
       background: linear-gradient(90deg, #2e1065 0%, #4c1d95 55%, #5b21b6 100%) !important;
       color: #f5f3ff !important;
-    }
-      .simlab-3d-tilt::after { display: none; }
     }
     .shadow-soft-purple {
       box-shadow: 0 10px 30px -12px rgba(109, 40, 217, 0.16);
@@ -350,7 +346,6 @@ body { font-family: 'Inter', sans-serif; }
     }
     .status-pulse-dot { display: inline-block; width: 7px; height: 7px; border-radius: 9999px; margin-right: 5px; vertical-align: middle; animation: statusPing calc(1.6s * var(--simlab-anim-scale, 1)) ease-in-out infinite; }
     body.ux-no-status-pulse .status-pulse-dot { animation: none; }
-    }
 
     /* Dark Mode Workspace Polish */
     html.dark #app-view { background-color: #0b1120; color: #e2e8f0; }
@@ -792,3 +787,2097 @@ body { font-family: 'Inter', sans-serif; }
       .simlab-3d-tilt::after { display: none !important; }
       .gauge-ring-circle, .sample-progress-fill { transition: none !important; }
     }
+
+/* === SIMLAB ARC UI DATE PICKER (v6-20261221c) === */
+.simlab-dp-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+
+.simlab-dp-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.simlab-dp-wrap.is-full {
+  display: flex;
+  width: 100%;
+}
+
+.simlab-dp-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+@media (max-width: 640px) {
+  .simlab-dp-trigger {
+    min-height: 44px;
+    font-size: 14px;
+  }
+}
+
+.simlab-dp-trigger:hover:not(:disabled) {
+  border-color: #8b5cf6;
+  background-color: #faf8ff;
+}
+
+.simlab-dp-trigger:focus-visible,
+.simlab-dp-trigger[aria-expanded="true"] {
+  outline: none;
+  border-color: #6d28d9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.22);
+}
+
+.simlab-dp-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.simlab-dp-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.simlab-dp-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #6d28d9;
+}
+
+.simlab-dp-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.simlab-dp-placeholder {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.simlab-dp-part {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 1.35em;
+  overflow: hidden;
+}
+
+.simlab-dp-part-val {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@keyframes simlabDpRollUpIn {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes simlabDpRollDownIn {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes simlabDpFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.simlab-dp-part-val.is-roll-up {
+  animation: simlabDpRollUpIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.simlab-dp-part-val.is-roll-down {
+  animation: simlabDpRollDownIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.simlab-dp-part-val.is-fade {
+  animation: simlabDpFadeIn 140ms ease both;
+}
+
+.simlab-dp-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.simlab-dp-clear:hover {
+  background-color: #ede9fe;
+  color: #4c1d95;
+}
+
+/* Popover Dialog */
+.simlab-dp-popover {
+  position: fixed;
+  z-index: 99999;
+  width: min(320px, calc(100vw - 32px));
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 20px 44px -12px rgba(46, 16, 101, 0.22), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+  transform-origin: top left;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 360px) {
+  .simlab-dp-popover {
+    width: calc(100vw - 24px);
+    padding: 12px;
+  }
+}
+
+.simlab-dp-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.simlab-dp-popover.is-above {
+  transform-origin: bottom left;
+}
+
+.simlab-dp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.simlab-dp-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.simlab-dp-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.simlab-dp-nav-btn:hover {
+  background: #f5f3ff;
+  border-color: #c4b5fd;
+  color: #4c1d95;
+}
+
+.simlab-dp-nav-btn:focus-visible {
+  outline: 2px solid #6d28d9;
+  outline-offset: 1px;
+}
+
+.simlab-dp-month-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e1b4b;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.simlab-dp-year-select {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.simlab-dp-year-select:hover,
+.simlab-dp-year-select:focus-visible {
+  background: #f5f3ff;
+  border-color: #c4b5fd;
+  outline: none;
+}
+
+.simlab-dp-today-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #ddd6fe;
+  background: #f5f3ff;
+  color: #5b21b6;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.simlab-dp-today-btn:hover {
+  background: #6d28d9;
+  color: #ffffff;
+}
+
+.simlab-dp-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 4px;
+}
+
+.simlab-dp-weekday {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  padding: 4px 0;
+}
+
+.simlab-dp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.simlab-dp-day {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.simlab-dp-day:hover:not(:disabled):not(.is-selected) {
+  background: #f5f3ff;
+  color: #4c1d95;
+}
+
+.simlab-dp-day:focus-visible {
+  outline: 2px solid #6d28d9;
+  outline-offset: -1px;
+  z-index: 1;
+}
+
+.simlab-dp-day.is-outside {
+  color: #94a3b8;
+}
+
+.simlab-dp-day.is-today:not(.is-selected) {
+  border-color: #c4b5fd;
+  color: #5b21b6;
+  font-weight: 700;
+}
+
+.simlab-dp-day.is-today:not(.is-selected)::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #6d28d9;
+}
+
+.simlab-dp-day.is-selected {
+  background: #6d28d9;
+  color: #ffffff;
+  font-weight: 700;
+  transform: scale(1.03);
+}
+
+.simlab-dp-day:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.simlab-dp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 12px;
+  color: #475569;
+}
+
+.simlab-dp-footer-clear {
+  border: 0;
+  background: transparent;
+  color: #6d28d9;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.simlab-dp-footer-clear:hover {
+  background: #f5f3ff;
+}
+
+/* Dark Mode (html.dark) */
+html.dark .simlab-dp-trigger {
+  background-color: #1f1f1f;
+  border-color: #383838;
+  color: #f8fafc;
+}
+
+html.dark .simlab-dp-trigger:hover:not(:disabled) {
+  border-color: #7c3aed;
+  background-color: #272727;
+}
+
+html.dark .simlab-dp-icon {
+  color: #a78bfa;
+}
+
+html.dark .simlab-dp-placeholder {
+  color: #94a3b8;
+}
+
+html.dark .simlab-dp-clear {
+  color: #94a3b8;
+}
+
+html.dark .simlab-dp-clear:hover {
+  background-color: #313131;
+  color: #e9d5ff;
+}
+
+html.dark .simlab-dp-popover {
+  background: #181818;
+  border-color: #313131;
+  color: #f8fafc;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+}
+
+html.dark .simlab-dp-nav-btn {
+  background: #272727;
+  border-color: #383838;
+  color: #e2e8f0;
+}
+
+html.dark .simlab-dp-nav-btn:hover {
+  background: #313131;
+  border-color: #7c3aed;
+  color: #e9d5ff;
+}
+
+html.dark .simlab-dp-month-label {
+  color: #f8fafc;
+}
+
+html.dark .simlab-dp-year-select:hover {
+  background: #272727;
+}
+
+html.dark .simlab-dp-today-btn {
+  background: #2e1065;
+  border-color: #5b21b6;
+  color: #ddd6fe;
+}
+
+html.dark .simlab-dp-today-btn:hover {
+  background: #6d28d9;
+  color: #ffffff;
+}
+
+html.dark .simlab-dp-weekday {
+  color: #94a3b8;
+}
+
+html.dark .simlab-dp-day {
+  color: #e2e8f0;
+}
+
+html.dark .simlab-dp-day.is-outside {
+  color: #64748b;
+}
+
+html.dark .simlab-dp-day:hover:not(:disabled):not(.is-selected) {
+  background: #272727;
+  color: #ddd6fe;
+}
+
+html.dark .simlab-dp-day.is-today:not(.is-selected) {
+  border-color: #7c3aed;
+  color: #c4b5fd;
+}
+
+html.dark .simlab-dp-footer {
+  border-top-color: #313131;
+  color: #cbd5e1;
+}
+
+html.dark .simlab-dp-footer-clear {
+  color: #c4b5fd;
+}
+
+html.dark .simlab-dp-footer-clear:hover {
+  background: #272727;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simlab-dp-popover,
+  .simlab-dp-day,
+  .simlab-dp-part-val {
+    animation: none !important;
+    transition: opacity 100ms ease !important;
+  }
+}
+
+/* === SIMLAB ARC UI SUITE & PENGELOLA ROLE SWITCHER (v6-20261221d) === */
+
+/* 1. Pengelola Switch Role */
+.simlab-role-switch-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.simlab-role-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid #c4b5fd;
+  background: #f5f3ff;
+  color: #4c1d95;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-role-switch-btn:hover {
+  background: #6d28d9;
+  border-color: #6d28d9;
+  color: #ffffff;
+}
+.simlab-role-switch-btn:active {
+  transform: scale(0.97);
+}
+.simlab-role-switch-btn:focus-visible {
+  outline: 2px solid #6d28d9;
+  outline-offset: 2px;
+}
+.simlab-role-switch-btn.is-previewing {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+.simlab-role-switch-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 9999;
+  width: 248px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 20px 44px -12px rgba(46, 16, 101, 0.22), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-role-switch-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.simlab-role-switch-title {
+  padding: 6px 10px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.02em;
+}
+.simlab-role-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.simlab-role-option:hover {
+  background: #f5f3ff;
+  color: #4c1d95;
+}
+.simlab-role-option.is-active {
+  background: #ede9fe;
+  color: #4c1d95;
+}
+.simlab-role-preview-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #f59e0b;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 13px;
+}
+.simlab-role-preview-banner.hidden { display: none !important; }
+.simlab-role-preview-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 0;
+  background: #6d28d9;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+.simlab-role-preview-back:hover { background: #5b21b6; }
+.simlab-role-preview-back:active { transform: scale(0.97); }
+
+/* 2. Arc UI Theme Switch */
+.simlab-theme-native-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+.simlab-arc-theme {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(109, 40, 217, 0.22);
+  background: rgba(245, 243, 255, 0.9);
+  gap: 2px;
+}
+.simlab-arc-theme-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background: #6d28d9;
+  box-shadow: 0 2px 6px rgba(76, 29, 149, 0.28);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.simlab-arc-theme-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: #4c1d95;
+  cursor: pointer;
+  transition: color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-arc-theme-btn[aria-checked="true"] {
+  color: #ffffff;
+}
+.simlab-arc-theme-btn:focus-visible {
+  outline: 2px solid #6d28d9;
+  outline-offset: 2px;
+}
+.simlab-arc-theme-btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-arc-theme-btn[aria-checked="true"] svg {
+  transform: rotate(0deg) scale(1.06);
+}
+
+/* 3. Arc UI Action Button */
+.simlab-arc-action-btn {
+  position: relative;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease;
+}
+.simlab-arc-action-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.simlab-arc-action-btn[data-arc-state="pending"] {
+  cursor: progress;
+  opacity: 0.92;
+}
+.simlab-arc-action-btn[data-arc-state="success"] {
+  background-color: #15803d !important;
+  border-color: #15803d !important;
+  color: #ffffff !important;
+}
+.simlab-arc-action-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 999px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  animation: simlabArcSpin 680ms linear infinite;
+}
+.simlab-arc-action-check {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+@keyframes simlabArcSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* 4. Arc UI Form Field */
+.simlab-arc-field-error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b91c1c;
+  animation: simlabFieldErrIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes simlabFieldErrIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.simlab-arc-invalid {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16) !important;
+}
+
+/* 5. Arc UI Expanding Search */
+.simlab-arc-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 210px;
+  max-width: 100%;
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-arc-search.is-expanded,
+.simlab-arc-search:focus-within {
+  width: 300px;
+}
+@media (max-width: 640px) {
+  .simlab-arc-search,
+  .simlab-arc-search.is-expanded,
+  .simlab-arc-search:focus-within {
+    width: 100%;
+  }
+}
+.simlab-arc-search-icon {
+  position: absolute;
+  left: 11px;
+  width: 15px;
+  height: 15px;
+  color: #6d28d9;
+  pointer-events: none;
+}
+.simlab-arc-search input {
+  width: 100% !important;
+  padding-left: 34px !important;
+  padding-right: 32px !important;
+}
+.simlab-arc-search-clear {
+  position: absolute;
+  right: 7px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 0;
+  background: #ede9fe;
+  color: #4c1d95;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.simlab-arc-search.has-value .simlab-arc-search-clear {
+  display: inline-flex;
+}
+
+/* 6. Arc UI File Dropzone */
+.simlab-arc-dz {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.simlab-arc-dz-target {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 82px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px dashed #c4b5fd;
+  background: #faf8ff;
+  color: #334155;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-arc-dz-target:hover,
+.simlab-arc-dz-target.is-dragover {
+  border-color: #6d28d9;
+  background: #f5f3ff;
+}
+.simlab-arc-dz-target.is-dragover .simlab-arc-dz-ico {
+  transform: translateY(-3px) scale(1.06);
+}
+.simlab-arc-dz-target:focus-visible {
+  outline: 2px solid #6d28d9;
+  outline-offset: 2px;
+}
+.simlab-arc-dz-ico {
+  width: 22px;
+  height: 22px;
+  color: #6d28d9;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-arc-dz-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e1b4b;
+}
+.simlab-arc-dz-sub {
+  font-size: 11.5px;
+  color: #64748b;
+}
+.simlab-arc-dz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.simlab-arc-dz-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 12px;
+}
+.simlab-arc-dz-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+}
+.simlab-arc-dz-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.simlab-arc-dz-name {
+  font-weight: 600;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.simlab-arc-dz-size {
+  font-size: 11px;
+  color: #64748b;
+}
+.simlab-arc-dz-bar {
+  height: 3px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: #ede9fe;
+  overflow: hidden;
+}
+.simlab-arc-dz-bar > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #6d28d9;
+  transform-origin: left center;
+  animation: simlabDzProgress 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes simlabDzProgress {
+  from { transform: scaleX(0.15); }
+  to { transform: scaleX(1); }
+}
+.simlab-arc-dz-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 0;
+  background: #f1f5f9;
+  color: #475569;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.simlab-arc-dz-remove:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* 7. Arc UI Expandable Card */
+.simlab-arc-exp-card {
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.simlab-arc-exp-card[data-expanded="true"] {
+  border-color: #c4b5fd;
+  box-shadow: 0 10px 24px -10px rgba(76, 29, 149, 0.16);
+}
+.simlab-arc-exp-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.simlab-arc-exp-chev {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #6d28d9;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-arc-exp-card[data-expanded="true"] .simlab-arc-exp-chev {
+  transform: rotate(180deg);
+}
+.simlab-arc-exp-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-arc-exp-card[data-expanded="true"] .simlab-arc-exp-body {
+  grid-template-rows: 1fr;
+}
+.simlab-arc-exp-inner {
+  overflow: hidden;
+}
+
+/* 8. Arc UI Avatar Upload */
+.simlab-arc-avatar-zone {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.simlab-arc-avatar-zone.is-dragover {
+  box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.35);
+}
+.simlab-arc-avatar-ring {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+.simlab-arc-avatar-ring circle {
+  fill: none;
+  stroke: #6d28d9;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  transition: stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-arc-avatar-cropper {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd6fe;
+  background: #faf8ff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.simlab-arc-avatar-stage {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  margin: 0 auto;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid #6d28d9;
+  background: #181818;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.simlab-arc-avatar-stage:active { cursor: grabbing; }
+.simlab-arc-avatar-stage img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.simlab-arc-avatar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 9. Arc UI Alert */
+.simlab-arc-alert {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #ddd6fe;
+  background: #f5f3ff;
+  color: #2e1065;
+  font-size: 13px;
+  line-height: 1.48;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.simlab-arc-alert[data-variant="success"] {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #14532d;
+}
+.simlab-arc-alert[data-variant="warning"] {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  color: #78350f;
+}
+.simlab-arc-alert[data-variant="error"] {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+.simlab-arc-alert-ico {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.simlab-arc-alert-close {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: currentColor;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.simlab-arc-alert-close:hover { opacity: 1; background: rgba(0,0,0,0.06); }
+
+/* Dark Mode for Arc UI Suite */
+html.dark .simlab-role-switch-btn {
+  background: #272727;
+  border-color: #5b21b6;
+  color: #ddd6fe;
+}
+html.dark .simlab-role-switch-btn.is-previewing {
+  background: #422006;
+  border-color: #d97706;
+  color: #fde68a;
+}
+html.dark .simlab-role-switch-menu {
+  background: #181818;
+  border-color: #313131;
+}
+html.dark .simlab-role-option { color: #e2e8f0; }
+html.dark .simlab-role-option:hover,
+html.dark .simlab-role-option.is-active {
+  background: #2e1065;
+  color: #f5f3ff;
+}
+html.dark .simlab-role-preview-banner {
+  background: #2a1d08;
+  border-color: #b45309;
+  color: #fde68a;
+}
+html.dark .simlab-arc-theme {
+  background: #272727;
+  border-color: #383838;
+}
+html.dark .simlab-arc-theme-btn { color: #cbd5e1; }
+html.dark .simlab-arc-theme-btn[aria-checked="true"] { color: #ffffff; }
+html.dark .simlab-arc-dz-target {
+  background: #1f1f1f;
+  border-color: #4c1d95;
+  color: #e2e8f0;
+}
+html.dark .simlab-arc-dz-title { color: #f8fafc; }
+html.dark .simlab-arc-dz-row,
+html.dark .simlab-arc-exp-card {
+  background: #1f1f1f;
+  border-color: #313131;
+}
+html.dark .simlab-arc-dz-name { color: #f8fafc; }
+html.dark .simlab-arc-avatar-cropper {
+  background: #1f1f1f;
+  border-color: #4c1d95;
+}
+html.dark .simlab-arc-alert {
+  background: #231742;
+  border-color: #5b21b6;
+  color: #ede9fe;
+}
+html.dark .simlab-arc-alert[data-variant="warning"] {
+  background: #2a1d08;
+  border-color: #b45309;
+  color: #fde68a;
+}
+html.dark .simlab-arc-alert[data-variant="error"] {
+  background: #2c1012;
+  border-color: #b91c1c;
+  color: #fecaca;
+}
+html.dark .simlab-arc-alert[data-variant="success"] {
+  background: #0d2618;
+  border-color: #15803d;
+  color: #bbf7d0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simlab-role-switch-menu,
+  .simlab-arc-theme-thumb,
+  .simlab-arc-search,
+  .simlab-arc-exp-body,
+  .simlab-arc-exp-chev,
+  .simlab-arc-dz-bar > span,
+  .simlab-arc-field-error {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* === SIMLAB ARC UI DATE RANGE PICKER (v6-20261221h - Minimalist + Motion) === */
+.simlab-drp-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+.simlab-drp-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 200ms ease, background-color 180ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-drp-trigger:hover {
+  border-color: #8b5cf6;
+  background: #faf8ff;
+}
+.simlab-drp-trigger:active {
+  transform: scale(0.992);
+}
+.simlab-drp-trigger:hover .simlab-dp-icon {
+  transform: translateY(-1px) scale(1.06);
+  color: #6d28d9;
+}
+.simlab-drp-trigger .simlab-dp-icon {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+.simlab-drp-trigger:focus-visible,
+.simlab-drp-trigger[aria-expanded="true"] {
+  outline: none;
+  border-color: #6d28d9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.2);
+}
+.simlab-drp-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+}
+.simlab-drp-range-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  font-weight: 600;
+  color: #1e1b4b;
+}
+.simlab-drp-sep {
+  color: #7c3aed;
+  font-weight: 700;
+}
+.simlab-drp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #4c1d95;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: simlabDrpBadgeIn 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes simlabDrpBadgeIn {
+  from { opacity: 0; transform: scale(0.84); }
+  to { opacity: 1; transform: scale(1); }
+}
+.simlab-drp-popover {
+  position: fixed;
+  z-index: 99999;
+  width: min(324px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 20px 44px -12px rgba(46, 16, 101, 0.24), 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+  transform-origin: top left;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.96);
+  transition: opacity 190ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-drp-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.simlab-drp-presets {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.simlab-drp-preset-btn {
+  padding: 4px 2px;
+  min-height: 26px;
+  border-radius: 8px;
+  border: 1px solid #e9d5ff;
+  background: #faf5ff;
+  color: #5b21b6;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-drp-preset-btn:hover,
+.simlab-drp-preset-btn.is-active {
+  background: #6d28d9;
+  border-color: #6d28d9;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.simlab-drp-preset-btn:active {
+  transform: scale(0.94);
+}
+.simlab-drp-months {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.simlab-drp-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.simlab-drp-select-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.simlab-drp-select {
+  appearance: none;
+  border: 1px solid transparent;
+  background: #f8fafc;
+  color: #1e1b4b;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.simlab-drp-select:hover,
+.simlab-drp-select:focus-visible {
+  border-color: #c4b5fd;
+  background: #f5f3ff;
+  outline: none;
+}
+.simlab-drp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 2px;
+}
+.simlab-drp-grid.is-slide-next {
+  animation: simlabDrpSlideNext 210ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-drp-grid.is-slide-prev {
+  animation: simlabDrpSlidePrev 210ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes simlabDrpSlideNext {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes simlabDrpSlidePrev {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.simlab-drp-day {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 31px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 140ms ease;
+}
+.simlab-drp-day:hover:not(.is-start):not(.is-end) {
+  background: #ede9fe;
+  color: #4c1d95;
+  transform: scale(1.06);
+}
+.simlab-drp-day:active {
+  transform: scale(0.92);
+}
+.simlab-drp-day.is-outside {
+  color: #94a3b8;
+  opacity: 0.65;
+}
+.simlab-drp-day.is-today:not(.is-start):not(.is-end) {
+  box-shadow: inset 0 0 0 1.5px #8b5cf6;
+  color: #5b21b6;
+  font-weight: 700;
+}
+.simlab-drp-day.is-in-range {
+  background: #ede9fe;
+  color: #4c1d95;
+  border-radius: 0;
+}
+.simlab-drp-day.is-start,
+.simlab-drp-day.is-end {
+  background: #6d28d9;
+  color: #ffffff;
+  font-weight: 700;
+}
+.simlab-drp-day.is-just-picked {
+  animation: simlabDrpPop 230ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes simlabDrpPop {
+  0% { transform: scale(0.84); }
+  65% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.simlab-drp-day.is-start.has-range {
+  border-radius: 8px 0 0 8px;
+}
+.simlab-drp-day.is-end.has-range {
+  border-radius: 0 8px 8px 0;
+}
+.simlab-drp-day.is-start.is-end {
+  border-radius: 8px;
+}
+.simlab-drp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 11.5px;
+  color: #475569;
+}
+.simlab-drp-status {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.simlab-drp-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.simlab-drp-apply-btn {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 0;
+  background: #6d28d9;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-drp-apply-btn:hover:not(:disabled) { background: #5b21b6; transform: translateY(-1px); }
+.simlab-drp-apply-btn:active:not(:disabled) { transform: scale(0.95); }
+.simlab-drp-apply-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+/* Dark Mode for Date Range Picker */
+html.dark .simlab-drp-trigger {
+  background: #1f1f1f;
+  border-color: #383838;
+  color: #f8fafc;
+}
+html.dark .simlab-drp-trigger:hover {
+  border-color: #7c3aed;
+  background: #272727;
+}
+html.dark .simlab-drp-range-text { color: #f8fafc; }
+html.dark .simlab-drp-badge {
+  background: #2e1065;
+  color: #ddd6fe;
+}
+html.dark .simlab-drp-popover {
+  background: #181818;
+  border-color: #313131;
+  color: #f8fafc;
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.72);
+}
+html.dark .simlab-drp-presets,
+html.dark .simlab-drp-footer {
+  border-color: #2c2c2c;
+}
+html.dark .simlab-drp-preset-btn {
+  background: #242424;
+  border-color: #4c1d95;
+  color: #ddd6fe;
+}
+html.dark .simlab-drp-select {
+  background: #242424;
+  border-color: transparent;
+  color: #f8fafc;
+}
+html.dark .simlab-drp-select:hover,
+html.dark .simlab-drp-select:focus-visible {
+  border-color: #6d28d9;
+  background: #2c2c2c;
+}
+html.dark .simlab-drp-day { color: #e2e8f0; }
+html.dark .simlab-drp-day.is-outside { color: #64748b; }
+html.dark .simlab-drp-day.is-in-range {
+  background: #2e1065;
+  color: #ede9fe;
+}
+html.dark .simlab-drp-day:hover:not(.is-start):not(.is-end) {
+  background: #313131;
+  color: #ddd6fe;
+}
+html.dark .simlab-drp-footer { color: #94a3b8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .simlab-drp-popover,
+  .simlab-drp-grid.is-slide-next,
+  .simlab-drp-grid.is-slide-prev,
+  .simlab-drp-day.is-just-picked,
+  .simlab-drp-badge {
+    animation: none !important;
+    transition: opacity 100ms ease !important;
+  }
+}
+
+/* === SIMLAB FLOATING CHAT WIDGET (v6-20261221f) === */
+.simlab-chat-root {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9500;
+  font-family: inherit;
+}
+.simlab-chat-root.hidden {
+  display: none !important;
+}
+@media (max-width: 768px) {
+  .simlab-chat-root {
+    right: 14px;
+    bottom: 84px;
+  }
+}
+
+.simlab-chat-fab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 54px;
+  min-width: 54px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #6d28d9;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 32px -8px rgba(76, 29, 149, 0.48), 0 4px 12px -2px rgba(15, 23, 42, 0.16);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 220ms ease;
+}
+.simlab-chat-fab:hover {
+  background: #5b21b6;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 18px 38px -8px rgba(76, 29, 149, 0.56), 0 6px 14px -2px rgba(15, 23, 42, 0.18);
+}
+.simlab-chat-fab:active {
+  transform: scale(0.95);
+}
+.simlab-chat-fab:focus-visible {
+  outline: 2px solid #6d28d9;
+  outline-offset: 3px;
+}
+.simlab-chat-fab.has-unread::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid #8b5cf6;
+  opacity: 0;
+  pointer-events: none;
+  animation: simlabChatHalo 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes simlabChatHalo {
+  0% { transform: scale(0.96); opacity: 0.72; }
+  70% { transform: scale(1.16); opacity: 0; }
+  100% { transform: scale(1.16); opacity: 0; }
+}
+.simlab-chat-fab-ico-wrap {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.simlab-chat-fab-ico {
+  position: absolute;
+  inset: 0;
+  width: 22px;
+  height: 22px;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+.simlab-chat-fab-ico.is-close {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+.simlab-chat-fab[aria-expanded="true"] .simlab-chat-fab-ico.is-msg {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+.simlab-chat-fab[aria-expanded="true"] .simlab-chat-fab-ico.is-close {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+@media (max-width: 640px) {
+  .simlab-chat-fab {
+    width: 54px;
+    padding: 0;
+  }
+  .simlab-chat-fab-lbl {
+    display: none;
+  }
+}
+.simlab-chat-badge {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-chat-badge.hidden {
+  display: none !important;
+}
+
+/* Floating Panel */
+.simlab-chat-panel {
+  position: absolute;
+  right: 0;
+  bottom: 66px;
+  width: min(370px, calc(100vw - 24px));
+  height: min(510px, calc(100vh - 150px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 26px 56px -14px rgba(46, 16, 101, 0.28), 0 8px 20px -4px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-chat-panel.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.simlab-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 14px;
+  background: #4c1d95;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.simlab-chat-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.simlab-chat-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  cursor: pointer;
+}
+.simlab-chat-back:hover { background: rgba(255, 255, 255, 0.26); }
+.simlab-chat-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.simlab-chat-sub {
+  font-size: 11px;
+  color: #ddd6fe;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.simlab-chat-search-bar {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+  flex-shrink: 0;
+}
+.simlab-chat-search-input {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 12.5px;
+}
+.simlab-chat-search-input:focus {
+  outline: none;
+  border-color: #6d28d9;
+  box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.18);
+}
+.simlab-chat-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.simlab-chat-contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.simlab-chat-contact:hover {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+.simlab-chat-av {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #4c1d95;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.simlab-chat-cmeta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.simlab-chat-cname {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.simlab-chat-cpreview {
+  font-size: 11.5px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.simlab-chat-crole {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+.simlab-chat-unread-pill {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #6d28d9;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Message Bubbles */
+.simlab-chat-msg {
+  max-width: 82%;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  word-wrap: break-word;
+  animation: simlabMsgPop 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes simlabMsgPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.simlab-chat-msg.is-me {
+  align-self: flex-end;
+  background: #6d28d9;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+.simlab-chat-msg.is-them {
+  align-self: flex-start;
+  background: #f1f5f9;
+  color: #0f172a;
+  border-bottom-left-radius: 4px;
+}
+.simlab-chat-msg-time {
+  margin-top: 4px;
+  font-size: 10px;
+  opacity: 0.75;
+  text-align: right;
+}
+
+/* Composer */
+.simlab-chat-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+.simlab-chat-input {
+  flex: 1 1 auto;
+  min-height: 38px;
+  max-height: 92px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 13px;
+  resize: none;
+  line-height: 1.35;
+}
+.simlab-chat-input:focus {
+  outline: none;
+  border-color: #6d28d9;
+  background: #ffffff;
+}
+.simlab-chat-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 0;
+  background: #6d28d9;
+  color: #ffffff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.simlab-chat-send:hover { background: #5b21b6; transform: scale(1.04); }
+.simlab-chat-send:active { transform: scale(0.94); }
+
+/* Dark Mode for Floating Chat */
+html.dark .simlab-chat-badge { border-color: #181818; }
+html.dark .simlab-chat-panel {
+  background: #181818;
+  border-color: #313131;
+  color: #f8fafc;
+}
+html.dark .simlab-chat-search-bar,
+html.dark .simlab-chat-composer {
+  background: #1f1f1f;
+  border-color: #313131;
+}
+html.dark .simlab-chat-search-input,
+html.dark .simlab-chat-input {
+  background: #272727;
+  border-color: #383838;
+  color: #f8fafc;
+}
+html.dark .simlab-chat-contact:hover {
+  background: #272727;
+  border-color: #4c1d95;
+}
+html.dark .simlab-chat-cname { color: #f8fafc; }
+html.dark .simlab-chat-cpreview { color: #94a3b8; }
+html.dark .simlab-chat-crole { background: #272727; color: #cbd5e1; }
+html.dark .simlab-chat-msg.is-them { background: #272727; color: #f1f5f9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .simlab-chat-fab.has-unread::before,
+  .simlab-chat-msg {
+    animation: none !important;
+  }
+  .simlab-chat-fab,
+  .simlab-chat-panel,
+  .simlab-chat-fab-ico {
+    transition: opacity 100ms ease !important;
+  }
+}
+
+/* === SIMLAB CHAT 7-DAY RETENTION & PAGINATION (v6-20261221g) === */
+.simlab-chat-ttl-note {
+  font-size: 11px;
+  color: #64748b;
+  background: #f8fafc;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  padding: 6px 14px;
+  text-align: center;
+}
+.simlab-chat-load-more {
+  align-self: center;
+  margin-bottom: 4px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(109, 40, 217, 0.22);
+  background: #f5f3ff;
+  color: #5b21b6;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+.simlab-chat-load-more:hover { background: #ede9fe; transform: translateY(-1px); }
+.simlab-chat-send:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.simlab-chat-char-hint {
+  font-size: 10.5px;
+  color: #64748b;
+  padding: 0 14px 6px;
+  text-align: right;
+  background: #ffffff;
+}
+.simlab-chat-char-hint.is-near { color: #b45309; font-weight: 600; }
+html.dark .simlab-chat-ttl-note { background: #1f1f1f; color: #94a3b8; border-color: #313131; }
+html.dark .simlab-chat-load-more { background: #272727; color: #c4b5fd; border-color: #4c1d95; }
+html.dark .simlab-chat-load-more:hover { background: #312e81; }
+html.dark .simlab-chat-char-hint { background: #1f1f1f; color: #94a3b8; }
+
+/* === SIMLAB GLOBAL SMOOTH MOTION SYSTEM (v6-20261221i) === */
+html.simlab-motion-on .page-enter,
+html.simlab-motion-on .view-enter,
+html.simlab-motion-on .soft-reveal {
+  animation: simlabPageGlideIn 230ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes simlabPageGlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html.simlab-motion-on aside button,
+html.simlab-motion-on .scat-btn,
+html.simlab-motion-on #mobile-bottom-bar button {
+  transition: background-color 150ms ease, color 150ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+html.simlab-motion-on aside button:hover,
+html.simlab-motion-on .scat-btn:hover {
+  transform: translateX(2px);
+}
+html.simlab-motion-on aside button:active,
+html.simlab-motion-on .scat-btn:active,
+html.simlab-motion-on #mobile-bottom-bar button:active {
+  transform: scale(0.97);
+}
+
+html.simlab-motion-on main button:not(.simlab-drp-day):not(.simlab-dp-day):not(.simlab-chat-fab):active {
+  transform: scale(0.975);
+}
+
+html.simlab-motion-on .kpi-card,
+html.simlab-motion-on .simlab-card,
+html.simlab-motion-on .arc-expandable-card,
+html.simlab-motion-on #sc-quick-health-bar > button {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 180ms ease;
+}
+html.simlab-motion-on .kpi-card:hover,
+html.simlab-motion-on .simlab-card:hover,
+html.simlab-motion-on #sc-quick-health-bar > button:hover {
+  transform: translateY(-2px);
+}
+
+html.simlab-motion-on [role="dialog"]:not(.simlab-drp-popover):not(.simlab-dp-popover):not(.simlab-chat-panel) {
+  animation: simlabModalPopIn 210ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes simlabModalPopIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+html.simlab-motion-on table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+html.simlab-motion-on input:not([type="checkbox"]):not([type="radio"]),
+html.simlab-motion-on select,
+html.simlab-motion-on textarea {
+  transition: border-color 160ms ease, box-shadow 180ms ease, background-color 160ms ease;
+}
+
+html.simlab-motion-off *,
+html.simlab-motion-off *::before,
+html.simlab-motion-off *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.simlab-motion-on .page-enter,
+  html.simlab-motion-on .view-enter,
+  html.simlab-motion-on .soft-reveal,
+  html.simlab-motion-on [role="dialog"] {
+    animation: none !important;
+  }
+  html.simlab-motion-on aside button:hover,
+  html.simlab-motion-on .scat-btn:hover,
+  html.simlab-motion-on .kpi-card:hover,
+  html.simlab-motion-on .simlab-card:hover {
+    transform: none !important;
+  }
+}
+
+/* === SIMLAB WORKSPACE HEADER POLISH (v6-20261221l) === */
+#workspace-header.simlab-ws-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.05), 0 6px 20px -12px rgba(91, 33, 182, 0.16);
+}
+#workspace-header .simlab-role-switch-btn {
+  height: 38px;
+  min-height: 38px;
+  padding: 0 11px;
+  border-radius: 12px;
+}
+#workspace-header .simlab-hdr-ctrl:active,
+#workspace-header #open-my-profile-btn:active,
+#workspace-header #logout-btn:active {
+  transform: scale(0.96);
+}
+html.dark #workspace-header.simlab-ws-header {
+  background: rgba(24, 24, 24, 0.9) !important;
+  border-color: #2e2e2e !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html.dark #workspace-header #page-title { color: #f8fafc !important; }
+html.dark #workspace-header #page-subtitle { color: #94a3b8 !important; }
+html.dark #workspace-header .simlab-hdr-ctrl,
+html.dark #workspace-header #open-sidebar-btn,
+html.dark #workspace-header #open-my-profile-btn {
+  background: #242424 !important;
+  border-color: #383838 !important;
+  color: #e2e8f0 !important;
+}
+html.dark #workspace-header .simlab-hdr-ctrl:hover,
+html.dark #workspace-header #open-my-profile-btn:hover {
+  background: #2f2f2f !important;
+  border-color: #6d28d9 !important;
+  color: #ffffff !important;
+}
