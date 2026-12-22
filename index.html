@@ -88,9 +88,9 @@
             <span id="maint-overlay-eta" class="text-slate-600 dark:text-slate-300 font-medium">Estimasi selesai: ± 30 menit</span>
           </div>
 
-          <h1 id="maint-overlay-title" class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-unair-950 dark:text-white font-serif leading-[1.15] tracking-tight">
+          <h2 id="maint-overlay-title" class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-unair-950 dark:text-white font-serif leading-[1.15] tracking-tight">
             Sistem Sedang Dalam Pemeliharaan
-          </h1>
+          </h2>
 
           <p id="maint-overlay-msg" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
             Tim Laboran &amp; Pengelola SIMLAB Parasitologi Veteriner sedang melakukan pembaruan sistem dan optimalisasi layanan. Silakan kembali beberapa saat lagi.
@@ -108,7 +108,7 @@
           </div>
 
           <div class="pt-4 border-t border-purple-100 dark:border-purple-900/40 max-w-xl space-y-1">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Koordinasi Sampel &amp; Layanan Mendesak</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Koordinasi Sampel &amp; Layanan Mendesak</p>
             <p id="maint-overlay-contact" class="text-xs sm:text-sm font-semibold text-unair-800 dark:text-purple-200"></p>
             <p class="text-xs text-slate-500 dark:text-slate-400">Layanan operasional lab tetap berjalan Senin – Jumat, 08.00 – 15.00 WIB di Kampus MERR C Surabaya.</p>
           </div>
@@ -638,7 +638,7 @@
       <div class="pb-4 border-b border-purple-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <p class="text-xs font-bold uppercase tracking-widest text-unair-700 dark:text-purple-300" data-i18n="srv_kicker">Layanan Diagnosa Laboratorium</p>
-          <h1 class="text-2xl sm:text-4xl font-serif font-normal text-unair-950 dark:text-white mt-1" data-i18n="srv_title">Pelayanan Pemeriksaan Sampel</h1>
+          <h2 class="text-2xl sm:text-4xl font-serif font-normal text-unair-950 dark:text-white mt-1" data-i18n="srv_title">Pelayanan Pemeriksaan Sampel</h2>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1" data-i18n="srv_subtitle">Daftar tarif pemeriksaan parasitologi serta panduan SOP pengambilan, pengemasan, dan pengiriman sampel sesuai jenis spesimen.</p>
         </div>
         <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 shrink-0 w-full sm:w-auto">
@@ -664,7 +664,7 @@
               <p id="srv-tariff-note-display" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Nb : Pemeriksa dari luar UNAIR dikenakan biaya PPN 11%</p>
             </div>
             <div class="relative w-full md:w-64">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
               <input aria-label="Cari jenis pemeriksaan" type="text" id="srv-tariff-search" placeholder="Cari jenis pemeriksaan..." class="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1 focus:border-unair-600" />
             </div>
           </div>
@@ -710,7 +710,7 @@
   <div id="staff-view" class="hidden min-h-screen flex flex-col overflow-x-clip bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100">
     <header class="public-header-slot smart-navbar smart-navbar-dark sticky top-0 z-40 w-full px-3.5 sm:px-6 py-2.5 sm:py-3.5 backdrop-blur-md bg-gradient-to-r from-[#3b0764]/95 via-[#4c1d95]/95 to-[#6d28d9]/95 border-b border-white/15 shadow-md" data-active-page="staff"></header>
     <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
-      <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white pb-4 border-b border-slate-200 dark:border-slate-800" data-i18n="staff_page_title">Profil Staf Laboratorium</h1>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white pb-4 border-b border-slate-200 dark:border-slate-800" data-i18n="staff_page_title">Profil Staf Laboratorium</h2>
       <div id="staff-page-list" class="mt-8 space-y-8"></div>
     </main>
     <footer class="public-footer-slot mt-auto"></footer>
@@ -721,10 +721,10 @@
   <div id="info-view" class="hidden min-h-screen flex flex-col overflow-x-clip bg-unair-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
     <header class="public-header-slot smart-navbar smart-navbar-dark sticky top-0 z-40 w-full px-3.5 sm:px-6 py-2.5 sm:py-3.5 backdrop-blur-md bg-gradient-to-r from-[#3b0764]/95 via-[#4c1d95]/95 to-[#6d28d9]/95 border-b border-white/15 shadow-md" data-active-page="info"></header>
     <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
-      <h1 class="text-2xl sm:text-3xl font-bold text-unair-950 dark:text-white pb-4 border-b border-purple-200 dark:border-slate-800 flex items-center gap-2.5">
+      <h2 class="text-2xl sm:text-3xl font-bold text-unair-950 dark:text-white pb-4 border-b border-purple-200 dark:border-slate-800 flex items-center gap-2.5">
         <i data-lucide="info" class="w-6 h-6 text-unair-700"></i>
         <span data-i18n="info_page_title">Informasi</span>
-      </h1>
+      </h2>
 
       <section class="bg-white dark:bg-slate-900 rounded-2xl border border-purple-100 dark:border-purple-800/50 p-6 sm:p-8 shadow-sm space-y-4">
         <h2 class="font-bold text-lg text-unair-900 dark:text-purple-200 flex items-center gap-2">
@@ -788,9 +788,9 @@
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-8 space-y-4">
           <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300 font-sans">Arsitektur Layanan Digital • FKH UNAIR</p>
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal leading-tight tracking-tight">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal leading-tight tracking-tight">
             Ekosistem Terpadu <span class="text-purple-200">Laboratorium Parasitologi Veteriner</span>
-          </h1>
+          </h2>
           <div class="w-16 h-1 bg-amber-400 rounded-full"></div>
           <p class="text-sm sm:text-base text-purple-100/90 max-w-2xl leading-relaxed font-sans">
             Dari pengajuan riset, rotasi koas PPDH, peminjaman alat &amp; bahan bersatuan otomatis, hingga surat hasil pemeriksaan sampel PDF bertanda tangan digital dosen yang aman.
@@ -1126,9 +1126,9 @@
 
     <div class="order-2 lg:order-1 lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left text-white relative z-10 space-y-5">
       <div class="space-y-3">
-        <h1 class="text-3xl sm:text-4xl font-serif font-normal tracking-tight leading-tight">
+        <h2 class="text-3xl sm:text-4xl font-serif font-normal tracking-tight leading-tight">
           SIMLAB <span class="text-purple-200">Parasitologi Veteriner</span>
-        </h1>
+        </h2>
         <div class="w-14 h-1 bg-amber-400 rounded-full mx-auto lg:mx-0"></div>
         <p class="text-purple-100/90 text-sm sm:text-base max-w-md leading-relaxed">
           Sistem Informasi Manajemen Laboratorium terpadu untuk peminjaman alat, pengujian sampel parasit, inventaris reagen, dan jadwal praktikum/PPDH.
@@ -1284,16 +1284,16 @@
             <div>
               <label for="login-identifier" class="block text-xs font-semibold text-slate-700 mb-1.5">NIM / NIP atau Email</label>
               <div class="relative">
-                <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <i data-lucide="user" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                 <input type="text" id="login-identifier" required placeholder="Masukkan NIM / NIP atau Email Anda" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-unair-600 focus:ring-2 focus:ring-unair-200 outline-none text-sm transition" />
               </div>
             </div>
             <div>
               <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
               <div class="relative">
-                <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <i data-lucide="lock" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                 <input type="password" id="login-password" required placeholder="Masukkan password Anda" class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 focus:border-unair-600 focus:ring-2 focus:ring-unair-200 outline-none text-sm transition" />
-                <button type="button" id="toggle-login-pw" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-unair-700" title="Lihat Password">
+                <button type="button" id="toggle-login-pw" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-unair-700" title="Lihat Password">
                   <i data-lucide="eye" class="w-4 h-4"></i>
                 </button>
               </div>
@@ -1312,23 +1312,6 @@
               <span data-i18n="btn_signin">Masuk ke SIMLAB</span>
             </button>
           </form>
-          <div id="demo-accounts-box" class="mt-4 pt-4 border-t border-purple-100 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-unair-800 flex items-center gap-1.5">
-                <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-unair-700"></i>
-                <span>Akun Uji Coba (Demo 1-Klik)</span>
-              </span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-unair-50 text-unair-700 border border-purple-200">Aman • Sesi Lokal</span>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-              <button type="button" onclick="loginDemoAccount('pengelola')" class="px-2.5 py-2 rounded-xl border border-purple-200 bg-unair-50/80 hover:bg-unair-700 hover:text-white text-unair-900 text-[11px] font-bold transition text-left">Pengelola Lab</button>
-              <button type="button" onclick="loginDemoAccount('dosen')" class="px-2.5 py-2 rounded-xl border border-purple-200 bg-white hover:bg-unair-700 hover:text-white text-slate-700 text-[11px] font-bold transition text-left">Dosen / Peneliti</button>
-              <button type="button" onclick="loginDemoAccount('ppdh')" class="px-2.5 py-2 rounded-xl border border-purple-200 bg-white hover:bg-unair-700 hover:text-white text-slate-700 text-[11px] font-bold transition text-left">Mahasiswa PPDH</button>
-              <button type="button" onclick="loginDemoAccount('mahasiswa')" class="px-2.5 py-2 rounded-xl border border-purple-200 bg-white hover:bg-unair-700 hover:text-white text-slate-700 text-[11px] font-bold transition text-left">Mahasiswa S1-S3</button>
-              <button type="button" onclick="loginDemoAccount('umum')" class="px-2.5 py-2 rounded-xl border border-purple-200 bg-white hover:bg-unair-700 hover:text-white text-slate-700 text-[11px] font-bold transition text-left">Pengguna Umum</button>
-            </div>
-            <p class="text-[10px] text-slate-500 leading-relaxed">Klik peran di atas untuk langsung mencoba seluruh fitur tanpa login. Mode uji coba tidak mengubah database cloud Supabase.</p>
-          </div>
           <div id="quick-guest-footer" class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
             <span>Hanya ingin melihat informasi layanan lab?</span>
             <button type="button" id="quick-guest-btn" class="font-semibold text-unair-700 hover:text-unair-900 underline underline-offset-2">
@@ -1480,7 +1463,7 @@
           </button>
         </div>
         <div>
-          <h1 id="sidebar-app-name" class="font-bold text-sm leading-tight tracking-tight">SIMLAB Parasitologi</h1>
+          <span id="sidebar-app-name" class="font-bold text-sm leading-tight tracking-tight">SIMLAB Parasitologi</span>
           <p id="sidebar-app-inst" class="text-[11px] text-purple-300 leading-snug"><span data-i18n="hdr_faculty">Fakultas Kedokteran Hewan</span><br/><span data-i18n="hdr_univ">Universitas Airlangga</span></p>
         </div>
       </div>
@@ -1652,11 +1635,11 @@
               <div id="pengelola-role-switch-menu" class="simlab-role-switch-menu" role="menu" aria-label="Pilih peran pratinjau">
                 <div class="simlab-role-switch-title">Pratinjau Tampilan Peran</div>
                 <button type="button" class="simlab-role-option" role="menuitemradio" data-switch-role="pengelola"><span>Pengelola Lab (Asli)</span><span class="text-[10px] font-bold text-unair-700">Admin</span></button>
-                <button type="button" class="simlab-role-option" role="menuitemradio" data-switch-role="dosen"><span>Dosen</span><span class="text-[10px] text-slate-400">Akademik</span></button>
-                <button type="button" class="simlab-role-option" role="menuitemradio" data-switch-role="mahasiswa"><span>Mahasiswa Peneliti</span><span class="text-[10px] text-slate-400">Riset</span></button>
-                <button type="button" class="simlab-role-option" role="menuitemradio" data-switch-role="ppdh"><span>Mahasiswa PPDH (Koas)</span><span class="text-[10px] text-slate-400">Koas</span></button>
-                <button type="button" class="simlab-role-option" role="menuitemradio" data-switch-role="umum"><span>Umum (Pelayanan)</span><span class="text-[10px] text-slate-400">Sampel</span></button>
-                <button type="button" class="simlab-role-option" role="menuitemradio" data-switch-role="tamu"><span>Tamu / Asesor</span><span class="text-[10px] text-slate-400">Read-only</span></button>
+                <button type="button" class="simlab-role-option" role="menuitemradio" data-switch-role="dosen"><span>Dosen</span><span class="text-[10px] text-slate-500">Akademik</span></button>
+                <button type="button" class="simlab-role-option" role="menuitemradio" data-switch-role="mahasiswa"><span>Mahasiswa Peneliti</span><span class="text-[10px] text-slate-500">Riset</span></button>
+                <button type="button" class="simlab-role-option" role="menuitemradio" data-switch-role="ppdh"><span>Mahasiswa PPDH (Koas)</span><span class="text-[10px] text-slate-500">Koas</span></button>
+                <button type="button" class="simlab-role-option" role="menuitemradio" data-switch-role="umum"><span>Umum (Pelayanan)</span><span class="text-[10px] text-slate-500">Sampel</span></button>
+                <button type="button" class="simlab-role-option" role="menuitemradio" data-switch-role="tamu"><span>Tamu / Asesor</span><span class="text-[10px] text-slate-500">Read-only</span></button>
               </div>
             </div>
 
@@ -2244,8 +2227,8 @@
                 <input aria-label="Tanggal peminjaman alat" type="date" id="loan-date" required value="2026-12-14" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
               </div>
               <div>
-                <label for="loan-due-date" class="block text-xs font-semibold text-slate-400 mb-1">Target Tanggal Kembali (Nonaktif)</label>
-                <input type="text" id="loan-due-date" disabled readonly value="" placeholder="Tidak berlaku untuk area lab" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-sm cursor-not-allowed" />
+                <label for="loan-due-date" class="block text-xs font-semibold text-slate-500 mb-1">Target Tanggal Kembali (Nonaktif)</label>
+                <input type="text" id="loan-due-date" disabled readonly value="" placeholder="Tidak berlaku untuk area lab" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-500 text-sm cursor-not-allowed" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Waktu Pengambilan (Otomatis)</label>
@@ -2764,9 +2747,9 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-purple-100 shadow-sm">
             <div class="flex flex-wrap items-center gap-2.5 flex-1">
               <div class="relative flex-1 min-w-[200px] max-w-xs">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
                 <input type="text" id="sample-search" aria-label="Cari sampel berdasarkan kode, hewan, atau parasit" placeholder="Cari kode, hewan, atau parasit..." class="w-full pl-9 pr-9 py-2 rounded-xl border border-slate-200 text-sm focus:border-unair-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1" />
-                <button type="button" id="sample-search-clear-btn" onclick="clearScopedSearch('sample-search')" aria-label="Hapus pencarian sampel" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 transition">&times;</button>
+                <button type="button" id="sample-search-clear-btn" onclick="clearScopedSearch('sample-search')" aria-label="Hapus pencarian sampel" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 transition">&times;</button>
               </div>
               <select aria-label="Filter status pelayanan sampel" id="sample-filter" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:border-unair-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1">
                 <option value="all">Semua Status</option>
@@ -3104,9 +3087,9 @@
           <div class="bg-white rounded-2xl border border-purple-100 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2.5 flex-1">
               <div class="relative flex-1 min-w-[200px] max-w-xs">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
                 <input type="text" id="aset-search" aria-label="Cari aset berdasarkan kode, nama, atau lokasi" placeholder="Cari kode, nama aset, atau lokasi..." class="w-full pl-9 pr-9 py-2 rounded-xl border border-slate-200 text-sm focus:border-unair-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1" />
-                <button type="button" id="aset-search-clear-btn" onclick="clearScopedSearch('aset-search')" aria-label="Hapus pencarian aset" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 transition">&times;</button>
+                <button type="button" id="aset-search-clear-btn" onclick="clearScopedSearch('aset-search')" aria-label="Hapus pencarian aset" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 transition">&times;</button>
               </div>
               <select aria-label="Filter kondisi aset laboratorium" id="aset-filter" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:border-unair-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1">
                 <option value="all">Semua Kondisi</option>
@@ -3540,10 +3523,10 @@
 
             <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
               <div class="flex-1 relative">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                 <input type="text" id="tb-search" placeholder="Cari judul buku, penulis, takson, atau topik..." class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-[#5b21b6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1 text-xs sm:text-sm" aria-label="Cari textbook bacaan berdasarkan judul, penulis, takson, atau topik" />
               
-                <button type="button" id="tb-search-clear-btn" aria-label="Bersihkan pencarian textbook" onclick="clearTextbookSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                <button type="button" id="tb-search-clear-btn" aria-label="Bersihkan pencarian textbook" onclick="clearTextbookSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-slate-500 hover:text-slate-700 hover:bg-slate-100 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <select id="tb-cat-filter" aria-label="Filter Kategori" class="hidden">
@@ -4228,15 +4211,15 @@
 
               <div class="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-400">NIM / NIP / NIK</span>
+                  <span class="text-slate-500">NIM / NIP / NIK</span>
                   <span id="prof-card-idnum" class="font-semibold text-slate-800">-</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-400">Status / Jenjang</span>
+                  <span class="text-slate-500">Status / Jenjang</span>
                   <span id="prof-card-status" class="font-semibold text-slate-800">-</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-400">No. WhatsApp</span>
+                  <span class="text-slate-500">No. WhatsApp</span>
                   <span id="prof-card-wa" class="font-semibold text-slate-800">-</span>
                 </div>
               </div>
@@ -4415,9 +4398,9 @@
           <div class="flex flex-col lg:flex-row gap-5 items-start">
             <div class="w-full lg:w-72 shrink-0 bg-white rounded-2xl border border-purple-100 p-3.5 sm:p-4 shadow-soft-purple space-y-3 lg:sticky lg:top-20">
               <div class="relative">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                 <input type="text" id="settings-search" aria-label="Cari pengaturan sistem SIMLAB" placeholder="Cari pengaturan (TTD, animasi, menu...)" class="w-full min-h-[42px] pl-10 pr-9 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-unair-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1 transition" />
-                <button type="button" id="settings-search-clear-btn" onclick="clearScopedSearch('settings-search')" aria-label="Hapus pencarian pengaturan" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 transition">&times;</button>
+                <button type="button" id="settings-search-clear-btn" onclick="clearScopedSearch('settings-search')" aria-label="Hapus pencarian pengaturan" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 transition">&times;</button>
               </div>
               <nav id="settings-cat-nav" class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-y-auto lg:max-h-[64vh] pb-1 lg:pb-0 lg:pr-1 scrollbar-thin"></nav>
             </div>
@@ -4444,7 +4427,7 @@
     <div id="quick-search-card" class="w-full max-w-xl rounded-2xl bg-white border border-purple-200 shadow-2xl overflow-hidden">
       <div class="p-3.5 border-b border-purple-100 flex items-center gap-2.5 bg-unair-50/60">
         <i data-lucide="search" class="w-4 h-4 text-unair-700 shrink-0"></i>
-        <input aria-label="Cari menu, kode sampel, penelitian, alat lab, bahan, atau text book" type="text" id="quick-search-input" placeholder="Cari menu, kode sampel, penelitian, alat lab, bahan, atau text book..." class="flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1" />
+        <input aria-label="Cari menu, kode sampel, penelitian, alat lab, bahan, atau text book" type="text" id="quick-search-input" placeholder="Cari menu, kode sampel, penelitian, alat lab, bahan, atau text book..." class="flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1" />
         <button type="button" onclick="closeQuickSearch()" class="px-2 py-1 rounded-lg bg-white border border-purple-200 text-[11px] font-bold text-slate-600 hover:bg-purple-50">Esc</button>
       </div>
       <div id="quick-search-results" class="max-h-80 overflow-y-auto divide-y divide-slate-100 p-2 text-xs"></div>
@@ -4455,7 +4438,7 @@
     <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-purple-100 modal-pop">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-bold text-slate-900">Ajukan Uji Sampel Parasitologi</h3>
-        <button type="button" class="close-modal-btn text-slate-400 hover:text-slate-700" data-modal="sample-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Tutup dialog" type="button" class="close-modal-btn text-slate-500 hover:text-slate-700 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center" data-modal="sample-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="sample-form" class="space-y-3.5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
@@ -4499,7 +4482,7 @@
           <h3 class="font-bold text-slate-900">Penugasan &amp; Input Hasil Pemeriksaan Sampel</h3>
           <p id="upd-sample-meta" class="text-[11px] text-slate-500 mt-0.5">Kelola penugasan dosen pemeriksa, hasil identifikasi, dan lampiran foto PDF.</p>
         </div>
-        <button type="button" class="close-modal-btn text-slate-400 hover:text-slate-700" data-modal="update-sample-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Tutup dialog" type="button" class="close-modal-btn text-slate-500 hover:text-slate-700 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center" data-modal="update-sample-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="update-sample-form" class="space-y-3.5">
         <input type="hidden" id="upd-sample-id" />
@@ -4601,7 +4584,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-purple-100 modal-pop">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-bold text-slate-900">Pengembalian Alat Laboratorium</h3>
-        <button type="button" class="close-modal-btn text-slate-400 hover:text-slate-700" data-modal="return-loan-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Tutup dialog" type="button" class="close-modal-btn text-slate-500 hover:text-slate-700 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center" data-modal="return-loan-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="return-loan-form" class="space-y-3.5">
         <div>
@@ -4634,7 +4617,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-purple-100 modal-pop">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-bold text-slate-900">Tambah Alat Habis Pakai</h3>
-        <button type="button" class="close-modal-btn text-slate-400 hover:text-slate-700" data-modal="add-bhp-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Tutup dialog" type="button" class="close-modal-btn text-slate-500 hover:text-slate-700 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center" data-modal="add-bhp-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="add-bhp-form" class="space-y-3.5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-xl bg-unair-50/70 border border-purple-100">
@@ -4824,7 +4807,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-purple-100 modal-pop">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-bold text-slate-900">Tambah Bahan Kimia &amp; Reagen</h3>
-        <button type="button" class="close-modal-btn text-slate-400 hover:text-slate-700" data-modal="add-kimia-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Tutup dialog" type="button" class="close-modal-btn text-slate-500 hover:text-slate-700 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center" data-modal="add-kimia-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="add-kimia-form" class="space-y-3.5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-xl bg-unair-50/70 border border-purple-100">
@@ -4902,7 +4885,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-purple-100 modal-pop">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-bold text-slate-900">Tambah Aset Laboratorium</h3>
-        <button type="button" class="close-modal-btn text-slate-400 hover:text-slate-700" data-modal="add-aset-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Tutup dialog" type="button" class="close-modal-btn text-slate-500 hover:text-slate-700 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center" data-modal="add-aset-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="add-aset-form" class="space-y-3.5">
         <div class="grid grid-cols-2 gap-3">
@@ -4980,7 +4963,7 @@
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full shadow-2xl border border-purple-200 dark:border-purple-800 p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-purple-100 dark:border-slate-800 pb-3">
         <h3 id="opt-link-modal-title" class="text-base font-bold text-slate-900 dark:text-white">Atur Link Google Drive Optilab</h3>
-        <button type="button" onclick="document.getElementById('optilab-link-modal').classList.add('hidden')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 hover:bg-rose-100">
+        <button aria-label="Tutup dialog" type="button" onclick="document.getElementById('optilab-link-modal').classList.add('hidden')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 hover:bg-rose-100 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -5013,7 +4996,7 @@
           <span id="opt-tut-badge" class="px-2.5 py-0.5 rounded-full bg-unair-100 text-unair-800 text-[11px] font-bold"></span>
           <h3 id="opt-tut-title" class="text-lg font-bold text-slate-900 dark:text-white mt-1"></h3>
         </div>
-        <button type="button" onclick="document.getElementById('optilab-tutorial-modal').classList.add('hidden')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 hover:bg-rose-100">
+        <button aria-label="Tutup dialog" type="button" onclick="document.getElementById('optilab-tutorial-modal').classList.add('hidden')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 hover:bg-rose-100 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -5029,7 +5012,7 @@
           <span id="agm-badge" class="px-2.5 py-0.5 rounded-full bg-unair-100 text-unair-800 text-[11px] font-bold">Agenda</span>
           <h3 id="agm-title" class="text-lg font-bold text-slate-900 dark:text-white mt-2">Judul</h3>
         </div>
-        <button type="button" id="agm-close-btn" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 text-slate-600 dark:text-slate-300">
+        <button aria-label="Tutup dialog" type="button" id="agm-close-btn" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 text-slate-600 dark:text-slate-300 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -5088,7 +5071,7 @@
             <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
             <span>Word</span>
           </button>
-          <button type="button" id="nr-close-btn" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 text-slate-600 dark:text-slate-300">
+          <button aria-label="Tutup dialog" type="button" id="nr-close-btn" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 text-slate-600 dark:text-slate-300 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -5114,7 +5097,7 @@
         <h3 class="text-xl font-serif font-normal text-slate-900 dark:text-white">Arsip Berita Terkini</h3>
         <div class="flex items-center gap-2">
           <input aria-label="Cari berita" type="text" id="na-search" placeholder="Cari berita..." class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unair-600 focus-visible:ring-offset-1 focus:border-unair-600" />
-          <button type="button" id="na-close-btn" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 text-slate-600 dark:text-slate-300">
+          <button aria-label="Tutup dialog" type="button" id="na-close-btn" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 text-slate-600 dark:text-slate-300 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -5219,7 +5202,7 @@
             <p class="text-[11px] text-slate-500">Pemulihan akses akun SIMLAB Parasitologi</p>
           </div>
         </div>
-        <button type="button" class="close-modal-btn p-1.5 rounded-lg hover:bg-slate-100 text-slate-400" data-modal="forgot-password-modal">
+        <button aria-label="Tutup dialog" type="button" class="close-modal-btn p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center" data-modal="forgot-password-modal">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -5251,7 +5234,7 @@
             <p class="text-[11px] text-slate-500">Verifikasi pemulihan akun berhasil</p>
           </div>
         </div>
-        <button type="button" class="close-modal-btn p-1.5 rounded-lg hover:bg-slate-100 text-slate-400" data-modal="reset-password-modal">
+        <button aria-label="Tutup dialog" type="button" class="close-modal-btn p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center" data-modal="reset-password-modal">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -5284,7 +5267,7 @@
             <p id="change-pw-user-label" class="text-[11px] text-slate-500">Perbarui kata sandi akun Anda secara berkala</p>
           </div>
         </div>
-        <button type="button" class="close-modal-btn p-1.5 rounded-lg hover:bg-slate-100 text-slate-400" data-modal="change-password-modal">
+        <button aria-label="Tutup dialog" type="button" class="close-modal-btn p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center" data-modal="change-password-modal">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'simlab-paravet-v6-20261221o';
+const CACHE_NAME = 'simlab-paravet-v6-20261221q';
 const SHELL_ASSETS = [
   './',
   './index.html',
