@@ -705,14 +705,13 @@
         enabled: true,
         badge: 'SOP Settings Center',
         title: 'SOP Settings Center & Sinkronisasi Cloud (Khusus Pengelola)',
-        summary: 'Panduan mengelola seluruh kategori pengaturan global SIMLAB (Profil Lab, Beranda & Alur Cepat, SOP Tiap Menu, Tarif, Dokumen, Hak Akses, Keamanan & Akun Uji Coba) dan menyimpannya ke cloud.',
+        summary: 'Panduan mengelola seluruh kategori pengaturan global SIMLAB (Profil Lab, Beranda & Alur Cepat, SOP Tiap Menu, Tarif, Dokumen, Hak Akses & Keamanan) dan menyimpannya ke cloud.',
         steps: [
           { title: 'Pilih Kategori Pengaturan di Panel Kiri', desc: 'Pilih kategori yang ingin diubah, termasuk "Beranda, Agenda & Pengumuman" (untuk Alur Cepat 3 Langkah), "SOP & Panduan Tiap Menu" (untuk mengedit seluruh 16 SOP menu), "Tarif & SOP Pelayanan Sampel", hingga "Keamanan, Maintenance & Cloud".' },
           { title: 'Edit Pengaturan dengan Aman Tanpa Takut Ter-reset', desc: 'Selama Anda mengisi atau mengedit kolom di Settings Center, sistem otomatis menandai form aktif sehingga sinkronisasi latar belakang tidak akan menimpa ketikan Anda.' },
           { title: 'Klik "Simpan Perubahan" untuk Sinkronisasi Cloud', desc: 'Setelah selesai mengubah pengaturan, klik tombol "Simpan Perubahan" di bagian bawah agar seluruh konfigurasi tersimpan ke Supabase cloud dan langsung aktif bagi seluruh pengguna (gunakan "Batal" untuk membatalkan atau "Reset Default" bila perlu).' }
         ],
         tips: [
-          'Pada sesi Akun Uji Coba (Demo), perubahan di Settings Center hanya berlaku lokal di sesi demo dan tidak mengubah database cloud produksi.'
         ]
       }
     };
@@ -1635,7 +1634,7 @@
         },
         security: {
           enableAuthentication: true,
-          showDemoAccounts: true,
+          showDemoAccounts: false,
           sessionTimeoutMin: 60,
           minPasswordLen: 6,
           maintenanceMode: false,
@@ -2134,21 +2133,9 @@
     document.getElementById('guest-enter-btn').addEventListener('click', enterAsGuest);
     document.getElementById('quick-guest-btn').addEventListener('click', enterAsGuest);
 
-    const DEMO_ACCOUNTS = {
-      pengelola: { id: 'demo-pengelola', isDemo: true, role: 'pengelola', name: 'Demo Pengelola Lab', idNum: '198901012015041001', email: 'demo.pengelola@simlab.local', status: 'Pengelola Laboratorium', prodi: 'Divisi Parasitologi Veteriner', campus: 'FKH Universitas Airlangga', phone: '081200000001' },
-      dosen: { id: 'demo-dosen', isDemo: true, role: 'dosen', name: 'Dr. Demo Dosen, drh., M.Si.', idNum: '198205122008121002', email: 'demo.dosen@simlab.local', status: 'Dosen', prodi: 'Kedokteran Hewan', campus: 'FKH Universitas Airlangga', phone: '081200000002' },
-      ppdh: { id: 'demo-ppdh', isDemo: true, role: 'ppdh', name: 'Demo Mahasiswa PPDH', idNum: '161241001', email: 'demo.ppdh@simlab.local', status: 'PPDH', prodi: 'Profesi Dokter Hewan', campus: 'FKH Universitas Airlangga', phone: '081200000003' },
-      mahasiswa: { id: 'demo-mahasiswa', isDemo: true, role: 'mahasiswa', name: 'Demo Mahasiswa Peneliti', idNum: '161211045', email: 'demo.mahasiswa@simlab.local', status: 'S1', prodi: 'Kedokteran Hewan', campus: 'FKH Universitas Airlangga', phone: '081200000004' },
-      umum: { id: 'demo-umum', isDemo: true, role: 'umum', name: 'Demo Pengguna Umum', idNum: 'UMUM-DEMO-01', email: 'demo.umum@simlab.local', status: 'Eksternal / Umum', prodi: 'Klinik Hewan Mitra', campus: 'Surabaya', phone: '081200000005' }
-    };
-
-    function loginDemoAccount(role) {
-      const acc = DEMO_ACCOUNTS[role];
-      if (!acc) return;
-      runWithShortLoader('onLogin', async () => {
-        enterWorkspace(Object.assign({}, acc));
-        showToast(`Masuk sebagai ${acc.name} (Mode Uji Coba). Data cloud tetap aman.`, 'info');
-      }, `Membuka sesi uji coba ${acc.name}...`);
+    const DEMO_ACCOUNTS = {};
+    function loginDemoAccount() {
+      if (typeof showToast === 'function') showToast('Akun uji coba telah dinonaktifkan pada versi produksi. Silakan masuk menggunakan akun resmi.', 'info');
     }
     window.loginDemoAccount = loginDemoAccount;
 
@@ -3071,10 +3058,10 @@
         const thirdVal = roleId === 'umum' ? 'Pengirim Sampel' : (currentUser.idNum || 'Asesor');
         const roleDisp = roleId === 'tamu' ? 'Asesor Akreditasi' : roleId === 'mahasiswa' ? 'Peneliti' : currentUser.role;
         infoGrid.innerHTML = `
-          <div><p class="text-[11px] text-slate-400">Pengguna</p><p class="font-bold text-slate-800 truncate">${currentUser.name}</p></div>
-          <div><p class="text-[11px] text-slate-400">Peran</p><p class="font-bold text-unair-800 capitalize">${roleDisp}</p></div>
-          <div><p class="text-[11px] text-slate-400">${thirdLbl}</p><p class="font-mono font-semibold text-slate-700 truncate">${thirdVal}</p></div>
-          <div><p class="text-[11px] text-slate-400">Kepatuhan K3</p><p class="font-bold text-emerald-600">100% Aman</p></div>
+          <div><p class="text-[11px] text-slate-500">Pengguna</p><p class="font-bold text-slate-800 truncate">${currentUser.name}</p></div>
+          <div><p class="text-[11px] text-slate-500">Peran</p><p class="font-bold text-unair-800 capitalize">${roleDisp}</p></div>
+          <div><p class="text-[11px] text-slate-500">${thirdLbl}</p><p class="font-mono font-semibold text-slate-700 truncate">${thirdVal}</p></div>
+          <div><p class="text-[11px] text-slate-500">Kepatuhan K3</p><p class="font-bold text-emerald-600">100% Aman</p></div>
         `;
       }
 
@@ -3127,7 +3114,7 @@
             <span class="w-2 h-2 rounded-full bg-unair-600 shrink-0"></span>
             <p class="text-slate-800 font-medium truncate">${a.text}</p>
           </div>
-          <span class="text-[11px] text-slate-400 shrink-0">${a.time}</span>
+          <span class="text-[11px] text-slate-500 shrink-0">${a.time}</span>
         </div>
       `).join('');
 
@@ -3194,12 +3181,12 @@
                     <button type="button" onclick="openAgendaModal('announcement', '${escHtml(an.id)}')" class="group w-full text-left p-2.5 rounded-xl bg-slate-50/90 hover:bg-unair-50 border border-purple-100/90 hover:border-purple-300 transition-colors block">
                       <div class="flex items-center justify-between gap-2 mb-1">
                         <span class="px-1.5 py-0.5 rounded-md text-[9px] font-bold ${pCls}">${an.priority || 'Info'}</span>
-                        <span class="text-[10px] text-slate-400 flex items-center gap-1">${an.date || '-'} <i data-lucide="chevron-right" class="w-3 h-3 text-slate-300 group-hover:text-unair-700 transition-colors"></i></span>
+                        <span class="text-[10px] text-slate-500 flex items-center gap-1">${an.date || '-'} <i data-lucide="chevron-right" class="w-3 h-3 text-slate-300 group-hover:text-unair-700 transition-colors"></i></span>
                       </div>
                       <p class="text-xs font-semibold text-slate-800 group-hover:text-unair-900 line-clamp-2">${an.title || 'Pengumuman'}</p>
                     </button>
                   `;
-                }).join('') : '<p class="text-[11px] text-slate-400 italic py-2 text-center">Belum ada pengumuman terbaru.</p>'}
+                }).join('') : '<p class="text-[11px] text-slate-600 italic py-2 text-center">Belum ada pengumuman terbaru.</p>'}
               </div>
             </div>
           `;
@@ -3261,7 +3248,7 @@
             railCards.push(`
               <div class="rounded-2xl bg-white border border-purple-100 p-5 text-slate-900 space-y-2.5 shadow-lg">
                 <p class="text-xs font-bold text-slate-900">Jadwal Lab Terdekat</p>
-                ${nextPlace ? `<div class="p-2.5 rounded-xl bg-unair-50/70 border border-purple-100 text-xs"><p class="font-semibold text-slate-800 truncate">${nextPlace.activity}</p><p class="text-[11px] text-slate-500 truncate">${nextPlace.room} • ${nextPlace.time}</p></div>` : '<p class="text-[11px] text-slate-400 italic">Belum ada jadwal ruang lab.</p>'}
+                ${nextPlace ? `<div class="p-2.5 rounded-xl bg-unair-50/70 border border-purple-100 text-xs"><p class="font-semibold text-slate-800 truncate">${nextPlace.activity}</p><p class="text-[11px] text-slate-500 truncate">${nextPlace.room} • ${nextPlace.time}</p></div>` : '<p class="text-[11px] text-slate-600 italic">Belum ada jadwal ruang lab.</p>'}
               </div>
             `);
           }
@@ -3350,7 +3337,7 @@
                       <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stCls}">${isToday ? 'Hari Ini' : escHtml(p.status)}</span>
                     </div>
                   </div>`;
-                }).join('') : '<p class="text-xs text-slate-400 italic py-2">Belum ada jadwal penggunaan lab tercatat.</p>'}
+                }).join('') : '<p class="text-xs text-slate-600 italic py-2">Belum ada jadwal penggunaan lab tercatat.</p>'}
               </div>
             </div>
           `);
@@ -3373,7 +3360,7 @@
                     <div class="min-w-0"><p class="font-semibold text-slate-800 truncate">${tb.title}</p><p class="text-[11px] text-slate-500 truncate">${tb.author || 'Tim Parasitologi'} • ${tb.category || 'Referensi'}</p></div>
                     <span class="px-2 py-0.5 rounded-full bg-unair-100 text-unair-800 text-[10px] font-bold shrink-0">PDF</span>
                   </div>
-                `).join('') : '<p class="text-xs text-slate-400 italic py-2">Belum ada Text Book diunggah.</p>'}
+                `).join('') : '<p class="text-xs text-slate-600 italic py-2">Belum ada Text Book diunggah.</p>'}
               </div>
             </div>
           `);
@@ -3395,7 +3382,7 @@
                   <div class="p-2.5 rounded-xl bg-white border border-purple-100 flex items-center justify-between gap-2 text-xs">
                     <div class="min-w-0"><p class="font-semibold text-slate-800 truncate">${n.title}</p><p class="text-[11px] text-slate-500 truncate">${n.category || 'Berita Lab'} • ${n.date || '-'}</p></div>
                   </div>
-                `).join('') : '<p class="text-xs text-slate-400 italic py-2">Belum ada berita dipublikasikan.</p>'}
+                `).join('') : '<p class="text-xs text-slate-600 italic py-2">Belum ada berita dipublikasikan.</p>'}
               </div>
             </div>
           `);
@@ -3425,7 +3412,7 @@
                     <div class="min-w-0"><p class="font-semibold text-slate-800 truncate">${s.code || s.id} • ${s.animal || 'Sampel'} (${s.sampleType || '-'})</p><p class="text-[11px] text-slate-500 truncate">${s.method || '-'}</p></div>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${stCls}">${s.status}</span>
                   </div>`;
-                }).join('') : '<p class="text-xs text-slate-400 italic py-2">Belum ada pengajuan sampel pemeriksaan.</p>'}
+                }).join('') : '<p class="text-xs text-slate-600 italic py-2">Belum ada pengajuan sampel pemeriksaan.</p>'}
               </div>
             </div>
           `);
@@ -4177,11 +4164,11 @@
 
         return `
           <tr class="hover:bg-unair-50/40">
-            <td class="py-3 px-4"><p class="font-semibold text-slate-900">${escHtml(r.name)}</p><p class="text-xs text-slate-500">${escHtml(r.nim)} • ${escHtml(r.level || 'Peneliti')}</p>${r.hp ? `<p class="text-[11px] text-slate-400">${escHtml(r.hp)}</p>` : ''}</td>
+            <td class="py-3 px-4"><p class="font-semibold text-slate-900">${escHtml(r.name)}</p><p class="text-xs text-slate-500">${escHtml(r.nim)} • ${escHtml(r.level || 'Peneliti')}</p>${r.hp ? `<p class="text-[11px] text-slate-500">${escHtml(r.hp)}</p>` : ''}</td>
             <td class="py-3 px-4 text-xs font-medium text-slate-800 max-w-xs"><p>${escHtml(r.title)}</p>${docBadge}</td>
             <td class="py-3 px-4 text-xs text-slate-600"><p>${escHtml(r.advisor)}</p><p class="text-unair-700 font-semibold">${escHtml(r.period)}</p></td>
             <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${badge}">${escHtml(r.status)}</span></td>
-            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">${actionBtns.join('') || '<span class="text-xs text-slate-400">-</span>'}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">${actionBtns.join('') || '<span class="text-xs text-slate-500">-</span>'}</td>
           </tr>
         `;
       }).join('');
@@ -4394,7 +4381,7 @@
       const requestPlaces = (appState.places || []).filter(p => !p.isOfficialSchedule);
       document.getElementById('places-tbody').innerHTML = requestPlaces.length ? requestPlaces.map(p => {
         const badge = p.status === 'Disetujui' ? 'bg-emerald-100 text-emerald-800' : p.status === 'Ditolak' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800';
-        const act = isPengelola ? `<td class="py-3 px-4 text-right whitespace-nowrap space-x-1">${p.status === 'Menunggu' ? `<button type="button" onclick="updatePlaceStatus('${escHtml(p.id)}','Disetujui')" class="px-2.5 py-1 rounded-lg bg-unair-700 hover:bg-unair-800 text-white text-xs font-semibold">Setujui</button><button type="button" onclick="updatePlaceStatus('${escHtml(p.id)}','Ditolak')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold">Tolak</button>` : '<span class="text-xs text-slate-400 mr-1">Selesai</span>'}<button type="button" onclick="deletePlaceLog('${escHtml(p.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition" title="Hapus data peminjaman tempat">Hapus</button></td>` : '';
+        const act = isPengelola ? `<td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">${p.status === 'Menunggu' ? `<button type="button" onclick="updatePlaceStatus('${escHtml(p.id)}','Disetujui')" class="min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg bg-unair-700 hover:bg-unair-800 text-white text-xs font-semibold transition">Setujui</button><button type="button" onclick="updatePlaceStatus('${escHtml(p.id)}','Ditolak')" class="min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">Tolak</button>` : '<span class="text-xs text-slate-500 mr-1">Selesai</span>'}<button type="button" onclick="deletePlaceLog('${escHtml(p.id)}')" class="min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition" title="Hapus data peminjaman tempat">Hapus</button></td>` : '';
         const safeUrl = /^https?:\/\//i.test(String(p.docUrl || '')) ? escHtml(p.docUrl) : '';
         const docCell = safeUrl
           ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-unair-50 border border-unair-200 text-xs font-medium text-unair-800 underline">${escHtml(p.docName || 'Buka Dokumen')}</a>`
@@ -4408,7 +4395,7 @@
             ${act}
           </tr>
         `;
-      }).join('') : `<tr><td colspan="${isPengelola ? 5 : 4}" class="py-6 px-4 text-center text-xs text-slate-400 italic">Belum ada pengajuan peminjaman tempat dari pengguna.</td></tr>`;
+      }).join('') : `<tr><td colspan="${isPengelola ? 5 : 4}" class="py-6 px-4 text-center text-xs text-slate-600 italic">Belum ada pengajuan peminjaman tempat dari pengguna.</td></tr>`;
       if (typeof window.simlabRenderLabScheduleBoard === 'function') window.simlabRenderLabScheduleBoard();
     }
     window.deletePlaceLog = async function(id) {
@@ -4447,11 +4434,16 @@
     document.getElementById('place-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (currentUser && currentUser.role === 'tamu') { showToast('Tamu tidak dapat mengajukan peminjaman tempat.', 'warning'); return; }
+      const placeErrEl = document.getElementById('place-form-error');
       const fileInput = document.getElementById('place-doc');
       if (!validatePdfMax5Mb(fileInput, document.getElementById('place-doc-preview'), 'Belum ada file dipilih (Wajib PDF, maks. 5 MB)')) {
-        if (!fileInput.files || !fileInput.files[0]) showToast('Silakan unggah dokumen ijin dalam format PDF (maks. 5 MB).', 'warning');
+        const msg = 'Silakan unggah dokumen ijin dalam format PDF (maks. 5 MB).';
+        if (placeErrEl) { placeErrEl.textContent = msg; placeErrEl.classList.remove('hidden'); }
+        if (fileInput) fileInput.focus();
+        if (!fileInput.files || !fileInput.files[0]) showToast(msg, 'warning');
         return;
       }
+      if (placeErrEl) { placeErrEl.textContent = ''; placeErrEl.classList.add('hidden'); }
       const fileObj = fileInput.files[0];
       const docName = fileObj.name;
       let docUrl = '';
@@ -4623,7 +4615,7 @@
           } else if (l.status === 'Disetujui') {
             btns = `<button type="button" onclick="openReturnLoanModal('${escHtml(rowId)}')" class="px-2.5 py-1 rounded-lg bg-unair-700 hover:bg-unair-800 text-white text-xs font-semibold">Kembali</button>`;
           } else {
-            btns = `<span class="text-xs text-slate-400">${l.status === 'Selesai' ? 'Sudah Kembali' : escHtml(l.status)}</span>`;
+            btns = `<span class="text-xs text-slate-500">${l.status === 'Selesai' ? 'Sudah Kembali' : escHtml(l.status)}</span>`;
           }
           if (isPengelola) {
             btns += ` <button type="button" onclick="deleteLoanLog('${escHtml(rowId)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition" title="Hapus data logbook ini">Hapus</button>`;
@@ -4635,7 +4627,7 @@
           <tr class="hover:bg-unair-50/40">
             <td class="py-3 px-4"><p class="font-semibold text-slate-900">${escHtml(l.borrower)}</p><p class="text-xs text-slate-500">${escHtml(l.roleLabel)}</p>${areaBadge}</td>
             <td class="py-3 px-4"><p class="font-medium">${escHtml(l.equipName)}</p><p class="text-xs text-unair-700 font-semibold">${escHtml(l.qty)} unit</p>${sampleBadge}${initCondInfo}</td>
-            <td class="py-3 px-4 text-xs space-y-0.5"><p class="font-semibold text-unair-800">Ambil: ${escHtml(l.pickupTime || l.date)}</p><p class="font-semibold ${l.returnedAt ? 'text-emerald-700' : 'text-slate-400'}">Kembali: ${escHtml(l.returnedAt || 'Belum dikembalikan')}</p>${dueBadge}<p class="text-slate-500 pt-0.5">${escHtml(l.purpose)}</p>${docInfo}${retDocInfo}</td>
+            <td class="py-3 px-4 text-xs space-y-0.5"><p class="font-semibold text-unair-800">Ambil: ${escHtml(l.pickupTime || l.date)}</p><p class="font-semibold ${l.returnedAt ? 'text-emerald-700' : 'text-slate-500'}">Kembali: ${escHtml(l.returnedAt || 'Belum dikembalikan')}</p>${dueBadge}<p class="text-slate-500 pt-0.5">${escHtml(l.purpose)}</p>${docInfo}${retDocInfo}</td>
             <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${bc[l.status] || 'bg-slate-100 text-slate-700'}">${escHtml(l.status)}</span>${finalCondInfo}</td>
             ${actCell}
           </tr>
@@ -4981,7 +4973,7 @@
       const list = kind === 'bhp' ? appState.consumables : appState.reagents;
       const item = list.find(x => x.id === sel.value);
       if (!item) {
-        infoEl.innerHTML = '<span class="text-slate-400">Pilih item untuk melihat keterangan kepemilikan &amp; satuan stok.</span>';
+        infoEl.innerHTML = '<span class="text-slate-500">Pilih item untuk melihat keterangan kepemilikan &amp; satuan stok.</span>';
         if (unitEl) unitEl.value = '-';
         return;
       }
@@ -5071,7 +5063,7 @@
             else if (pages[pages.length - 1] !== '...') pages.push('...');
           }
           const pageBtns = pages.map(p => p === '...'
-            ? '<span class="px-1.5 text-xs text-slate-400">...</span>'
+            ? '<span class="px-1.5 text-xs text-slate-500">...</span>'
             : `<button type="button" onclick="setTablePage('${key}', ${p})" class="min-w-[32px] h-8 px-2 rounded-lg text-xs font-bold transition ${p === st.page ? 'bg-unair-700 text-white shadow-sm' : 'bg-white border border-purple-200 text-slate-700 hover:bg-unair-50'}">${p}</button>`
           ).join('');
           wrap.innerHTML = `
@@ -5135,7 +5127,7 @@
         const edBtn = (canEditGlobal || allowManage) ? `<button type="button" onclick="setStockExpiredDate('bhp','${c.id}')" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold" title="Atur Tanggal Kedaluwarsa">ED</button>` : '';
         const editBtns = (canEditGlobal || allowManage) ? `<div class="inline-flex items-center gap-1"><input type="number" min="0" step="any" value="${c.stock}" aria-label="Input angka stok ${escHtml(c.name)}" onkeydown="if(event.key==='Enter'){event.preventDefault();setExactStock('bhp','${c.id}',this.value);}" class="w-20 min-h-[36px] px-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-bold text-center" /><button type="button" onclick="setExactStock('bhp','${c.id}',this.previousElementSibling.value)" class="min-h-[36px] px-2.5 rounded-lg bg-unair-700 hover:bg-unair-800 text-white text-xs font-semibold">Set</button><button type="button" onclick="adjustBhp('${c.id}', -1)" class="min-w-[36px] min-h-[36px] rounded-lg bg-slate-100 hover:bg-slate-200 font-bold">-</button><button type="button" onclick="adjustBhp('${c.id}', 1)" class="min-w-[36px] min-h-[36px] rounded-lg bg-unair-100 hover:bg-unair-200 font-bold text-unair-800">+</button>${edBtn}</div>` : '';
         const delBtn = (canDeleteGlobal || allowManage) ? `<button type="button" onclick="deleteBhp('${c.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold">Hapus</button>` : '';
-        const act = hasAction ? `<td class="py-3 px-4 text-right whitespace-nowrap space-x-1">${(editBtns || delBtn) ? editBtns + delBtn : '<span class="text-[11px] text-slate-400">Milik Lab</span>'}</td>` : '';
+        const act = hasAction ? `<td class="py-3 px-4 text-right whitespace-nowrap space-x-1">${(editBtns || delBtn) ? editBtns + delBtn : '<span class="text-[11px] text-slate-500">Milik Lab</span>'}</td>` : '';
         return `<tr class="hover:bg-unair-50/40"><td class="py-3 px-4 font-semibold text-slate-900"><div>${escHtml(c.name)}</div>${expInfo.badgeHtml}</td><td class="py-3 px-4 text-xs font-semibold text-slate-800">${escHtml(c.brand || '-')}</td><td class="py-3 px-4 text-xs text-slate-600 max-w-xs">${escHtml(c.spec || '-')}</td><td class="py-3 px-4">${getOwnershipBadgeHtml(c)}</td><td class="py-3 px-4 text-xs text-slate-600">${escHtml(c.location)}</td><td class="py-3 px-4 text-xs font-semibold text-unair-700">${taken} ${escHtml(c.unit)}</td><td class="py-3 px-4"><span class="font-bold ${low ? 'text-rose-600' : 'text-emerald-700'}">${c.stock} ${escHtml(c.unit)}</span>${statusBadge}</td>${act}</tr>`;
       }).join('') : `<tr><td colspan="${hasAction ? 8 : 7}" class="py-6 text-center text-xs text-slate-500">Belum ada data alat habis pakai.</td></tr>`;
 
@@ -5153,7 +5145,7 @@
         const edBtn = (canEditGlobal || allowManage) ? `<button type="button" onclick="setStockExpiredDate('kimia','${r.id}')" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold" title="Atur Tanggal Kedaluwarsa">ED</button>` : '';
         const editBtns = (canEditGlobal || allowManage) ? `<div class="inline-flex items-center gap-1"><input type="number" min="0" step="any" value="${r.stock}" aria-label="Input angka stok ${escHtml(r.name)}" onkeydown="if(event.key==='Enter'){event.preventDefault();setExactStock('kimia','${r.id}',this.value);}" class="w-20 min-h-[36px] px-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-bold text-center" /><button type="button" onclick="setExactStock('kimia','${r.id}',this.previousElementSibling.value)" class="min-h-[36px] px-2.5 rounded-lg bg-unair-700 hover:bg-unair-800 text-white text-xs font-semibold">Set</button><button type="button" onclick="adjustReagent('${r.id}', -1)" class="min-w-[36px] min-h-[36px] rounded-lg bg-slate-100 hover:bg-slate-200 font-bold">-</button><button type="button" onclick="adjustReagent('${r.id}', 1)" class="min-w-[36px] min-h-[36px] rounded-lg bg-unair-100 hover:bg-unair-200 font-bold text-unair-800">+</button>${edBtn}</div>` : '';
         const delBtn = (canDeleteGlobal || allowManage) ? `<button type="button" onclick="deleteReagent('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold">Hapus</button>` : '';
-        const act = hasAction ? `<td class="py-3 px-4 text-right whitespace-nowrap space-x-1">${(editBtns || delBtn) ? editBtns + delBtn : '<span class="text-[11px] text-slate-400">Milik Lab</span>'}</td>` : '';
+        const act = hasAction ? `<td class="py-3 px-4 text-right whitespace-nowrap space-x-1">${(editBtns || delBtn) ? editBtns + delBtn : '<span class="text-[11px] text-slate-500">Milik Lab</span>'}</td>` : '';
         return `<tr class="hover:bg-unair-50/40"><td class="py-3 px-4 font-semibold text-slate-900"><div>${escHtml(r.name)}</div>${expInfo.badgeHtml}</td><td class="py-3 px-4 text-xs font-semibold text-slate-800">${escHtml(r.brand || '-')}</td><td class="py-3 px-4 text-xs text-slate-600 max-w-xs">${escHtml(r.spec || '-')}</td><td class="py-3 px-4">${getOwnershipBadgeHtml(r)}</td><td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-lg bg-unair-50 text-unair-700 text-xs font-semibold">${escHtml(r.category)}</span></td><td class="py-3 px-4 text-xs text-slate-600">${escHtml(r.location)}</td><td class="py-3 px-4 text-xs font-semibold text-unair-700">${taken} ${escHtml(r.unit)}</td><td class="py-3 px-4"><span class="font-bold ${low ? 'text-rose-600' : 'text-emerald-700'}">${r.stock} ${escHtml(r.unit)}</span>${statusBadge}</td>${act}</tr>`;
       }).join('') : `<tr><td colspan="${hasAction ? 9 : 8}" class="py-6 text-center text-xs text-slate-500">Belum ada data bahan kimia &amp; reagen.</td></tr>`;
       if (allowKartu) renderKartuStok();
@@ -6028,7 +6020,7 @@
           btns.push(`<button type="button" onclick="deleteSampleLog('${escHtml(s.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition" title="Hapus data logbook pelayanan sampel">Hapus</button>`);
         }
         const actCell = showActionCol
-          ? `<td class="py-3 px-4 text-right whitespace-nowrap"><div class="inline-flex flex-wrap justify-end gap-1.5">${btns.join('') || '<span class="text-xs text-slate-400">Menunggu selesai</span>'}</div></td>`
+          ? `<td class="py-3 px-4 text-right whitespace-nowrap"><div class="inline-flex flex-wrap justify-end gap-1.5">${btns.join('') || '<span class="text-xs text-slate-500">Menunggu selesai</span>'}</div></td>`
           : '';
         return `<tr class="hover:bg-unair-50/40"><td class="py-3 px-4 font-mono text-xs font-bold text-unair-800">${escHtml(s.code)}${s.letterNo ? `<p class="text-[10px] font-normal text-slate-500 mt-0.5">${escHtml(s.letterNo)}</p>` : ''}</td><td class="py-3 px-4"><p class="font-semibold text-slate-900">${escHtml(s.animal)}${s.animalName ? ` <span class="text-unair-700">&ldquo;${escHtml(s.animalName)}&rdquo;</span>` : ''}</p><p class="text-xs text-slate-500">${escHtml(s.sampleQty || 1)}x ${escHtml(s.sampleType)} &bull; ${escHtml(s.owner)}</p>${s.institution ? `<p class="text-[11px] font-semibold text-slate-700 mt-0.5">Instansi: ${escHtml(s.institution)}</p>` : ''}${photoTag}</td><td class="py-3 px-4 text-xs text-slate-700">${escHtml(s.method)}${examinerTag}</td><td class="py-3 px-4 text-xs font-semibold text-slate-800 italic">${escHtml(s.result)}</td><td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${badge}">${escHtml(s.status)}</span></td>${actCell}</tr>`;
       }).join('') : `<tr><td colspan="${showActionCol ? 6 : 5}" class="py-6 text-center text-xs text-slate-500">Belum ada data sampel uji.</td></tr>`;
@@ -6834,7 +6826,7 @@
               </div>
             </td>
             <td class="py-3 px-4"><p class="font-semibold text-slate-900">${escHtml(a.name)}</p><p class="text-xs text-unair-700 font-medium">${escHtml(a.category)}</p></td>
-            <td class="py-3 px-4 text-xs text-slate-600"><p>${escHtml(a.location)}</p><p class="text-slate-400">Tahun ${escHtml(a.year)}</p></td>
+            <td class="py-3 px-4 text-xs text-slate-600"><p>${escHtml(a.location)}</p><p class="text-slate-500">Tahun ${escHtml(a.year)}</p></td>
             <td class="py-3 px-4 font-bold text-slate-800"><span class="text-unair-800">${a.available !== undefined ? a.available : a.qty}</span> / ${a.qty} Unit</td>
             <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${bc}">${escHtml(a.condition)}</span>${calInfo.badgeHtml}</td>
             ${actCell}
@@ -7029,7 +7021,7 @@
           } else if (m.status === 'Sedang Maintenance') {
             btns = `<button type="button" onclick="updateMaintenanceStatus('${m.id}', 'Selesai')" class="px-2.5 py-1 rounded-lg bg-unair-700 hover:bg-unair-800 text-white text-xs font-semibold">Selesai</button>`;
           } else {
-            btns = `<span class="text-xs text-slate-400">Selesai</span>`;
+            btns = `<span class="text-xs text-slate-500">Selesai</span>`;
           }
           actCell = `<td class="py-3 px-4 text-right whitespace-nowrap space-x-1">${btns}</td>`;
         }
@@ -7903,7 +7895,7 @@
           const borderCls = grpIdx > 0 ? ' lg:border-t lg:border-slate-100 lg:mt-2 lg:pt-3' : ' lg:pt-1';
           lastGroup = c.group;
           grpIdx += 1;
-          grpHtml = `<p class="hidden lg:block px-3 pb-1${borderCls} text-[10px] font-semibold uppercase tracking-wider text-slate-400 select-none">${c.group}</p>`;
+          grpHtml = `<p class="hidden lg:block px-3 pb-1${borderCls} text-[10px] font-semibold uppercase tracking-wider text-slate-500 select-none">${c.group}</p>`;
         }
         return grpHtml + `
           <button type="button" data-scat="${c.id}" class="scat-btn shrink-0 lg:w-full min-h-[38px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition text-left ${active ? 'nav-active-pill text-white shadow-sm font-semibold' : 'text-slate-700 bg-slate-50 lg:bg-transparent hover:bg-unair-50 hover:text-unair-800'}">
@@ -7911,7 +7903,7 @@
             <span class="whitespace-nowrap lg:truncate">${c.label}</span>
           </button>
         `;
-      }).join('') || '<p class="text-xs text-slate-400 p-2">Kategori tidak ditemukan.</p>';
+      }).join('') || '<p class="text-xs text-slate-500 p-2">Kategori tidak ditemukan.</p>';
       document.querySelectorAll('.scat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activeSettingsCat = btn.dataset.scat;
@@ -8015,7 +8007,7 @@
               <div class="sm:col-span-2">
                 <label for="sc-staf-photo" class="block text-[11px] font-semibold text-slate-700 mb-1">Foto Staf (JPG/PNG/WebP)</label>
                 <div class="flex items-center gap-3">
-                  <div id="sc-staf-photo-preview" class="w-11 h-11 rounded-full border border-slate-200 bg-white overflow-hidden flex items-center justify-center shrink-0 text-[10px] font-bold text-slate-400">Foto</div>
+                  <div id="sc-staf-photo-preview" class="w-11 h-11 rounded-full border border-slate-200 bg-white overflow-hidden flex items-center justify-center shrink-0 text-[10px] font-bold text-slate-500">Foto</div>
                   <div class="flex-1 min-w-0">
                     <input type="file" id="sc-staf-photo" accept="image/jpeg,image/png,image/webp,image/*" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-unair-700 file:text-white cursor-pointer" />
                     <p id="sc-staf-photo-status" class="text-[10px] text-slate-500 mt-0.5">Otomatis dikompresi agar tampil cepat di halaman Staf Laboratorium.</p>
@@ -8828,7 +8820,7 @@
                     <div id="lp-cfg-jops-cover-preview" class="w-20 h-28 rounded-lg border border-slate-200 bg-[#f4f1f8] overflow-hidden flex items-center justify-center shrink-0">
                       ${lp.jopsCoverUrl
                         ? `<img loading="lazy" decoding="async" src="${escHtml(sanitizeImgUrl(lp.jopsCoverUrl))}" alt="Preview Sampul JoPS" class="w-full h-full object-cover" />`
-                        : `<span class="text-[10px] text-slate-400 text-center px-1.5 leading-tight">Default Tipografi JoPS</span>`}
+                        : `<span class="text-[10px] text-slate-500 text-center px-1.5 leading-tight">Default Tipografi JoPS</span>`}
                     </div>
                     <div class="flex-1 space-y-2">
                       <div class="flex flex-wrap gap-2">
@@ -8895,7 +8887,7 @@
                           <span class="w-6 h-6 rounded-lg bg-purple-100 text-unair-800 text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
                           <div class="min-w-0">
                             <p class="text-xs font-bold text-slate-800 truncate">${meta.label}</p>
-                            <p class="text-[10px] ${isShown ? 'text-emerald-700' : 'text-slate-400'} font-semibold">${isShown ? 'Aktif ditampilkan' : 'Disembunyikan'}</p>
+                            <p class="text-[10px] ${isShown ? 'text-emerald-700' : 'text-slate-500'} font-semibold">${isShown ? 'Aktif ditampilkan' : 'Disembunyikan'}</p>
                           </div>
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
@@ -9166,7 +9158,7 @@
           lp.jopsCoverUrl = '';
           if (appState.settings && appState.settings.landingPage) appState.settings.landingPage.jopsCoverUrl = '';
           const prevEl = document.getElementById('lp-cfg-jops-cover-preview');
-          if (prevEl) prevEl.innerHTML = '<span class="text-[10px] text-slate-400 text-center px-1.5 leading-tight">Default Tipografi JoPS</span>';
+          if (prevEl) prevEl.innerHTML = '<span class="text-[10px] text-slate-500 text-center px-1.5 leading-tight">Default Tipografi JoPS</span>';
           document.getElementById('lp-cfg-jops-cover-clear')?.classList.add('hidden');
           const stEl = document.getElementById('lp-cfg-jops-cover-status');
           if (stEl) stEl.textContent = 'Menggunakan sampul tipografi bawaan.';
@@ -9299,7 +9291,7 @@
                       </div>
                     </td>
                     <td class="py-2 px-3 text-center"><input type="checkbox" ${m.visible ? 'checked' : ''} onchange="draftUpdateMenu('${m.id}','visible', this.checked)" class="w-4 h-4 accent-unair-700" /></td>
-                    <td class="py-2 px-3 text-right">${m.id === 'settings' ? '<span class="text-[10px] text-slate-400">Sistem</span>' : `<button type="button" onclick="draftDeleteMenu('${m.id}')" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-semibold">Hapus</button>`}</td>
+                    <td class="py-2 px-3 text-right">${m.id === 'settings' ? '<span class="text-[10px] text-slate-500">Sistem</span>' : `<button type="button" onclick="draftDeleteMenu('${m.id}')" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-semibold">Hapus</button>`}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -9366,7 +9358,7 @@
                         </select>
                       </td>
                       <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.active !== false ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${u.active !== false ? 'Aktif' : 'Nonaktif'}</span></td>
-                      <td class="py-2.5 px-3 text-right">${isSelf ? '<span class="text-[11px] text-slate-400">Sedang Login</span>' : `<button type="button" onclick="cfgToggleUserActive('${u.id}')" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-unair-100 hover:bg-unair-200 text-unair-800 font-semibold">${u.active !== false ? 'Nonaktifkan' : 'Aktifkan'}</button>`}</td>
+                      <td class="py-2.5 px-3 text-right">${isSelf ? '<span class="text-[11px] text-slate-500">Sedang Login</span>' : `<button type="button" onclick="cfgToggleUserActive('${u.id}')" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-unair-100 hover:bg-unair-200 text-unair-800 font-semibold">${u.active !== false ? 'Nonaktifkan' : 'Aktifkan'}</button>`}</td>
                     </tr>
                   `;
                 }).join('')}
@@ -9451,7 +9443,7 @@
                       <tr class="hover:bg-unair-50/40">
                         <td class="py-2.5 px-4">
                           <span class="font-bold text-slate-900">${r.name}</span>
-                          <span class="text-[10px] text-slate-400 ml-1">(${r.id})</span>
+                          <span class="text-[10px] text-slate-500 ml-1">(${r.id})</span>
                         </td>
                         <td class="py-2.5 px-3 text-center">
                           <input type="checkbox" ${viewChecked ? 'checked' : ''} ${isAdmin ? 'disabled' : ''} onchange="draftToggleBeritaAccess('${r.id}', 'view', this.checked)" class="w-4 h-4 accent-unair-700 rounded cursor-pointer" />
@@ -9889,7 +9881,7 @@
                 ${(d.masterData.rooms || DEFAULT_STATE.settings.masterData.rooms).map((rm, idx) => `
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-purple-200 text-[11.5px] font-semibold text-slate-700">
                     <span>${rm}</span>
-                    <button type="button" onclick="simlabRemoveMasterItem('rooms', ${idx})" class="text-slate-400 hover:text-rose-600 font-bold leading-none" aria-label="Hapus ruangan ${rm}">&times;</button>
+                    <button type="button" onclick="simlabRemoveMasterItem('rooms', ${idx})" class="text-slate-500 hover:text-rose-600 font-bold leading-none" aria-label="Hapus ruangan ${rm}">&times;</button>
                   </span>
                 `).join('')}
               </div>
@@ -9909,7 +9901,7 @@
                 ${(d.masterData.locations || []).map((loc, idx) => `
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-purple-200 text-[11.5px] font-semibold text-slate-700">
                     <span>${loc}</span>
-                    <button type="button" onclick="simlabRemoveMasterItem('locations', ${idx})" class="text-slate-400 hover:text-rose-600 font-bold leading-none" aria-label="Hapus lokasi ${loc}">&times;</button>
+                    <button type="button" onclick="simlabRemoveMasterItem('locations', ${idx})" class="text-slate-500 hover:text-rose-600 font-bold leading-none" aria-label="Hapus lokasi ${loc}">&times;</button>
                   </span>
                 `).join('')}
               </div>
@@ -9929,19 +9921,19 @@
               <div class="p-3 rounded-xl bg-unair-50/70 border border-purple-100 space-y-2">
                 <p class="text-xs font-bold text-slate-800">Aset Laboratorium (${appState.assets.length})</p>
                 <div class="space-y-1.5 max-h-48 overflow-y-auto">
-                  ${appState.assets.map(a => `<div class="p-2 rounded-lg bg-white border border-purple-100 flex items-center justify-between gap-2 text-[11px]"><span class="truncate font-medium">${a.name}</span><button type="button" onclick="deleteAsset('${a.id}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold shrink-0">Hapus</button></div>`).join('') || '<p class="text-[11px] text-slate-400">Kosong</p>'}
+                  ${appState.assets.map(a => `<div class="p-2 rounded-lg bg-white border border-purple-100 flex items-center justify-between gap-2 text-[11px]"><span class="truncate font-medium">${a.name}</span><button type="button" onclick="deleteAsset('${a.id}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold shrink-0">Hapus</button></div>`).join('') || '<p class="text-[11px] text-slate-500">Kosong</p>'}
                 </div>
               </div>
               <div class="p-3 rounded-xl bg-unair-50/70 border border-purple-100 space-y-2">
                 <p class="text-xs font-bold text-slate-800">Alat Habis Pakai / BHP (${appState.consumables.length})</p>
                 <div class="space-y-1.5 max-h-48 overflow-y-auto">
-                  ${appState.consumables.map(c => `<div class="p-2 rounded-lg bg-white border border-purple-100 flex items-center justify-between gap-2 text-[11px]"><span class="truncate font-medium">${c.name}</span><button type="button" onclick="deleteBhp('${c.id}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold shrink-0">Hapus</button></div>`).join('') || '<p class="text-[11px] text-slate-400">Kosong</p>'}
+                  ${appState.consumables.map(c => `<div class="p-2 rounded-lg bg-white border border-purple-100 flex items-center justify-between gap-2 text-[11px]"><span class="truncate font-medium">${c.name}</span><button type="button" onclick="deleteBhp('${c.id}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold shrink-0">Hapus</button></div>`).join('') || '<p class="text-[11px] text-slate-500">Kosong</p>'}
                 </div>
               </div>
               <div class="p-3 rounded-xl bg-unair-50/70 border border-purple-100 space-y-2">
                 <p class="text-xs font-bold text-slate-800">Bahan Kimia &amp; Reagen (${appState.reagents.length})</p>
                 <div class="space-y-1.5 max-h-48 overflow-y-auto">
-                  ${appState.reagents.map(r => `<div class="p-2 rounded-lg bg-white border border-purple-100 flex items-center justify-between gap-2 text-[11px]"><span class="truncate font-medium">${r.name}</span><button type="button" onclick="deleteReagent('${r.id}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold shrink-0">Hapus</button></div>`).join('') || '<p class="text-[11px] text-slate-400">Kosong</p>'}
+                  ${appState.reagents.map(r => `<div class="p-2 rounded-lg bg-white border border-purple-100 flex items-center justify-between gap-2 text-[11px]"><span class="truncate font-medium">${r.name}</span><button type="button" onclick="deleteReagent('${r.id}')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold shrink-0">Hapus</button></div>`).join('') || '<p class="text-[11px] text-slate-500">Kosong</p>'}
                 </div>
               </div>
             </div>
@@ -10781,7 +10773,7 @@
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Masa Simpan Pesan (Hari)</label>
                   <input type="number" min="1" max="90" value="${d.chat.retentionDays || 7}" onchange="settingsDraft.chat.retentionDays = Math.max(1, Math.min(90, Number(this.value) || 7))" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50" />
-                  <p class="text-[10.5px] text-slate-400 mt-1">Default 7 hari untuk menghemat kapasitas database Supabase.</p>
+                  <p class="text-[10.5px] text-slate-500 mt-1">Default 7 hari untuk menghemat kapasitas database Supabase.</p>
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Batas Maksimal Karakter per Pesan</label>
@@ -11690,7 +11682,7 @@
           if (url) {
             return `<a href="${url}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 min-h-[40px] px-3 py-2 rounded-xl border border-purple-200 dark:border-purple-700 bg-white dark:bg-slate-900 hover:bg-unair-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 shadow-xs transition">${badge}<span>${label}</span></a>`;
           }
-          return `<span title="Link belum diatur oleh Pengelola Lab" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 text-xs font-semibold text-slate-400 opacity-50 cursor-not-allowed">${badge}<span>${label}</span></span>`;
+          return `<span title="Link belum diatur oleh Pengelola Lab" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 text-xs font-semibold text-slate-500 opacity-50 cursor-not-allowed">${badge}<span>${label}</span></span>`;
         };
         staffListEl.innerHTML = li.staff.length
           ? li.staff.map(s => `
@@ -12748,7 +12740,7 @@ ${innerHtml}
                 <div class="flex-1 w-full space-y-1.5">
                   <label class="block text-[11px] font-semibold text-slate-600">Keterangan Foto (Caption)</label>
                   <input type="text" value="${escNewsHtml(b.caption || '')}" oninput="updateNewsBlockField(${idx}, 'caption', this.value)" placeholder="Contoh: SIMLAB UNAIR : Foto bersama kegiatan praktikum..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs" />
-                  <p class="text-[10px] text-slate-400">Seret kartu gambar ini ke atas atau bawah (atau gunakan tombol ↑ / ↓) untuk mengatur posisinya di dalam berita.</p>
+                  <p class="text-[10px] text-slate-500">Seret kartu gambar ini ke atas atau bawah (atau gunakan tombol ↑ / ↓) untuk mengatur posisinya di dalam berita.</p>
                 </div>
               </div>
             </div>
@@ -13426,7 +13418,7 @@ ${innerHtml}
             </ul>
           </article>
         `;
-      }).join('') || '<p class="text-xs text-slate-400 italic">Belum ada SOP pengiriman sampel aktif.</p>';
+      }).join('') || '<p class="text-xs text-slate-600 italic">Belum ada SOP pengiriman sampel aktif.</p>';
       if (typeof lucide !== 'undefined') safeLucideIcons();
     }
 
@@ -13671,7 +13663,7 @@ ${innerHtml}
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
                   <span>Unduh PDF</span>
                 </button>
-                <span class="text-[11px] text-slate-400 ml-auto">Dibaca ${featured.views || 0}x • Diunduh ${featured.downloads || 0}x</span>
+                <span class="text-[11px] text-slate-500 ml-auto">Dibaca ${featured.views || 0}x • Diunduh ${featured.downloads || 0}x</span>
                 ${isManager ? `
                   <button type="button" onclick="editTextbook('${featured.id}')" title="Edit Textbook" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 text-slate-600 dark:text-slate-300 transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
                   <button type="button" onclick="deleteTextbook('${featured.id}')" title="Hapus Textbook" class="p-2 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
@@ -13698,7 +13690,7 @@ ${innerHtml}
                 <div class="min-w-0">
                   <h4 class="font-serif font-bold text-slate-900 dark:text-white text-sm leading-snug truncate">${escHtml(b.title)}</h4>
                   <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escHtml(b.author)}${b.year ? ' • ' + escHtml(b.year) : ''}</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">${escHtml(b.category)} • ${escHtml(b.target === 'Semua' ? 'Peneliti, PPDH & Dosen' : b.target)} • Dibaca ${b.views || 0}x</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${escHtml(b.category)} • ${escHtml(b.target === 'Semua' ? 'Peneliti, PPDH & Dosen' : b.target)} • Dibaca ${b.views || 0}x</p>
                 </div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
@@ -13730,7 +13722,7 @@ ${innerHtml}
                 </div>
               </div>
               <div class="space-y-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800">
-                <div class="flex items-center justify-between text-[10px] text-slate-400">
+                <div class="flex items-center justify-between text-[10px] text-slate-500">
                   <span>Dibaca ${b.views || 0}x</span>
                   <span>Diunduh ${b.downloads || 0}x</span>
                 </div>
@@ -14387,7 +14379,7 @@ ${innerHtml}
               <div class="space-y-1.5">
                 <div class="flex items-baseline justify-between text-xs">
                   <span class="text-slate-500 dark:text-slate-400">${isEn ? 'Ready to use' : 'Siap pakai'}</span>
-                  <span class="font-extrabold text-unair-900 dark:text-white">${ready} <span class="font-normal text-slate-400">/ ${total} Unit</span></span>
+                  <span class="font-extrabold text-unair-900 dark:text-white">${ready} <span class="font-normal text-slate-500">/ ${total} Unit</span></span>
                 </div>
                 <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                   <div class="h-full rounded-full bg-gradient-to-r ${barCls} transition-colors duration-500" style="width:${pct}%"></div>
@@ -14493,13 +14485,13 @@ ${innerHtml}
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/50 text-unair-800 dark:text-purple-200 text-[10px] font-bold">${esc(t.category)}</span>
-                <span class="text-[11px] font-semibold text-slate-400">#${esc(t.no)}</span>
+                <span class="text-[11px] font-semibold text-slate-500">#${esc(t.no)}</span>
               </div>
               <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">${esc(t.name)}</h3>
             </div>
             <div class="pt-3 border-t border-purple-50 dark:border-slate-800 flex items-center justify-between gap-2">
               <div>
-                <p class="text-[10px] text-slate-400 uppercase font-semibold">${isEn ? 'Official Rate' : 'Tarif Resmi'}</p>
+                <p class="text-[10px] text-slate-500 uppercase font-semibold">${isEn ? 'Official Rate' : 'Tarif Resmi'}</p>
                 <p class="text-sm font-extrabold text-unair-800 dark:text-purple-300">${esc(t.price)}</p>
               </div>
               <span class="px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-slate-800 text-[10px] font-semibold text-slate-600 dark:text-slate-300">${isEn ? '1-3 Workdays' : 'Est. 1-3 Hari'}</span>
@@ -15150,7 +15142,7 @@ ${innerHtml}
               </div>
             `;
           }).join('')
-        : '<p class="text-xs text-slate-400 italic text-center py-5">Tidak ada notifikasi aktif.</p>';
+        : '<p class="text-xs text-slate-600 italic text-center py-5">Tidak ada notifikasi aktif.</p>';
       if (window.lucide && typeof window.lucide.createIcons === 'function') window.safeLucideIcons();
     };
 
@@ -15227,7 +15219,7 @@ ${innerHtml}
           <div class="min-w-0"><p class="font-bold text-slate-900 truncate">${h.title}</p><p class="text-[11px] text-slate-500 truncate">${h.sub}</p></div>
           <span class="px-2 py-0.5 rounded-full bg-unair-100 text-unair-800 text-[10px] font-bold shrink-0">${h.badge}</span>
         </button>
-      `).join('') || '<p class="text-center text-slate-400 py-6">Tidak ada hasil yang cocok untuk peran Anda.</p>';
+      `).join('') || '<p class="text-center text-slate-500 py-6">Tidak ada hasil yang cocok untuk peran Anda.</p>';
     }
     document.getElementById('quick-search-input')?.addEventListener('input', e => renderQuickSearchResults(e.target.value));
     document.getElementById('quick-search-modal')?.addEventListener('click', e => { if (e.target.id === 'quick-search-modal') closeQuickSearch(); });
@@ -18709,7 +18701,7 @@ Waktu: ${item.time || item.isoDate || "-"}`, confirmLabel: "Hapus Riwayat", tone
 
     window.getLoanOverdueBadgeHtml = function(loan) {
       if (!loan || loan.returnedAt || loan.status === 'Selesai' || loan.status === 'Ditolak') {
-        return loan?.dueDate ? `<p class="text-[10px] text-slate-400">Batas Kembali: ${escHtml(loan.dueDate)}</p>` : '';
+        return loan?.dueDate ? `<p class="text-[10px] text-slate-500">Batas Kembali: ${escHtml(loan.dueDate)}</p>` : '';
       }
       if (isLoanOverdue(loan)) {
         return `<span class="mt-0.5 inline-block px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 text-[10px] font-bold">Lewat Batas Kembali${loan.dueDate ? ' (' + escHtml(loan.dueDate) + ')' : ''}</span>`;
@@ -20830,33 +20822,7 @@ Waktu: ${item.time || item.isoDate || "-"}`, confirmLabel: "Hapus Riwayat", tone
 
   // Zero localStorage: pesan hanya berada di memori sesi (RAM) dan disinkronkan ke Supabase Realtime saat aktif
   function initSessionMessages() {
-    const now = Date.now();
-    return [
-      {
-        id: 'seed-1',
-        sender_id: 'demo-pengelola',
-        sender_name: 'Demo Pengelola Lab',
-        sender_role: 'pengelola',
-        recipient_id: 'demo-dosen',
-        recipient_name: 'Dr. Demo Dosen, drh., M.Si.',
-        recipient_role: 'dosen',
-        body: 'Selamat datang di fitur Chat SIMLAB. Anda dapat berkoordinasi langsung terkait jadwal mikroskop, sampel, atau bimbingan PPDH.',
-        read_at: null,
-        created_at: new Date(now - 1000 * 60 * 14).toISOString()
-      },
-      {
-        id: 'seed-2',
-        sender_id: 'demo-mahasiswa',
-        sender_name: 'Demo Mahasiswa Peneliti',
-        sender_role: 'mahasiswa',
-        recipient_id: 'demo-pengelola',
-        recipient_name: 'Demo Pengelola Lab',
-        recipient_role: 'pengelola',
-        body: 'Halo Pak/Bu Pengelola, izin bertanya apakah Mikroskop Binokuler #02 tersedia besok pagi pukul 09.00?',
-        read_at: null,
-        created_at: new Date(now - 1000 * 60 * 5).toISOString()
-      }
-    ];
+    return [];
   }
 
   function keepMemoryMessagesFresh() {
@@ -20868,7 +20834,6 @@ Waktu: ${item.time || item.isoDate || "-"}`, confirmLabel: "Hapus Riwayat", tone
     const map = new Map();
     const sources = [];
     if (typeof appState !== 'undefined' && Array.isArray(appState.users)) sources.push(...appState.users);
-    if (typeof DEMO_ACCOUNTS !== 'undefined' && DEMO_ACCOUNTS) sources.push(...Object.values(DEMO_ACCOUNTS));
     sources.forEach((u) => {
       if (!u || u.role === 'tamu') return;
       const uid = String(u.id || u.email || '');
@@ -21595,6 +21560,14 @@ Waktu: ${item.time || item.isoDate || "-"}`, confirmLabel: "Hapus Riwayat", tone
         const syncAgenda = !!document.getElementById('pengelola-sched-sync-agenda')?.checked;
 
         if (!room || !activity || !pic || !date || !rawTime) {
+          const firstEmpty = [
+            ['pengelola-sched-room', room],
+            ['pengelola-sched-activity', activity],
+            ['pengelola-sched-pic', pic],
+            ['pengelola-sched-date', date],
+            ['pengelola-sched-time', rawTime]
+          ].find((pair) => !pair[1]);
+          if (firstEmpty) document.getElementById(firstEmpty[0])?.focus();
           if (typeof showToast === 'function') showToast('Lengkapi seluruh kolom wajib jadwal penggunaan lab.', 'warning');
           return;
         }
